@@ -1,4 +1,4 @@
-// hooks/use-auth.ts
+// hooks/use-auth.tsx
 "use client";
 
 import {
