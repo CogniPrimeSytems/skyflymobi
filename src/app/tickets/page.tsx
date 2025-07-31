@@ -60,7 +60,7 @@ export default function TicketsPage() {
                      <h2 className="text-2xl font-headline font-bold mb-4">Season Tickets</h2>
                      <Card className="sticky top-24 shadow-xl">
                         <div className="relative h-48 w-full">
-                            <Image src="https://placehold.co/600x400.png" data-ai-hint="stadium crowd" alt="Crowd cheering" layout="fill" objectFit="cover" className="rounded-t-lg" />
+                            <Image src="/pass.png" alt="Season Pass" layout="fill" objectFit="cover" className="rounded-t-lg" />
                         </div>
                         <CardHeader>
                             <CardTitle className="font-headline">2024/25 Season Pass</CardTitle>
