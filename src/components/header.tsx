@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -45,17 +46,95 @@ export function Header() {
     <header className="sticky top-0 z-50 w-full border-b bg-card text-card-foreground shadow-sm">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
-          <div className="flex items-center gap-4">
-            <Link href="/" className="flex items-center gap-2">
-              <Icons.logo className="h-10 w-10" />
-              <span className="hidden sm:inline-block font-headline font-bold text-lg">
-                Mbabane Highlanders
-              </span>
-            </Link>
+          <div className="flex items-center gap-4 md:w-1/3">
+             <Sheet open={isMobileMenuOpen} onOpenChange={setMobileMenuOpen}>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="icon" className="md:hidden" aria-label="Open menu">
+                  <Menu className="h-6 w-6" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="left" className="w-full sm:w-[320px] bg-card p-0">
+                  <SheetHeader className="p-4 border-b">
+                    <SheetTitle className="sr-only">Menu</SheetTitle>
+                     <div className="flex items-center justify-between">
+                      <Link href="/" onClick={() => setMobileMenuOpen(false)}>
+                        <Icons.logo className="h-8 w-8" />
+                      </Link>
+                      <Button variant="ghost" size="icon" onClick={() => setMobileMenuOpen(false)}>
+                        <X className="h-6 w-6" />
+                      </Button>
+                    </div>
+                  </SheetHeader>
+                <div className="flex flex-col h-full">
+                  <nav className="flex-1 flex flex-col p-4 space-y-2">
+                    {user && (
+                       <Link
+                        href="/dashboard"
+                        onClick={() => setMobileMenuOpen(false)}
+                        className={cn(
+                          'px-3 py-2 rounded-md text-base font-medium transition-colors hover:bg-muted',
+                          pathname.startsWith('/dashboard') ? 'bg-muted text-primary' : 'text-foreground'
+                        )}
+                      >
+                        Dashboard
+                      </Link>
+                    )}
+                    {navLinks.map((link) => (
+                      <Link
+                        key={link.href}
+                        href={link.href}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className={cn(
+                          'px-3 py-2 rounded-md text-base font-medium transition-colors hover:bg-muted',
+                          pathname.startsWith(link.href) ? 'bg-muted text-primary' : 'text-foreground'
+                        )}
+                      >
+                        {link.label}
+                      </Link>
+                    ))}
+                  </nav>
+                  <div className="p-4 border-t">
+                    {user ? (
+                        <div className="flex items-center justify-between">
+                            <div className="flex items-center gap-2">
+                                <Avatar className="h-8 w-8">
+                                    <AvatarImage src={user.photoURL ?? ''} alt={user.displayName ?? 'User'} />
+                                    <AvatarFallback>{getInitials(user.email)}</AvatarFallback>
+                                </Avatar>
+                                <span className="text-sm font-medium">{user.displayName ?? user.email}</span>
+                            </div>
+                            <Button variant="ghost" size="icon" onClick={() => { logout(); setMobileMenuOpen(false); }}>
+                                <LogOut className="h-5 w-5" />
+                            </Button>
+                        </div>
+                    ) : (
+                      <Button asChild className="w-full" variant="default" size="sm" onClick={() => setMobileMenuOpen(false)}>
+                        <Link href="/login">Login</Link>
+                      </Button>
+                    )}
+                  </div>
+                </div>
+              </SheetContent>
+            </Sheet>
           </div>
 
-          <nav className="hidden md:flex items-center gap-6">
-            {navLinks.map((link) => (
+          <nav className="hidden md:flex items-center justify-center gap-6 md:w-1/3">
+            {navLinks.slice(0, 3).map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={cn(
+                  'text-sm font-medium transition-colors hover:text-primary',
+                  pathname.startsWith(link.href) ? 'text-primary' : 'text-muted-foreground'
+                )}
+              >
+                {link.label}
+              </Link>
+            ))}
+             <Link href="/" className="flex items-center gap-2">
+              <Icons.logo className="h-12 w-12" />
+            </Link>
+            {navLinks.slice(3).map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
@@ -69,7 +148,7 @@ export function Header() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-2 md:gap-4">
+          <div className="flex items-center justify-end gap-2 md:gap-4 md:w-1/3">
             <div className="hidden md:flex items-center gap-2 border rounded-md p-1">
               <Input type="search" placeholder="Search..." className="h-8 border-none focus-visible:ring-0" />
               <Button variant="ghost" size="icon" className="h-7 w-7">
@@ -134,77 +213,6 @@ export function Header() {
                 </Button>
               )}
             </div>
-            
-            <Sheet open={isMobileMenuOpen} onOpenChange={setMobileMenuOpen}>
-              <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className="md:hidden" aria-label="Open menu">
-                  <Menu className="h-6 w-6" />
-                </Button>
-              </SheetTrigger>
-              <SheetContent side="left" className="w-full sm:w-[320px] bg-card p-0">
-                  <SheetHeader className="sr-only">
-                    <SheetTitle>Menu</SheetTitle>
-                  </SheetHeader>
-                <div className="flex flex-col h-full">
-                  <div className="flex items-center justify-between p-4 border-b">
-                    <Link href="/" onClick={() => setMobileMenuOpen(false)}>
-                      <Icons.logo className="h-8 w-8" />
-                    </Link>
-                    <Button variant="ghost" size="icon" onClick={() => setMobileMenuOpen(false)}>
-                      <X className="h-6 w-6" />
-                    </Button>
-                  </div>
-                  <nav className="flex-1 flex flex-col p-4 space-y-2">
-                    {user && (
-                       <Link
-                        href="/dashboard"
-                        onClick={() => setMobileMenuOpen(false)}
-                        className={cn(
-                          'px-3 py-2 rounded-md text-base font-medium transition-colors hover:bg-muted',
-                          pathname.startsWith('/dashboard') ? 'bg-muted text-primary' : 'text-foreground'
-                        )}
-                      >
-                        Dashboard
-                      </Link>
-                    )}
-                    {navLinks.map((link) => (
-                      <Link
-                        key={link.href}
-                        href={link.href}
-                        onClick={() => setMobileMenuOpen(false)}
-                        className={cn(
-                          'px-3 py-2 rounded-md text-base font-medium transition-colors hover:bg-muted',
-                          pathname.startsWith(link.href) ? 'bg-muted text-primary' : 'text-foreground'
-                        )}
-                      >
-                        {link.label}
-                      </Link>
-                    ))}
-                  </nav>
-                  <div className="p-4 border-t">
-                    {user ? (
-                        <div className="flex items-center justify-between">
-                            <div className="flex items-center gap-2">
-                                <Avatar className="h-8 w-8">
-                                    <AvatarImage src={user.photoURL ?? ''} alt={user.displayName ?? 'User'} />
-                                    <AvatarFallback>{getInitials(user.email)}</AvatarFallback>
-                                </Avatar>
-                                <span className="text-sm font-medium">{user.displayName ?? user.email}</span>
-                            </div>
-                            <Button variant="ghost" size="icon" onClick={() => { logout(); setMobileMenuOpen(false); }}>
-                                <LogOut className="h-5 w-5" />
-                            </Button>
-                        </div>
-                    ) : (
-                      <Button asChild className="w-full" variant="default" size="sm" onClick={() => setMobileMenuOpen(false)}>
-                        <Link href="/login">Login</Link>
-                      </Button>
-                    )}
-                  </div>
-                </div>
-              </SheetContent>
-            </Sheet>
-
           </div>
         </div>
       </div>
