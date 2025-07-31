@@ -6,9 +6,10 @@ import { Icons } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
+import { InteractiveBackground } from "@/components/interactive-background";
 
 const MatchItem = ({ match }: { match: (typeof matches)[0] }) => (
-  <Card className="mb-4 shadow-md hover:shadow-lg transition-shadow">
+  <Card className="mb-4 shadow-md hover:shadow-lg transition-shadow bg-card/50 backdrop-blur-sm">
     <CardContent className="p-4 flex items-center justify-between flex-wrap">
       <div className="flex items-center gap-4 w-full sm:w-auto sm:flex-1">
         <div className="flex items-center gap-2 min-w-[120px] justify-end">
@@ -53,59 +54,61 @@ export default function MatchesPage() {
   const results = matches.filter(m => m.status !== 'Upcoming').sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
   
   return (
-    <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
-      <div className="text-center mb-12">
-        <h1 className="text-4xl md:text-5xl font-headline font-bold">Match Center</h1>
-        <p className="mt-4 text-lg text-muted-foreground">
-          Fixtures, results, and live updates. Everything you need to follow the Highlanders.
-        </p>
-      </div>
+    <InteractiveBackground className="interactive-spotlight-bg">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+        <div className="text-center mb-12">
+            <h1 className="text-4xl md:text-5xl font-headline font-bold">Match Center</h1>
+            <p className="mt-4 text-lg text-muted-foreground">
+            Fixtures, results, and live updates. Everything you need to follow the Highlanders.
+            </p>
+        </div>
 
-      <Tabs defaultValue="fixtures" className="w-full">
-        <TabsList className="grid w-full grid-cols-3">
-          <TabsTrigger value="fixtures">Fixtures</TabsTrigger>
-          <TabsTrigger value="results">Results</TabsTrigger>
-          <TabsTrigger value="live" disabled>Live</TabsTrigger>
-        </TabsList>
-        <TabsContent value="fixtures" className="mt-6">
-          <Card>
-            <CardHeader>
-              <CardTitle className="font-headline">Upcoming Matches</CardTitle>
-            </CardHeader>
-            <CardContent>
-              {upcomingMatches.length > 0 ? (
-                upcomingMatches.map(match => <MatchItem key={match.id} match={match} />)
-              ) : (
-                <p className="text-muted-foreground text-center py-8">No upcoming fixtures scheduled.</p>
-              )}
-            </CardContent>
-          </Card>
-        </TabsContent>
-        <TabsContent value="results" className="mt-6">
-          <Card>
-            <CardHeader>
-              <CardTitle className="font-headline">Recent Results</CardTitle>
-            </CardHeader>
-            <CardContent>
-              {results.length > 0 ? (
-                results.map(match => <MatchItem key={match.id} match={match} />)
-              ) : (
-                <p className="text-muted-foreground text-center py-8">No results available.</p>
-              )}
-            </CardContent>
-          </Card>
-        </TabsContent>
-        <TabsContent value="live" className="mt-6">
-            <Card>
+        <Tabs defaultValue="fixtures" className="w-full">
+            <TabsList className="grid w-full grid-cols-3 bg-card/50 backdrop-blur-sm">
+            <TabsTrigger value="fixtures">Fixtures</TabsTrigger>
+            <TabsTrigger value="results">Results</TabsTrigger>
+            <TabsTrigger value="live" disabled>Live</TabsTrigger>
+            </TabsList>
+            <TabsContent value="fixtures" className="mt-6">
+            <Card className="bg-transparent border-0 shadow-none">
                 <CardHeader>
-                    <CardTitle className="font-headline flex items-center gap-2">Live Match <Badge variant="destructive" className="animate-pulse">LIVE</Badge></CardTitle>
+                <CardTitle className="font-headline">Upcoming Matches</CardTitle>
                 </CardHeader>
-                <CardContent className="text-center py-16">
-                     <p className="text-muted-foreground">There are no live matches currently.</p>
+                <CardContent>
+                {upcomingMatches.length > 0 ? (
+                    upcomingMatches.map(match => <MatchItem key={match.id} match={match} />)
+                ) : (
+                    <p className="text-muted-foreground text-center py-8">No upcoming fixtures scheduled.</p>
+                )}
                 </CardContent>
             </Card>
-        </TabsContent>
-      </Tabs>
-    </div>
+            </TabsContent>
+            <TabsContent value="results" className="mt-6">
+            <Card className="bg-transparent border-0 shadow-none">
+                <CardHeader>
+                <CardTitle className="font-headline">Recent Results</CardTitle>
+                </CardHeader>
+                <CardContent>
+                {results.length > 0 ? (
+                    results.map(match => <MatchItem key={match.id} match={match} />)
+                ) : (
+                    <p className="text-muted-foreground text-center py-8">No results available.</p>
+                )}
+                </CardContent>
+            </Card>
+            </TabsContent>
+            <TabsContent value="live" className="mt-6">
+                <Card className="bg-card/50 backdrop-blur-sm">
+                    <CardHeader>
+                        <CardTitle className="font-headline flex items-center gap-2">Live Match <Badge variant="destructive" className="animate-pulse">LIVE</Badge></CardTitle>
+                    </CardHeader>
+                    <CardContent className="text-center py-16">
+                        <p className="text-muted-foreground">There are no live matches currently.</p>
+                    </CardContent>
+                </Card>
+            </TabsContent>
+        </Tabs>
+        </div>
+    </InteractiveBackground>
   );
 }
