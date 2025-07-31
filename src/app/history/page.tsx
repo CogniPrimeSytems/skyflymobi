@@ -1,6 +1,112 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+
+'use client';
+
+import { useState } from 'react';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
 import { clubHistory } from "@/lib/placeholder-data";
-import { Trophy, Shield, User } from "lucide-react";
+import { Trophy, Shield, User, Bot, Send } from "lucide-react";
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { askArchives, AskArchivesInput } from '@/ai/flows/ask-archives-flow';
+import { Skeleton } from '@/components/ui/skeleton';
+
+interface ChatMessage {
+    role: 'user' | 'assistant';
+    content: string;
+}
+
+const AskTheArchives = () => {
+    const [question, setQuestion] = useState('');
+    const [chatHistory, setChatHistory] = useState<ChatMessage[]>([]);
+    const [isLoading, setIsLoading] = useState(false);
+
+    const handleAskQuestion = async (e: React.FormEvent) => {
+        e.preventDefault();
+        if (!question.trim() || isLoading) return;
+
+        const newHumanMessage: ChatMessage = { role: 'user', content: question };
+        setChatHistory(prev => [...prev, newHumanMessage]);
+        setIsLoading(true);
+        setQuestion('');
+
+        try {
+            const input: AskArchivesInput = { question };
+            const response = await askArchives(input);
+            const newAiMessage: ChatMessage = { role: 'assistant', content: response };
+            setChatHistory(prev => [...prev, newAiMessage]);
+        } catch (error) {
+            console.error('Error asking archives:', error);
+            const errorMessage: ChatMessage = { role: 'assistant', content: "Sorry, I couldn't get a response. Please try again." };
+            setChatHistory(prev => [...prev, errorMessage]);
+        } finally {
+            setIsLoading(false);
+        }
+    };
+
+
+    return (
+        <Card className="shadow-2xl">
+            <CardHeader>
+                <CardTitle className="font-headline text-2xl flex items-center gap-2">
+                    <Bot className="h-6 w-6 text-primary" /> Ask the Archives
+                </CardTitle>
+                <CardDescription>
+                    Have a question about the club's history? Our AI historian can help.
+                </CardDescription>
+            </CardHeader>
+            <CardContent>
+                <ScrollArea className="h-64 w-full pr-4">
+                    <div className="space-y-4">
+                        {chatHistory.map((message, index) => (
+                             <div key={index} className={`flex items-start gap-3 ${message.role === 'user' ? 'justify-end' : ''}`}>
+                                {message.role === 'assistant' && (
+                                    <Avatar className="h-8 w-8">
+                                        <AvatarFallback><Bot /></AvatarFallback>
+                                    </Avatar>
+                                )}
+                                <div className={`rounded-lg p-3 text-sm ${message.role === 'user' ? 'bg-primary text-primary-foreground' : 'bg-muted'}`}>
+                                    <p>{message.content}</p>
+                                </div>
+                                 {message.role === 'user' && (
+                                    <Avatar className="h-8 w-8">
+                                        <AvatarFallback><User /></AvatarFallback>
+                                    </Avatar>
+                                )}
+                            </div>
+                        ))}
+                         {isLoading && (
+                            <div className="flex items-start gap-3">
+                                <Avatar className="h-8 w-8">
+                                    <AvatarFallback><Bot /></AvatarFallback>
+                                </Avatar>
+                                <div className="rounded-lg p-3 text-sm bg-muted">
+                                    <Skeleton className="h-4 w-24" />
+                                </div>
+                            </div>
+                        )}
+                    </div>
+                </ScrollArea>
+            </CardContent>
+            <CardFooter>
+                 <form onSubmit={handleAskQuestion} className="flex w-full items-center space-x-2">
+                    <Input
+                        id="question"
+                        placeholder="e.g., When was the club founded?"
+                        value={question}
+                        onChange={(e) => setQuestion(e.target.value)}
+                        disabled={isLoading}
+                    />
+                    <Button type="submit" disabled={isLoading}>
+                       <Send className="h-4 w-4" />
+                    </Button>
+                </form>
+            </CardFooter>
+        </Card>
+    )
+}
+
 
 export default function HistoryPage() {
   return (
@@ -11,6 +117,12 @@ export default function HistoryPage() {
           From humble beginnings to a celebrated history. Explore the moments and people that made Mbabane Highlanders a giant of Swazi football.
         </p>
       </div>
+
+      <section className="mb-20">
+        <div className="max-w-4xl mx-auto">
+            <AskTheArchives />
+        </div>
+      </section>
 
       <section className="mb-20">
         <h2 className="text-3xl font-headline font-bold text-center mb-10 flex items-center justify-center gap-3">
