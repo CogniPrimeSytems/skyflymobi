@@ -57,21 +57,21 @@ export default function Home() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {upcomingMatch && (
                 <div className="bg-black/30 backdrop-blur-md border border-primary/50 shadow-lg shadow-primary/20 hover:border-primary hover:shadow-primary/40 transition-all duration-300 rounded-2xl p-6">
-                  <h3 className="font-headline text-2xl text-center text-primary-foreground mb-4">Upcoming Match</h3>
+                  <h3 className="font-headline text-2xl text-center text-primary mb-4">Upcoming Match</h3>
                   <div className="flex justify-around items-center mb-6">
                     <div className="flex flex-col items-center gap-2 text-primary-foreground">
                       <Icons.logo className="h-16 w-16" />
-                      <p className="font-bold mt-2 text-center">{upcomingMatch.homeTeam}</p>
+                      <p className="font-bold mt-2 text-center text-white">{upcomingMatch.homeTeam}</p>
                     </div>
-                    <span className="text-3xl font-bold text-muted-foreground">VS</span>
+                    <span className="text-3xl font-bold text-primary">VS</span>
                     <div className="flex flex-col items-center gap-2 text-primary-foreground">
-                       <Shield className="h-16 w-16 text-muted-foreground" />
-                      <p className="font-bold mt-2 text-center">{upcomingMatch.awayTeam}</p>
+                       <Shield className="h-16 w-16 text-white" />
+                      <p className="font-bold mt-2 text-center text-white">{upcomingMatch.awayTeam}</p>
                     </div>
                   </div>
-                  <div className="text-center space-y-2 text-muted-foreground">
+                  <div className="text-center space-y-2 text-white/80">
                     <p className="flex items-center justify-center gap-2">
-                      <Calendar className="h-4 w-4" /> {new Date(upcomingMatch.date).toLocaleString()}
+                      <Calendar className="h-4 w-4 text-primary" /> {new Date(upcomingMatch.date).toLocaleString()}
                     </p>
                     <p>{upcomingMatch.venue}</p>
                   </div>
@@ -82,21 +82,21 @@ export default function Home() {
               )}
               {recentResult && (
                  <div className="bg-black/30 backdrop-blur-md border border-primary/50 shadow-lg shadow-primary/20 hover:border-primary hover:shadow-primary/40 transition-all duration-300 rounded-2xl p-6">
-                  <h3 className="font-headline text-2xl text-center text-primary-foreground mb-4">Recent Result</h3>
+                  <h3 className="font-headline text-2xl text-center text-primary mb-4">Recent Result</h3>
                   <div className="flex justify-around items-center mb-6">
                     <div className="flex flex-col items-center gap-2 text-primary-foreground">
                       <Icons.logo className="h-16 w-16" />
-                      <p className="font-bold mt-2 text-center">{recentResult.homeTeam}</p>
+                      <p className="font-bold mt-2 text-center text-white">{recentResult.homeTeam}</p>
                     </div>
-                    <span className="text-5xl font-bold text-primary-foreground">{recentResult.score}</span>
+                    <span className="text-5xl font-bold text-white">{recentResult.score}</span>
                      <div className="flex flex-col items-center gap-2 text-primary-foreground">
-                      <Shield className="h-16 w-16 text-muted-foreground" />
-                      <p className="font-bold mt-2 text-center">{recentResult.awayTeam}</p>
+                      <Shield className="h-16 w-16 text-white" />
+                      <p className="font-bold mt-2 text-center text-white">{recentResult.awayTeam}</p>
                     </div>
                   </div>
-                   <div className="text-center space-y-2 text-muted-foreground">
+                   <div className="text-center space-y-2 text-white/80">
                     <p className="flex items-center justify-center gap-2">
-                      <Calendar className="h-4 w-4" /> {new Date(recentResult.date).toLocaleDateString()}
+                      <Calendar className="h-4 w-4 text-primary" /> {new Date(recentResult.date).toLocaleDateString()}
                     </p>
                      <p>{recentResult.venue}</p>
                   </div>
