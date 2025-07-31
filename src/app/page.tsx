@@ -25,9 +25,9 @@ export default function Home() {
         {/* Hero Section */}
         <section className="relative h-[60vh] min-h-[400px] w-full flex items-center justify-center text-primary-foreground bg-gray-900">
           <Image
-            src="https://placehold.co/1920x1080.png"
-            alt="Mbabane Highlanders Stadium"
-            data-ai-hint="stadium football"
+            src="/players.jpg"
+            alt="Mbabane Highlanders team"
+            data-ai-hint="team photo"
             layout="fill"
             objectFit="cover"
             className="absolute inset-0 z-0 opacity-30"
