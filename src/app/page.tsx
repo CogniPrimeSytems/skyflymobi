@@ -178,25 +178,25 @@ export default function Home() {
           <section className="py-12 md:py-16">
              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <Link href="/tickets" className="group block">
-                    <Card className="text-center p-8 h-full shadow-lg hover:shadow-xl transition-shadow duration-300 hover:border-primary">
-                        <Ticket className="h-12 w-12 mx-auto text-primary group-hover:scale-110 transition-transform"/>
-                        <h3 className="mt-4 text-2xl font-headline font-bold">Buy Tickets</h3>
-                        <p className="mt-2 text-muted-foreground">Secure your seat for the next big game.</p>
-                    </Card>
+                    <div className="text-center p-8 h-full bg-black/30 backdrop-blur-md border border-primary/50 shadow-lg shadow-primary/20 hover:border-primary hover:shadow-primary/40 transition-all duration-300 rounded-2xl">
+                        <Ticket className="h-12 w-12 mx-auto text-primary group-hover:scale-110 transition-transform duration-300"/>
+                        <h3 className="mt-4 text-2xl font-headline font-bold text-white">Buy Tickets</h3>
+                        <p className="mt-2 text-white/80">Secure your seat for the next big game.</p>
+                    </div>
                 </Link>
                  <Link href="/store" className="group block">
-                    <Card className="text-center p-8 h-full shadow-lg hover:shadow-xl transition-shadow duration-300 hover:border-primary">
-                        <Shirt className="h-12 w-12 mx-auto text-primary group-hover:scale-110 transition-transform"/>
-                        <h3 className="mt-4 text-2xl font-headline font-bold">Team Store</h3>
-                        <p className="mt-2 text-muted-foreground">Get the latest official merchandise.</p>
-                    </Card>
+                    <div className="text-center p-8 h-full bg-black/30 backdrop-blur-md border border-primary/50 shadow-lg shadow-primary/20 hover:border-primary hover:shadow-primary/40 transition-all duration-300 rounded-2xl">
+                        <Shirt className="h-12 w-12 mx-auto text-primary group-hover:scale-110 transition-transform duration-300"/>
+                        <h3 className="mt-4 text-2xl font-headline font-bold text-white">Team Store</h3>
+                        <p className="mt-2 text-white/80">Get the latest official merchandise.</p>
+                    </div>
                 </Link>
                  <Link href="/fan-zone" className="group block">
-                    <Card className="text-center p-8 h-full shadow-lg hover:shadow-xl transition-shadow duration-300 hover:border-primary">
-                        <Newspaper className="h-12 w-12 mx-auto text-primary group-hover:scale-110 transition-transform"/>
-                        <h3 className="mt-4 text-2xl font-headline font-bold">Fan Zone</h3>
-                        <p className="mt-2 text-muted-foreground">Join the community and get exclusive content.</p>
-                    </Card>
+                    <div className="text-center p-8 h-full bg-black/30 backdrop-blur-md border border-primary/50 shadow-lg shadow-primary/20 hover:border-primary hover:shadow-primary/40 transition-all duration-300 rounded-2xl">
+                        <Newspaper className="h-12 w-12 mx-auto text-primary group-hover:scale-110 transition-transform duration-300"/>
+                        <h3 className="mt-4 text-2xl font-headline font-bold text-white">Fan Zone</h3>
+                        <p className="mt-2 text-white/80">Join the community and get exclusive content.</p>
+                    </div>
                 </Link>
              </div>
           </section>
