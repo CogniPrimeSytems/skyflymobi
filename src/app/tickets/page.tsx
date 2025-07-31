@@ -1,3 +1,4 @@
+
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { matches } from "@/lib/placeholder-data";
@@ -63,7 +64,7 @@ export default function TicketsPage() {
                             <Image src="/pass.png" alt="Season Pass" layout="fill" objectFit="cover" className="rounded-t-lg" />
                         </div>
                         <CardHeader>
-                            <CardTitle className="font-headline">2024/25 Season Pass</CardTitle>
+                            <CardTitle className="font-headline">2025/26 Season Pass</CardTitle>
                             <CardDescription>Become a true part of the club. Access to all home league games.</CardDescription>
                         </CardHeader>
                         <CardContent>
