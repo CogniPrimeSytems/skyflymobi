@@ -3,7 +3,7 @@
 
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Activity, CreditCard, DollarSign, Users, PlusCircle, BarChart2, TrendingUp, TrendingDown, Minus, MoreVertical } from 'lucide-react';
+import { Activity, CreditCard, DollarSign, Users, PlusCircle, BarChart2, TrendingUp, TrendingDown, Minus, MoreVertical, CheckCircle, XCircle, AlertCircle } from 'lucide-react';
 import {
   Table,
   TableBody,
@@ -51,6 +51,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { cn } from '@/lib/utils';
 
 const generateSalesData = () => [
   { name: "Jan", total: Math.floor(Math.random() * 5000) + 1000 },
@@ -176,6 +177,7 @@ export default function DashboardPage() {
       stats: editingPlayer?.stats || {},
       form: editingPlayer?.form || [],
       matchHistory: editingPlayer?.matchHistory || [],
+      registrationStatus: formData.get('registrationStatus') as string,
     };
     if (editingPlayer) {
         setPlayers(players.map(p => p.id === newPlayer.id ? newPlayer : p));
@@ -204,6 +206,12 @@ export default function DashboardPage() {
              <p>Loading...</p>
         </div>
     );
+  }
+
+  const getMatchName = (matchId: number | null) => {
+      if (!matchId) return 'N/A';
+      const match = initialMatches.find(m => m.id === matchId);
+      return match ? `${match.homeTeam} vs ${match.awayTeam}` : 'Unknown Match';
   }
   
   return (
@@ -528,7 +536,7 @@ export default function DashboardPage() {
                 <CardHeader className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                     <div>
                         <CardTitle>Players</CardTitle>
-                        <CardDescription>Manage player profiles and track their performance.</CardDescription>
+                        <CardDescription>Manage player profiles, registration, and match assignments.</CardDescription>
                     </div>
                     <Dialog open={isAddPlayerOpen} onOpenChange={setAddPlayerOpen}>
                         <DialogTrigger asChild>
@@ -559,6 +567,10 @@ export default function DashboardPage() {
                                         <Label htmlFor="bio" className="text-right">Bio</Label>
                                         <Textarea id="bio" name="bio" defaultValue={editingPlayer?.bio} className="col-span-3" />
                                     </div>
+                                     <div className="grid grid-cols-4 items-center gap-4">
+                                        <Label htmlFor="registrationStatus" className="text-right">Registration</Label>
+                                        <Input id="registrationStatus" name="registrationStatus" defaultValue={editingPlayer?.registrationStatus} className="col-span-3" />
+                                    </div>
                                 </div>
                                 <DialogFooter>
                                     <Button type="submit">Save</Button>
@@ -567,129 +579,95 @@ export default function DashboardPage() {
                         </DialogContent>
                     </Dialog>
                 </CardHeader>
-                <CardContent className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-                    {players.map(player => (
-                        <Card key={player.id} className="flex flex-col">
-                            <CardHeader className="flex-row gap-4 items-center">
-                                <div className="relative h-16 w-16">
-                                     <Image src={player.imageUrl} alt={player.name} layout="fill" objectFit="cover" className="rounded-full"/>
-                                </div>
-                                <div>
-                                    <CardTitle className="text-lg">{player.name}</CardTitle>
-                                    <CardDescription>#{player.number} • {player.position}</CardDescription>
-                                </div>
-                            </CardHeader>
-                            <CardContent className="flex-grow">
-                                <div className="flex justify-around text-center text-sm">
-                                    <div>
-                                        <p className="font-bold text-lg">{player.stats.Appearances}</p>
-                                        <p className="text-muted-foreground">Played</p>
-                                    </div>
-                                    <div>
-                                        <p className="font-bold text-lg">{player.stats.Goals ?? player.stats['Clean Sheets'] ?? 0}</p>
-                                        <p className="text-muted-foreground">{player.stats.Goals ? 'Goals' : 'Clean Sheets'}</p>
-                                    </div>
-                                    <div>
-                                        <p className="font-bold text-lg">{player.stats.Assists ?? 'N/A'}</p>
-                                        <p className="text-muted-foreground">Assists</p>
-                                    </div>
-                                </div>
-                                <div className="flex items-center justify-center gap-1 mt-2">
-                                    <span className="text-xs text-muted-foreground mr-1">Form:</span>
-                                    {player.form.map((res, i) => {
-                                        if (res === 'W') return <TrendingUp key={i} className="h-4 w-4 text-green-500" title="Win"/>
-                                        if (res === 'L') return <TrendingDown key={i} className="h-4 w-4 text-red-500" title="Loss"/>
-                                        return <Minus key={i} className="h-4 w-4 text-gray-500" title="Draw"/>
-                                    })}
-                                </div>
-                            </CardContent>
-                            <CardFooter className="flex gap-2">
-                               <Dialog>
-                                   <DialogTrigger asChild>
-                                      <Button variant="outline" className="w-full">View Stats</Button>
-                                   </DialogTrigger>
-                                   <DialogContent className="max-w-2xl">
-                                       <DialogHeader>
-                                           <DialogTitle>{player.name} - Statistics</DialogTitle>
-                                           <DialogDescription>{player.bio}</DialogDescription>
-                                       </DialogHeader>
-                                       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
-                                            <div>
-                                                <h4 className="font-semibold mb-2">Career Stats</h4>
-                                                <div className="grid grid-cols-2 gap-4">
-                                                    {Object.entries(player.stats).map(([key, value]) => (
-                                                        <div key={key} className="bg-muted p-3 rounded-lg">
-                                                            <p className="text-2xl font-bold">{value}</p>
-                                                            <p className="text-sm text-muted-foreground">{key}</p>
-                                                        </div>
-                                                    ))}
-                                                </div>
-                                            </div>
-                                            <div>
-                                                <h4 className="font-semibold mb-2">Recent Matches</h4>
-                                                <Table>
-                                                    <TableHeader>
-                                                        <TableRow>
-                                                            <TableHead>Opponent</TableHead>
-                                                            <TableHead>Result</TableHead>
-                                                            <TableHead>Perf.</TableHead>
-                                                        </TableRow>
-                                                    </TableHeader>
-                                                    <TableBody>
-                                                        {player.matchHistory.map((match, i) => (
-                                                             <TableRow key={i}>
-                                                                <TableCell>{match.opponent}</TableCell>
-                                                                <TableCell>{match.result}</TableCell>
-                                                                <TableCell>{match.performance}</TableCell>
-                                                             </TableRow>
-                                                        ))}
-                                                    </TableBody>
-                                                </Table>
-                                            </div>
-                                       </div>
-                                       <DialogFooter>
-                                           <DialogClose asChild>
-                                               <Button>Close</Button>
-                                           </DialogClose>
-                                       </DialogFooter>
-                                   </DialogContent>
-                               </Dialog>
-                                <DropdownMenu>
-                                  <DropdownMenuTrigger asChild>
-                                    <Button variant="ghost" size="icon" className="h-9 w-9">
-                                      <MoreVertical className="h-4 w-4" />
-                                    </Button>
-                                  </DropdownMenuTrigger>
-                                  <DropdownMenuContent align="end">
-                                    <DropdownMenuItem onClick={() => handleEditPlayer(player)}>
-                                      Edit
-                                    </DropdownMenuItem>
-                                    <AlertDialog>
-                                      <AlertDialogTrigger asChild>
-                                        <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="text-destructive">
-                                          Delete
-                                        </DropdownMenuItem>
-                                      </AlertDialogTrigger>
-                                      <AlertDialogContent>
-                                        <AlertDialogHeader>
-                                          <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-                                          <AlertDialogDescription>
-                                            This action cannot be undone. This will permanently delete the player profile.
-                                          </AlertDialogDescription>
-                                        </AlertDialogHeader>
-                                        <AlertDialogFooter>
-                                          <AlertDialogCancel>Cancel</AlertDialogCancel>
-                                          <AlertDialogAction onClick={() => handleDeletePlayer(player.id)} className="bg-destructive hover:bg-destructive/90">
-                                            Delete
-                                          </AlertDialogAction>
-                                        </AlertDialogFooter>
-                                      </AlertDialogContent>
-                                    </AlertDialog>
-                                  </DropdownMenuContent>
-                                </DropdownMenu>
-                            </CardFooter>
-                        </Card>
-                    ))}
+                <CardContent>
+                   <Table>
+                        <TableHeader>
+                            <TableRow>
+                                <TableHead>Player</TableHead>
+                                <TableHead>Position</TableHead>
+                                <TableHead>Registration Status</TableHead>
+                                <TableHead>Current Match</TableHead>
+                                <TableHead>Upcoming</TableHead>
+                                <TableHead className="text-right">Actions</TableHead>
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                            {players.map(player => (
+                                <TableRow key={player.id}>
+                                    <TableCell className="font-medium">
+                                      <div className="flex items-center gap-3">
+                                        <div className="relative h-10 w-10">
+                                            <Image src={player.imageUrl} alt={player.name} layout="fill" objectFit="cover" className="rounded-full"/>
+                                        </div>
+                                        <div>
+                                          <p>{player.name}</p>
+                                          <p className="text-sm text-muted-foreground">#{player.number}</p>
+                                        </div>
+                                      </div>
+                                    </TableCell>
+                                    <TableCell>{player.position}</TableCell>
+                                    <TableCell>
+                                        <Badge variant="outline" className={cn(
+                                          player.registrationStatus === 'Approved' && 'bg-green-100 text-green-800 border-green-300',
+                                          player.registrationStatus === 'Pending' && 'bg-yellow-100 text-yellow-800 border-yellow-300',
+                                          player.registrationStatus === 'Not Registered' && 'bg-red-100 text-red-800 border-red-300'
+                                        )}>
+                                          {player.registrationStatus === 'Approved' && <CheckCircle className="mr-1 h-3 w-3" />}
+                                          {player.registrationStatus === 'Pending' && <AlertCircle className="mr-1 h-3 w-3" />}
+                                          {player.registrationStatus === 'Not Registered' && <XCircle className="mr-1 h-3 w-3" />}
+                                          {player.registrationStatus}
+                                        </Badge>
+                                    </TableCell>
+                                    <TableCell>{getMatchName(player.currentMatch)}</TableCell>
+                                    <TableCell>
+                                        <div className="flex flex-col gap-1">
+                                            {player.upcomingMatches.map(id => (
+                                                <Badge key={id} variant="secondary">{getMatchName(id)}</Badge>
+                                            ))}
+                                        </div>
+                                    </TableCell>
+                                     <TableCell className="text-right">
+                                        <DropdownMenu>
+                                          <DropdownMenuTrigger asChild>
+                                            <Button variant="ghost" size="icon" className="h-8 w-8">
+                                              <MoreVertical className="h-4 w-4" />
+                                            </Button>
+                                          </DropdownMenuTrigger>
+                                          <DropdownMenuContent align="end">
+                                            <DropdownMenuItem onClick={() => handleEditPlayer(player)}>
+                                              Edit
+                                            </DropdownMenuItem>
+                                             <DropdownMenuItem asChild>
+                                                <Link href={`/team/${player.id}`}>View Profile</Link>
+                                            </DropdownMenuItem>
+                                            <AlertDialog>
+                                              <AlertDialogTrigger asChild>
+                                                <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="text-destructive">
+                                                  Delete
+                                                </DropdownMenuItem>
+                                              </AlertDialogTrigger>
+                                              <AlertDialogContent>
+                                                <AlertDialogHeader>
+                                                  <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                                                  <AlertDialogDescription>
+                                                    This action cannot be undone. This will permanently delete the player profile.
+                                                  </AlertDialogDescription>
+                                                </AlertDialogHeader>
+                                                <AlertDialogFooter>
+                                                  <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                                  <AlertDialogAction onClick={() => handleDeletePlayer(player.id)} className="bg-destructive hover:bg-destructive/90">
+                                                    Delete
+                                                  </AlertDialogAction>
+                                                </AlertDialogFooter>
+                                              </AlertDialogContent>
+                                            </AlertDialog>
+                                          </DropdownMenuContent>
+                                        </DropdownMenu>
+                                    </TableCell>
+                                </TableRow>
+                            ))}
+                        </TableBody>
+                   </Table>
                 </CardContent>
             </Card>
           </TabsContent>

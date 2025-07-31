@@ -102,7 +102,10 @@ export const players = [
             { opponent: 'Green Mamba', result: '1-1', performance: 'Assist' },
             { opponent: 'Mbabane Swallows', result: '1-0', performance: '90 Mins' },
             { opponent: 'Denver Sundowns', result: '3-1', performance: '2 Goals' },
-        ]
+        ],
+        registrationStatus: 'Approved',
+        upcomingMatches: [3, 4],
+        currentMatch: 5,
     },
     {
         id: 2,
@@ -119,7 +122,10 @@ export const players = [
             { opponent: 'Green Mamba', result: '1-1', performance: '1 Assist' },
             { opponent: 'Mbabane Swallows', result: '1-0', performance: '90 Mins' },
             { opponent: 'Denver Sundowns', result: '3-1', performance: '90 Mins' },
-        ]
+        ],
+        registrationStatus: 'Approved',
+        upcomingMatches: [3, 4],
+        currentMatch: 5,
     },
     {
         id: 3,
@@ -136,7 +142,10 @@ export const players = [
             { opponent: 'Green Mamba', result: '1-1', performance: '90 Mins' },
             { opponent: 'Mbabane Swallows', result: '1-0', performance: 'Clean Sheet' },
             { opponent: 'Denver Sundowns', result: '3-1', performance: '90 Mins' },
-        ]
+        ],
+        registrationStatus: 'Pending',
+        upcomingMatches: [3, 4],
+        currentMatch: null,
     },
     {
         id: 4,
@@ -153,7 +162,25 @@ export const players = [
             { opponent: 'Green Mamba', result: '1-1', performance: '5 Saves' },
             { opponent: 'Mbabane Swallows', result: '1-0', performance: 'Clean Sheet' },
             { opponent: 'Denver Sundowns', result: '3-1', performance: '4 Saves' },
-        ]
+        ],
+        registrationStatus: 'Approved',
+        upcomingMatches: [3, 4],
+        currentMatch: 5,
+    },
+    {
+        id: 5,
+        name: 'Jabulani Dube',
+        position: 'Midfielder',
+        number: 14,
+        imageUrl: 'https://placehold.co/400x400.png',
+        imageHint: 'soccer player',
+        bio: 'A young, energetic midfielder with a promising future.',
+        stats: { 'Appearances': 25, 'Goals': 3, 'Assists': 5 },
+        form: ['W', 'L', 'W', 'D', 'W'],
+        matchHistory: [],
+        registrationStatus: 'Not Registered',
+        upcomingMatches: [],
+        currentMatch: null,
     }
 ];
 
