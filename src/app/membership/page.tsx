@@ -1,0 +1,228 @@
+
+'use client';
+
+import { useForm, Controller } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import * as z from 'zod';
+import { Button } from '@/components/ui/button';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { useToast } from '@/hooks/use-toast';
+import { ArrowRight, Star } from 'lucide-react';
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+
+const membershipSchema = z.object({
+  fullName: z.string().min(2, 'Full name is required'),
+  email: z.string().email('Invalid email address'),
+  country: z.string().min(2, 'Country is required'),
+  membershipTier: z.enum(['gold', 'silver', 'bronze'], {
+    required_error: 'You need to select a membership tier.',
+  }),
+});
+
+type MembershipFormValues = z.infer<typeof membershipSchema>;
+
+export default function MembershipPage() {
+  const { toast } = useToast();
+  const form = useForm<MembershipFormValues>({
+    resolver: zodResolver(membershipSchema),
+    defaultValues: {
+      fullName: '',
+      email: '',
+      country: '',
+    },
+  });
+
+  const onSubmit = (data: MembershipFormValues) => {
+    console.log(data);
+    toast({
+      title: 'Registration Successful!',
+      description: `Welcome, ${data.fullName}! You are now a ${data.membershipTier} member.`,
+    });
+    form.reset();
+  };
+
+  return (
+    <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+      <div className="max-w-4xl mx-auto">
+        <div className="text-center mb-12">
+          <h1 className="text-4xl md:text-5xl font-headline font-bold flex items-center justify-center gap-3">
+            <Star className="h-10 w-10 text-primary" />
+            Join the Family
+          </h1>
+          <p className="mt-4 text-lg text-muted-foreground">
+            Become an official member of the Mbabane Highlanders and enjoy exclusive benefits.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+            <div className="space-y-8">
+               <Card className="bg-primary text-primary-foreground border-yellow-400 border-2 shadow-lg">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2"><Star className="h-6 w-6"/> Gold Tier</CardTitle>
+                    <CardDescription className="text-primary-foreground/80">The ultimate fan experience.</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                     <p className="text-3xl font-bold mb-4">R2000.00 <span className="text-sm font-normal">/year</span></p>
+                     <ul className="space-y-2 text-sm">
+                        <li>✔️ Season Pass for all home games</li>
+                        <li>✔️ Exclusive signed merchandise</li>
+                        <li>✔️ Meet & Greet with players</li>
+                         <li>✔️ 15% Store Discount</li>
+                     </ul>
+                  </CardContent>
+                </Card>
+                 <Card>
+                  <CardHeader>
+                    <CardTitle>Silver Tier</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                     <p className="text-2xl font-bold mb-2">R1200.00 <span className="text-sm font-normal">/year</span></p>
+                     <ul className="space-y-1 text-sm text-muted-foreground">
+                        <li>✔️ Season Pass for all home games</li>
+                        <li>✔️ 10% Store Discount</li>
+                     </ul>
+                  </CardContent>
+                </Card>
+                 <Card>
+                  <CardHeader>
+                    <CardTitle>Bronze Tier</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-2xl font-bold mb-2">R500.00 <span className="text-sm font-normal">/year</span></p>
+                     <ul className="space-y-1 text-sm text-muted-foreground">
+                        <li>✔️ 5 free home game tickets</li>
+                        <li>✔️ 5% Store Discount</li>
+                     </ul>
+                  </CardContent>
+                </Card>
+            </div>
+            <div>
+              <Card className="shadow-2xl">
+                <CardHeader>
+                  <CardTitle className="font-headline text-2xl">Membership Registration</CardTitle>
+                  <CardDescription>Fill out the form below to become a member.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <Form {...form}>
+                    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                      <FormField
+                        control={form.control}
+                        name="fullName"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Full Name</FormLabel>
+                            <FormControl>
+                              <Input placeholder="Enter your full name" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                       <FormField
+                        control={form.control}
+                        name="email"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Email Address</FormLabel>
+                            <FormControl>
+                              <Input type="email" placeholder="m@example.com" {...field} />
+                            </FormControl>
+                             <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                       <FormField
+                          control={form.control}
+                          name="country"
+                          render={({ field }) => (
+                            <FormItem>
+                              <FormLabel>Country</FormLabel>
+                              <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                <FormControl>
+                                  <SelectTrigger>
+                                    <SelectValue placeholder="Select your country" />
+                                  </SelectTrigger>
+                                </FormControl>
+                                <SelectContent>
+                                  <SelectItem value="Eswatini">Eswatini</SelectItem>
+                                  <SelectItem value="South Africa">South Africa</SelectItem>
+                                  <SelectItem value="Mozambique">Mozambique</SelectItem>
+                                  <SelectItem value="Other">Other</SelectItem>
+                                </SelectContent>
+                              </Select>
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
+                      <FormField
+                          control={form.control}
+                          name="membershipTier"
+                          render={({ field }) => (
+                            <FormItem className="space-y-3">
+                              <FormLabel>Select Membership Tier</FormLabel>
+                              <FormControl>
+                                <RadioGroup
+                                  onValueChange={field.onChange}
+                                  defaultValue={field.value}
+                                  className="flex flex-col space-y-1"
+                                >
+                                  <FormItem className="flex items-center space-x-3 space-y-0">
+                                    <FormControl>
+                                      <RadioGroupItem value="gold" />
+                                    </FormControl>
+                                    <FormLabel className="font-normal">
+                                      Gold Tier (R2000.00/year)
+                                    </FormLabel>
+                                  </FormItem>
+                                  <FormItem className="flex items-center space-x-3 space-y-0">
+                                    <FormControl>
+                                      <RadioGroupItem value="silver" />
+                                    </FormControl>
+                                    <FormLabel className="font-normal">
+                                      Silver Tier (R1200.00/year)
+                                    </FormLabel>
+                                  </FormItem>
+                                  <FormItem className="flex items-center space-x-3 space-y-0">
+                                    <FormControl>
+                                      <RadioGroupItem value="bronze" />
+                                    </FormControl>
+                                    <FormLabel className="font-normal">
+                                      Bronze Tier (R500.00/year)
+                                    </FormLabel>
+                                  </FormItem>
+                                </RadioGroup>
+                              </FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
+
+                      <Button type="submit" className="w-full" size="lg">
+                        Proceed to Payment <ArrowRight className="ml-2"/>
+                      </Button>
+                    </form>
+                  </Form>
+                </CardContent>
+              </Card>
+            </div>
+        </div>
+      </div>
+    </div>
+  );
+}

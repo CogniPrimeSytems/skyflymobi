@@ -30,6 +30,7 @@ export function Footer() {
             <ul className="space-y-2 text-sm">
               <li><Link href="/history" className="hover:text-primary transition-colors">Club History</Link></li>
               <li><Link href="/fan-zone" className="hover:text-primary transition-colors">Fan Zone</Link></li>
+               <li><Link href="/membership" className="hover:text-primary transition-colors">Membership</Link></li>
               <li><Link href="/store" className="hover:text-primary transition-colors">Store</Link></li>
               <li><Link href="/contact" className="hover:text-primary transition-colors">Contact Us</Link></li>
             </ul>
