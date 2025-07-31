@@ -1,3 +1,216 @@
+import Image from 'next/image';
+import Link from 'next/link';
+import {
+  ArrowRight,
+  Calendar,
+  Ticket,
+  Shirt,
+  Newspaper,
+  Shield,
+  Twitter,
+} from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Icons } from '@/components/icons';
+import { news, matches, products, socialPosts } from '@/lib/placeholder-data';
+
 export default function Home() {
-  return <></>;
+  const upcomingMatch = matches.find(m => m.status === 'Upcoming');
+  const recentResult = matches.find(m => m.status !== 'Upcoming');
+
+  return (
+    <div className="flex flex-col min-h-screen">
+      <main className="flex-1">
+        {/* Hero Section */}
+        <section className="relative h-[60vh] min-h-[400px] w-full flex items-center justify-center text-primary-foreground bg-gray-900">
+          <Image
+            src="https://placehold.co/1920x1080.png"
+            alt="Mbabane Highlanders Stadium"
+            data-ai-hint="stadium football"
+            layout="fill"
+            objectFit="cover"
+            className="absolute inset-0 z-0 opacity-30"
+          />
+          <div className="relative z-10 text-center p-4">
+            <Icons.logo className="h-24 w-24 mx-auto mb-4 text-primary" />
+            <h1 className="text-4xl md:text-6xl font-headline font-bold tracking-tight">
+              Mbabane Highlanders AM FC
+            </h1>
+            <p className="mt-4 text-lg md:text-xl max-w-2xl mx-auto">
+              Ezimnyama Ngenkani! For the Love of the Game, For the Heart of Mbabane.
+            </p>
+            <Button asChild className="mt-8" size="lg">
+              <Link href="/tickets">
+                Get Tickets <Ticket className="ml-2" />
+              </Link>
+            </Button>
+          </div>
+        </section>
+
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Match Center */}
+          <section className="py-12 md:py-16">
+            <h2 className="text-3xl font-headline font-bold text-center mb-8">
+              Match Center
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {upcomingMatch && (
+                <Card className="shadow-lg hover:shadow-xl transition-shadow duration-300">
+                  <CardHeader>
+                    <CardTitle className="font-headline text-center">Upcoming Match</CardTitle>
+                  </CardHeader>
+                  <CardContent className="text-center">
+                    <div className="flex justify-around items-center mb-4">
+                      <div className="flex flex-col items-center">
+                        <Icons.logo className="h-16 w-16 text-primary" />
+                        <p className="font-bold mt-2">{upcomingMatch.homeTeam}</p>
+                      </div>
+                      <span className="text-2xl font-bold text-muted-foreground">VS</span>
+                      <div className="flex flex-col items-center">
+                         <Shield className="h-16 w-16 text-muted-foreground" />
+                        <p className="font-bold mt-2">{upcomingMatch.awayTeam}</p>
+                      </div>
+                    </div>
+                    <p className="flex items-center justify-center gap-2 text-muted-foreground">
+                      <Calendar className="h-4 w-4" /> {new Date(upcomingMatch.date).toLocaleString()}
+                    </p>
+                    <p className="mt-2 text-muted-foreground">{upcomingMatch.venue}</p>
+                    <Button asChild className="mt-4" variant="outline">
+                      <Link href="/tickets">Match Details</Link>
+                    </Button>
+                  </CardContent>
+                </Card>
+              )}
+              {recentResult && (
+                <Card className="shadow-lg hover:shadow-xl transition-shadow duration-300">
+                  <CardHeader>
+                    <CardTitle className="font-headline text-center">Recent Result</CardTitle>
+                  </CardHeader>
+                  <CardContent className="text-center">
+                    <div className="flex justify-around items-center mb-4">
+                      <div className="flex flex-col items-center">
+                        <Icons.logo className="h-16 w-16 text-primary" />
+                        <p className="font-bold mt-2">{recentResult.homeTeam}</p>
+                      </div>
+                      <span className="text-4xl font-bold">{recentResult.score}</span>
+                       <div className="flex flex-col items-center">
+                        <Shield className="h-16 w-16 text-muted-foreground" />
+                        <p className="font-bold mt-2">{recentResult.awayTeam}</p>
+                      </div>
+                    </div>
+                     <p className="flex items-center justify-center gap-2 text-muted-foreground">
+                      <Calendar className="h-4 w-4" /> {new Date(recentResult.date).toLocaleDateString()}
+                    </p>
+                    <p className="mt-2 text-muted-foreground">{recentResult.venue}</p>
+                    <Button asChild className="mt-4" variant="outline">
+                      <Link href="/matches">View Highlights</Link>
+                    </Button>
+                  </CardContent>
+                </Card>
+              )}
+            </div>
+          </section>
+
+          {/* Latest News */}
+          <section className="py-12 md:py-16 bg-card rounded-lg p-6 md:p-10">
+            <div className="flex justify-between items-center mb-8">
+              <h2 className="text-3xl font-headline font-bold">Latest News</h2>
+              <Button asChild variant="link">
+                <Link href="/news">
+                  View All News <ArrowRight className="ml-2" />
+                </Link>
+              </Button>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {news.slice(0, 3).map((article) => (
+                <Link key={article.id} href={`/news/${article.slug}`} className="group block">
+                  <Card className="overflow-hidden h-full shadow-lg hover:shadow-xl transition-shadow duration-300">
+                    <div className="relative h-48 w-full">
+                      <Image
+                        src={article.imageUrl}
+                        alt={article.title}
+                        data-ai-hint={article.imageHint}
+                        layout="fill"
+                        objectFit="cover"
+                        className="group-hover:scale-105 transition-transform duration-300"
+                      />
+                    </div>
+                    <CardContent className="p-4">
+                      <Badge variant="destructive" className="mb-2">{article.category}</Badge>
+                      <h3 className="text-lg font-headline font-semibold group-hover:text-primary transition-colors">
+                        {article.title}
+                      </h3>
+                      <p className="text-sm text-muted-foreground mt-2 line-clamp-2">
+                        {article.summary}
+                      </p>
+                       <p className="text-xs text-muted-foreground mt-4">{new Date(article.date).toLocaleDateString()}</p>
+                    </CardContent>
+                  </Card>
+                </Link>
+              ))}
+            </div>
+          </section>
+
+          {/* Quick Links */}
+          <section className="py-12 md:py-16">
+             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <Link href="/tickets" className="group block">
+                    <Card className="text-center p-8 h-full shadow-lg hover:shadow-xl transition-shadow duration-300 hover:border-primary">
+                        <Ticket className="h-12 w-12 mx-auto text-primary group-hover:scale-110 transition-transform"/>
+                        <h3 className="mt-4 text-2xl font-headline font-bold">Buy Tickets</h3>
+                        <p className="mt-2 text-muted-foreground">Secure your seat for the next big game.</p>
+                    </Card>
+                </Link>
+                 <Link href="/store" className="group block">
+                    <Card className="text-center p-8 h-full shadow-lg hover:shadow-xl transition-shadow duration-300 hover:border-primary">
+                        <Shirt className="h-12 w-12 mx-auto text-primary group-hover:scale-110 transition-transform"/>
+                        <h3 className="mt-4 text-2xl font-headline font-bold">Team Store</h3>
+                        <p className="mt-2 text-muted-foreground">Get the latest official merchandise.</p>
+                    </Card>
+                </Link>
+                 <Link href="/fan-zone" className="group block">
+                    <Card className="text-center p-8 h-full shadow-lg hover:shadow-xl transition-shadow duration-300 hover:border-primary">
+                        <Newspaper className="h-12 w-12 mx-auto text-primary group-hover:scale-110 transition-transform"/>
+                        <h3 className="mt-4 text-2xl font-headline font-bold">Fan Zone</h3>
+                        <p className="mt-2 text-muted-foreground">Join the community and get exclusive content.</p>
+                    </Card>
+                </Link>
+             </div>
+          </section>
+
+          {/* Social Feed */}
+          <section className="py-12 md:py-16">
+            <h2 className="text-3xl font-headline font-bold text-center mb-8">From the Sidelines</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {socialPosts.map((post) => (
+                <Card key={post.id} className="flex flex-col p-6 shadow-lg hover:shadow-xl transition-shadow duration-300">
+                  <div className="flex items-start mb-4">
+                    <div className="flex-shrink-0">
+                      <Icons.logo className="h-10 w-10 text-primary" />
+                    </div>
+                    <div className="ml-4">
+                      <div className="flex items-center">
+                        <p className="font-bold font-headline">Mbabane Highlanders</p>
+                        <Twitter className="h-4 w-4 ml-2 text-blue-500" />
+                      </div>
+                      <p className="text-sm text-muted-foreground">@MbabaneHFC</p>
+                    </div>
+                  </div>
+                  <p className="text-sm flex-1">{post.content}</p>
+                  {post.imageUrl && (
+                     <div className="mt-4 rounded-lg overflow-hidden h-40 relative">
+                        <Image src={post.imageUrl} data-ai-hint={post.imageHint} alt="Social media image" layout="fill" objectFit="cover" />
+                     </div>
+                  )}
+                  <p className="text-xs text-muted-foreground mt-4">{new Date(post.timestamp).toLocaleString()}</p>
+                </Card>
+              ))}
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  );
 }

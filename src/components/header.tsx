@@ -1,0 +1,136 @@
+'use client';
+
+import Link from 'next/link';
+import { useState } from 'react';
+import { Menu, Search, X, Globe, Bell } from 'lucide-react';
+import { Button } from './ui/button';
+import { Input } from './ui/input';
+import { Icons } from './icons';
+import { Sheet, SheetContent, SheetTrigger } from './ui/sheet';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+import { cn } from '@/lib/utils';
+import { usePathname } from 'next/navigation';
+
+const navLinks = [
+  { href: '/news', label: 'News' },
+  { href: '/matches', label: 'Matches' },
+  { href: '/team', label: 'Team' },
+  { href: '/store', label: 'Store' },
+  { href: '/tickets', label: 'Tickets' },
+  { href: '/fan-zone', label: 'Fan Zone' },
+];
+
+export function Header() {
+  const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
+
+  return (
+    <header className="sticky top-0 z-50 w-full border-b bg-card text-card-foreground shadow-sm">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex h-16 items-center justify-between">
+          <div className="flex items-center gap-4">
+            <Link href="/" className="flex items-center gap-2">
+              <Icons.logo className="h-10 w-10 text-primary" />
+              <span className="hidden sm:inline-block font-headline font-bold text-lg">
+                Mbabane Highlanders
+              </span>
+            </Link>
+          </div>
+
+          <nav className="hidden md:flex items-center gap-6">
+            {navLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={cn(
+                  'text-sm font-medium transition-colors hover:text-primary',
+                  pathname.startsWith(link.href) ? 'text-primary' : 'text-muted-foreground'
+                )}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-2 md:gap-4">
+            <div className="hidden md:flex items-center gap-2 border rounded-md p-1">
+              <Input type="search" placeholder="Search..." className="h-8 border-none focus-visible:ring-0" />
+              <Button variant="ghost" size="icon" className="h-7 w-7">
+                <Search className="h-4 w-4" />
+              </Button>
+            </div>
+            
+            <Button variant="ghost" size="icon" className="hidden md:inline-flex" aria-label="Notifications">
+              <Bell className="h-5 w-5" />
+            </Button>
+
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon" className="hidden md:inline-flex" aria-label="Select Language">
+                  <Globe className="h-5 w-5" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent>
+                <DropdownMenuItem>English</DropdownMenuItem>
+                <DropdownMenuItem>siSwati</DropdownMenuItem>
+                <DropdownMenuItem>Zulu</DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+
+            <div className="hidden md:flex items-center gap-2">
+              <Button asChild variant="outline" size="sm">
+                <Link href="/login">Login</Link>
+              </Button>
+            </div>
+            
+            <Sheet open={isMobileMenuOpen} onOpenChange={setMobileMenuOpen}>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="icon" className="md:hidden" aria-label="Open menu">
+                  <Menu className="h-6 w-6" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="left" className="w-full sm:w-[320px] bg-card p-0">
+                <div className="flex flex-col h-full">
+                  <div className="flex items-center justify-between p-4 border-b">
+                    <Link href="/" onClick={() => setMobileMenuOpen(false)}>
+                      <Icons.logo className="h-8 w-8 text-primary" />
+                    </Link>
+                    <Button variant="ghost" size="icon" onClick={() => setMobileMenuOpen(false)}>
+                      <X className="h-6 w-6" />
+                    </Button>
+                  </div>
+                  <nav className="flex-1 flex flex-col p-4 space-y-2">
+                    {navLinks.map((link) => (
+                      <Link
+                        key={link.href}
+                        href={link.href}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className={cn(
+                          'px-3 py-2 rounded-md text-base font-medium transition-colors hover:bg-muted',
+                          pathname.startsWith(link.href) ? 'bg-muted text-primary' : 'text-foreground'
+                        )}
+                      >
+                        {link.label}
+                      </Link>
+                    ))}
+                  </nav>
+                  <div className="p-4 border-t">
+                    <Button asChild className="w-full" variant="default" size="sm" onClick={() => setMobileMenuOpen(false)}>
+                      <Link href="/login">Login</Link>
+                    </Button>
+                  </div>
+                </div>
+              </SheetContent>
+            </Sheet>
+
+          </div>
+        </div>
+      </div>
+    </header>
+  );
+}
