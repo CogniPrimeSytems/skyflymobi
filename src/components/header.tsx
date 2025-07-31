@@ -24,19 +24,19 @@ import { useLocalization } from '@/hooks/use-localization';
 import { useIsMobile } from '@/hooks/use-mobile';
 
 const navLinks = [
-  { href: '/news', label: 'News' },
-  { href: '/matches', label: 'Matches' },
-  { href: '/team', label: 'Team' },
-  { href: '/store', label: 'Store' },
-  { href: '/tickets', label: 'Tickets' },
-  { href: '/fan-zone', label: 'Fan Zone' },
+  { href: '/news', labelKey: 'news' },
+  { href: '/matches', labelKey: 'matches' },
+  { href: '/team', labelKey: 'team' },
+  { href: '/store', labelKey: 'store' },
+  { href: '/tickets', labelKey: 'tickets' },
+  { href: '/fan-zone', labelKey: 'fanZone' },
 ];
 
 export function Header() {
   const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
   const { user, logout, loading } = useAuth();
-  const { setLocale } = useLocalization();
+  const { setLocale, t } = useLocalization();
   const isMobile = useIsMobile();
   const [isMounted, setIsMounted] = useState(false);
 
@@ -66,7 +66,7 @@ export function Header() {
               </SheetTrigger>
               <SheetContent side="left" className="w-full sm:w-[320px] bg-card p-0">
                   <SheetHeader className="p-4 border-b">
-                    <SheetTitle className="sr-only">Menu</SheetTitle>
+                    <SheetTitle className="sr-only">{t('menu')}</SheetTitle>
                      <div className="flex items-center justify-between">
                       <Link href="/" onClick={() => setMobileMenuOpen(false)}>
                         <Icons.logo className="h-8 w-8" />
@@ -87,7 +87,7 @@ export function Header() {
                           pathname.startsWith('/dashboard') ? 'bg-muted text-primary' : 'text-foreground'
                         )}
                       >
-                        Dashboard
+                        {t('dashboard')}
                       </Link>
                     )}
                     {navLinks.map((link) => (
@@ -100,7 +100,7 @@ export function Header() {
                           pathname.startsWith(link.href) ? 'bg-muted text-primary' : 'text-foreground'
                         )}
                       >
-                        {link.label}
+                        {t(link.labelKey as any)}
                       </Link>
                     ))}
                   </nav>
@@ -120,32 +120,20 @@ export function Header() {
                         </div>
                     ) : (
                       <Button asChild className="w-full" variant="default" size="sm" onClick={() => setMobileMenuOpen(false)}>
-                        <Link href="/login">Login</Link>
+                        <Link href="/login">{t('login')}</Link>
                       </Button>
                     )}
                   </div>
                 </div>
               </SheetContent>
             </Sheet>
-          </div>
-
-          <nav className="hidden md:flex items-center justify-center gap-4 text-nowrap flex-1">
-            {navLinks.slice(0, 3).map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={cn(
-                  'text-sm font-medium transition-colors hover:text-primary',
-                  pathname.startsWith(link.href) ? 'text-primary' : 'text-muted-foreground'
-                )}
-              >
-                {link.label}
-              </Link>
-            ))}
-             <Link href="/" className="flex items-center gap-2">
+             <Link href="/" className="hidden md:flex items-center gap-2">
               <Icons.logo className="h-12 w-12" />
             </Link>
-            {navLinks.slice(3).map((link) => (
+          </div>
+
+          <nav className="hidden md:flex items-center justify-center gap-6 text-nowrap flex-1">
+            {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
@@ -154,14 +142,14 @@ export function Header() {
                   pathname.startsWith(link.href) ? 'text-primary' : 'text-muted-foreground'
                 )}
               >
-                {link.label}
+                {t(link.labelKey as any)}
               </Link>
             ))}
           </nav>
 
           <div className="flex items-center justify-end gap-2 md:gap-4 md:flex-1">
             <div className="hidden md:flex items-center gap-2 border rounded-md p-1">
-              <Input type="search" placeholder="Search..." className="h-8 border-none focus-visible:ring-0" />
+              <Input type="search" placeholder={t('search')} className="h-8 border-none focus-visible:ring-0" />
               <Button variant="ghost" size="icon" className="h-7 w-7">
                 <Search className="h-4 w-4" />
               </Button>
@@ -208,19 +196,19 @@ export function Header() {
                     <DropdownMenuItem asChild>
                       <Link href="/dashboard">
                         <LayoutDashboard className="mr-2 h-4 w-4" />
-                        <span>Dashboard</span>
+                        <span>{t('dashboard')}</span>
                       </Link>
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem onClick={() => logout()}>
                       <LogOut className="mr-2 h-4 w-4" />
-                      <span>Log out</span>
+                      <span>{t('logout')}</span>
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
               ) : (
                 <Button asChild variant="outline" size="sm">
-                  <Link href="/login">Login</Link>
+                  <Link href="/login">{t('login')}</Link>
                 </Button>
               )}
             </div>

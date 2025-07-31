@@ -1,4 +1,6 @@
 
+'use client';
+
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -16,10 +18,12 @@ import { Badge } from '@/components/ui/badge';
 import { Icons } from '@/components/icons';
 import { news, matches, products, socialPosts } from '@/lib/placeholder-data';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
+import { useLocalization } from '@/hooks/use-localization';
 
 export default function Home() {
   const upcomingMatch = matches.find(m => m.status === 'Upcoming');
   const recentResult = matches.find(m => m.status !== 'Upcoming');
+  const { t } = useLocalization();
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -40,11 +44,11 @@ export default function Home() {
               Mbabane Highlanders AM Football Club
             </h1>
             <p className="mt-4 text-lg md:text-xl max-w-2xl mx-auto text-white">
-              Ezimnyama Ngenkani! For the Love of the Game, For the Heart of the Fans.
+              {t('heroSlogan')}
             </p>
             <Button asChild className="mt-8" size="lg">
               <Link href="/tickets">
-                Get Tickets <Ticket className="ml-2" />
+                {t('getTickets')} <Ticket className="ml-2" />
               </Link>
             </Button>
           </div>
@@ -54,12 +58,12 @@ export default function Home() {
           {/* Match Center */}
            <section className="py-12 md:py-20">
             <h2 className="text-3xl md:text-4xl font-headline font-bold text-center mb-10 text-white">
-              Match Center
+              {t('matchCenter')}
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {upcomingMatch && (
                 <div className="bg-black/30 backdrop-blur-md border border-primary/50 shadow-lg shadow-primary/20 hover:border-primary hover:shadow-primary/40 transition-all duration-300 rounded-2xl p-6">
-                  <h3 className="font-headline text-2xl text-center text-primary mb-4">Upcoming Match</h3>
+                  <h3 className="font-headline text-2xl text-center text-primary mb-4">{t('upcomingMatch')}</h3>
                   <div className="flex justify-around items-center mb-6">
                     <div className="flex flex-col items-center gap-2 text-primary-foreground">
                       <Icons.logo className="h-16 w-16" />
@@ -78,13 +82,13 @@ export default function Home() {
                     <p className="text-white">{upcomingMatch.venue}</p>
                   </div>
                   <Button asChild className="w-full mt-6 bg-primary/10 border-primary/50 border text-white hover:bg-primary/20" variant="outline">
-                    <Link href="/tickets">Match Details</Link>
+                    <Link href="/tickets">{t('matchDetails')}</Link>
                   </Button>
                 </div>
               )}
               {recentResult && (
                  <div className="bg-black/30 backdrop-blur-md border border-primary/50 shadow-lg shadow-primary/20 hover:border-primary hover:shadow-primary/40 transition-all duration-300 rounded-2xl p-6">
-                  <h3 className="font-headline text-2xl text-center text-primary mb-4">Recent Result</h3>
+                  <h3 className="font-headline text-2xl text-center text-primary mb-4">{t('recentResult')}</h3>
                   <div className="flex justify-around items-center mb-6">
                     <div className="flex flex-col items-center gap-2 text-primary-foreground">
                       <Icons.logo className="h-16 w-16" />
@@ -103,7 +107,7 @@ export default function Home() {
                      <p className="text-white">{recentResult.venue}</p>
                   </div>
                   <Button asChild className="w-full mt-6 bg-primary/10 border-primary/50 border text-white hover:bg-primary/20" variant="outline">
-                    <Link href="/matches">View Highlights</Link>
+                    <Link href="/matches">{t('viewHighlights')}</Link>
                   </Button>
                 </div>
               )}
@@ -122,10 +126,10 @@ export default function Home() {
             />
             <div className="relative z-10">
               <div className="flex flex-col sm:flex-row justify-between items-center mb-8 gap-4">
-                <h2 className="text-3xl font-headline font-bold">Latest News</h2>
+                <h2 className="text-3xl font-headline font-bold">{t('latestNews')}</h2>
                 <Button asChild variant="link">
                   <Link href="/news">
-                    View All News <ArrowRight className="ml-2" />
+                    {t('viewAllNews')} <ArrowRight className="ml-2" />
                   </Link>
                 </Button>
               </div>
@@ -179,22 +183,22 @@ export default function Home() {
                 <Link href="/tickets" className="group block">
                     <div className="text-center p-8 h-full bg-black/30 backdrop-blur-md border border-primary/50 shadow-lg shadow-primary/20 hover:border-primary hover:shadow-primary/40 transition-all duration-300 rounded-2xl">
                         <Ticket className="h-12 w-12 mx-auto text-primary group-hover:scale-110 transition-transform duration-300"/>
-                        <h3 className="mt-4 text-2xl font-headline font-bold text-white">Buy Tickets</h3>
-                        <p className="mt-2 text-white/80">Secure your seat for the next big game.</p>
+                        <h3 className="mt-4 text-2xl font-headline font-bold text-white">{t('buyTickets')}</h3>
+                        <p className="mt-2 text-white/80">{t('buyTicketsSub')}</p>
                     </div>
                 </Link>
                  <Link href="/store" className="group block">
                     <div className="text-center p-8 h-full bg-black/30 backdrop-blur-md border border-primary/50 shadow-lg shadow-primary/20 hover:border-primary hover:shadow-primary/40 transition-all duration-300 rounded-2xl">
                         <Shirt className="h-12 w-12 mx-auto text-primary group-hover:scale-110 transition-transform duration-300"/>
-                        <h3 className="mt-4 text-2xl font-headline font-bold text-white">Team Store</h3>
-                        <p className="mt-2 text-white/80">Get the latest official merchandise.</p>
+                        <h3 className="mt-4 text-2xl font-headline font-bold text-white">{t('teamStore')}</h3>
+                        <p className="mt-2 text-white/80">{t('teamStoreSub')}</p>
                     </div>
                 </Link>
                  <Link href="/fan-zone" className="group block">
                     <div className="text-center p-8 h-full bg-black/30 backdrop-blur-md border border-primary/50 shadow-lg shadow-primary/20 hover:border-primary hover:shadow-primary/40 transition-all duration-300 rounded-2xl">
                         <Newspaper className="h-12 w-12 mx-auto text-primary group-hover:scale-110 transition-transform duration-300"/>
-                        <h3 className="mt-4 text-2xl font-headline font-bold text-white">Fan Zone</h3>
-                        <p className="mt-2 text-white/80">Join the community and get exclusive content.</p>
+                        <h3 className="mt-4 text-2xl font-headline font-bold text-white">{t('fanZone')}</h3>
+                        <p className="mt-2 text-white/80">{t('fanZoneSub')}</p>
                     </div>
                 </Link>
              </div>
@@ -202,7 +206,7 @@ export default function Home() {
 
           {/* Social Feed */}
           <section className="py-12 md:py-16">
-            <h2 className="text-3xl font-headline font-bold text-center mb-8">From the Sidelines</h2>
+            <h2 className="text-3xl font-headline font-bold text-center mb-8">{t('fromTheSidelines')}</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {socialPosts.map((post) => (
                 <Card key={post.id} className="flex flex-col p-6 shadow-lg hover:shadow-xl transition-shadow duration-300">

@@ -1,11 +1,16 @@
 
+'use client';
+
 import Link from 'next/link';
 import { Icons } from './icons';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Twitter, Facebook, Instagram, Youtube } from 'lucide-react';
+import { useLocalization } from '@/hooks/use-localization';
 
 export function Footer() {
+  const { t } = useLocalization();
+
   return (
     <footer className="bg-card text-card-foreground border-t">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -18,36 +23,36 @@ export function Footer() {
             <p className="text-sm text-muted-foreground">Ezimnyama Ngenkani!</p>
           </div>
           <div>
-            <h4 className="font-headline font-semibold mb-4">Quick Links</h4>
+            <h4 className="font-headline font-semibold mb-4">{t('quickLinks')}</h4>
             <ul className="space-y-2 text-sm">
-              <li><Link href="/news" className="hover:text-primary transition-colors">News</Link></li>
-              <li><Link href="/matches" className="hover:text-primary transition-colors">Matches</Link></li>
-              <li><Link href="/team" className="hover:text-primary transition-colors">Team</Link></li>
-              <li><Link href="/tickets" className="hover:text-primary transition-colors">Tickets</Link></li>
+              <li><Link href="/news" className="hover:text-primary transition-colors">{t('news')}</Link></li>
+              <li><Link href="/matches" className="hover:text-primary transition-colors">{t('matches')}</Link></li>
+              <li><Link href="/team" className="hover:text-primary transition-colors">{t('team')}</Link></li>
+              <li><Link href="/tickets" className="hover:text-primary transition-colors">{t('tickets')}</Link></li>
             </ul>
           </div>
           <div>
-            <h4 className="font-headline font-semibold mb-4">More</h4>
+            <h4 className="font-headline font-semibold mb-4">{t('more')}</h4>
             <ul className="space-y-2 text-sm">
-              <li><Link href="/history" className="hover:text-primary transition-colors">Club History</Link></li>
-              <li><Link href="/fan-zone" className="hover:text-primary transition-colors">Fan Zone</Link></li>
-               <li><Link href="/membership" className="hover:text-primary transition-colors">Membership</Link></li>
-              <li><Link href="/store" className="hover:text-primary transition-colors">Store</Link></li>
-              <li><Link href="/contact" className="hover:text-primary transition-colors">Contact Us</Link></li>
-              <li><Link href="/privacy-policy" className="hover:text-primary transition-colors">Privacy Policy</Link></li>
+              <li><Link href="/history" className="hover:text-primary transition-colors">{t('clubHistory')}</Link></li>
+              <li><Link href="/fan-zone" className="hover:text-primary transition-colors">{t('fanZone')}</Link></li>
+               <li><Link href="/membership" className="hover:text-primary transition-colors">{t('membership')}</Link></li>
+              <li><Link href="/store" className="hover:text-primary transition-colors">{t('store')}</Link></li>
+              <li><Link href="/contact" className="hover:text-primary transition-colors">{t('contactUs')}</Link></li>
+              <li><Link href="/privacy-policy" className="hover:text-primary transition-colors">{t('privacyPolicy')}</Link></li>
             </ul>
           </div>
           <div className="md:col-span-2 lg:col-span-1">
-            <h4 className="font-headline font-semibold mb-4">Newsletter</h4>
-            <p className="text-sm text-muted-foreground mb-2">Subscribe to our newsletter for the latest updates.</p>
+            <h4 className="font-headline font-semibold mb-4">{t('newsletter')}</h4>
+            <p className="text-sm text-muted-foreground mb-2">{t('newsletterSub')}</p>
             <form className="flex flex-col sm:flex-row gap-2">
-              <Input type="email" placeholder="Your email" className="bg-background" />
-              <Button type="submit" variant="destructive" className="flex-shrink-0">Subscribe</Button>
+              <Input type="email" placeholder={t('yourEmail')} className="bg-background" />
+              <Button type="submit" variant="destructive" className="flex-shrink-0">{t('subscribe')}</Button>
             </form>
           </div>
         </div>
         <div className="mt-8 pt-8 border-t flex flex-col sm:flex-row justify-between items-center">
-          <p className="text-sm text-muted-foreground text-center sm:text-left">&copy; {new Date().getFullYear()} Mbabane Highlanders AM FC. All rights reserved.</p>
+          <p className="text-sm text-muted-foreground text-center sm:text-left">&copy; {new Date().getFullYear()} Mbabane Highlanders AM FC. {t('allRightsReserved')}</p>
           <div className="flex gap-4 mt-4 sm:mt-0">
             <Link href="#" aria-label="Twitter"><Twitter className="h-5 w-5 hover:text-primary transition-colors" /></Link>
             <Link href="#" aria-label="Facebook"><Facebook className="h-5 w-5 hover:text-primary transition-colors" /></Link>
