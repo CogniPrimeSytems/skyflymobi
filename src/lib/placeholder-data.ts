@@ -83,6 +83,13 @@ export const players = [
         imageHint: 'male athlete',
         bio: 'A clinical finisher and team leader, Sipho has been with the club for 5 seasons and is a fan favorite.',
         stats: { 'Appearances': 120, 'Goals': 45, 'Assists': 30 },
+        form: ['W', 'W', 'D', 'W', 'L'],
+        matchHistory: [
+            { opponent: 'Manzini Wanderers', result: '2-1', performance: '1 Goal' },
+            { opponent: 'Green Mamba', result: '1-1', performance: 'Assist' },
+            { opponent: 'Mbabane Swallows', result: '1-0', performance: '90 Mins' },
+            { opponent: 'Denver Sundowns', result: '3-1', performance: '2 Goals' },
+        ]
     },
     {
         id: 2,
@@ -93,6 +100,13 @@ export const players = [
         imageHint: 'male soccer',
         bio: 'The engine of the team, Themba is known for his tireless work rate and precise passing.',
         stats: { 'Appearances': 150, 'Goals': 15, 'Assists': 50 },
+        form: ['W', 'D', 'D', 'W', 'W'],
+        matchHistory: [
+            { opponent: 'Manzini Wanderers', result: '2-1', performance: '90 Mins' },
+            { opponent: 'Green Mamba', result: '1-1', performance: '1 Assist' },
+            { opponent: 'Mbabane Swallows', result: '1-0', performance: '90 Mins' },
+            { opponent: 'Denver Sundowns', result: '3-1', performance: '90 Mins' },
+        ]
     },
     {
         id: 3,
@@ -102,7 +116,14 @@ export const players = [
         imageUrl: 'https://placehold.co/400x400.png',
         imageHint: 'athlete portrait',
         bio: 'A rock at the back, Bongani is a commanding presence in defense, feared by opposing strikers.',
-        stats: { 'Appearances': 140, 'Goals': 5, 'Clean Sheets': 60 },
+        stats: { 'Appearances': 140, 'Tackles': 250, 'Clean Sheets': 60 },
+        form: ['W', 'D', 'W', 'W', 'L'],
+        matchHistory: [
+            { opponent: 'Manzini Wanderers', result: '2-1', performance: 'Clean Sheet' },
+            { opponent: 'Green Mamba', result: '1-1', performance: '90 Mins' },
+            { opponent: 'Mbabane Swallows', result: '1-0', performance: 'Clean Sheet' },
+            { opponent: 'Denver Sundowns', result: '3-1', performance: '90 Mins' },
+        ]
     },
     {
         id: 4,
@@ -113,6 +134,13 @@ export const players = [
         imageHint: 'goalkeeper action',
         bio: 'An agile and brave goalkeeper, Musa has made countless crucial saves for the team.',
         stats: { 'Appearances': 110, 'Saves': 350, 'Clean Sheets': 55 },
+        form: ['D', 'W', 'W', 'L', 'W'],
+        matchHistory: [
+            { opponent: 'Manzini Wanderers', result: '2-1', performance: '3 Saves' },
+            { opponent: 'Green Mamba', result: '1-1', performance: '5 Saves' },
+            { opponent: 'Mbabane Swallows', result: '1-0', performance: 'Clean Sheet' },
+            { opponent: 'Denver Sundowns', result: '3-1', performance: '4 Saves' },
+        ]
     }
 ];
 

@@ -1,9 +1,9 @@
 
 'use client';
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Activity, CreditCard, DollarSign, Users, PlusCircle } from 'lucide-react';
+import { Activity, CreditCard, DollarSign, Users, PlusCircle, BarChart2, TrendingUp, TrendingDown, Minus } from 'lucide-react';
 import {
   Table,
   TableBody,
@@ -12,12 +12,13 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
+import Image from 'next/image';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { news as initialNews, matches as initialMatches, players as initialPlayers } from '@/lib/placeholder-data';
 import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis, Tooltip } from 'recharts';
 import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import {
   Dialog,
   DialogContent,
@@ -26,6 +27,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
+  DialogClose,
 } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -41,6 +43,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
+import { Separator } from '@/components/ui/separator';
 
 const salesData = [
   { name: "Jan", total: Math.floor(Math.random() * 5000) + 1000 },
@@ -70,10 +73,122 @@ export default function DashboardPage() {
   const [news, setNews] = useState(initialNews);
   const [matches, setMatches] = useState(initialMatches);
   const [players, setPlayers] = useState(initialPlayers);
+  
+  const [isMounted, setIsMounted] = useState(false);
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   const [editingArticle, setEditingArticle] = useState<any>(null);
   const [editingMatch, setEditingMatch] = useState<any>(null);
   const [editingPlayer, setEditingPlayer] = useState<any>(null);
+
+  const [isAddNewsOpen, setAddNewsOpen] = useState(false);
+  const [isAddMatchOpen, setAddMatchOpen] = useState(false);
+  const [isAddPlayerOpen, setAddPlayerOpen] = useState(false);
+
+  // Memoize computed values
+  const totalRevenue = useMemo(() => isMounted ? salesData.reduce((acc, curr) => acc + curr.total, 0).toLocaleString('en-ZA', { style: 'currency', currency: 'ZAR' }) : "R0.00", [isMounted]);
+
+  const handleSaveNews = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const newArticle = {
+        id: editingArticle ? editingArticle.id : Date.now(),
+        title: formData.get('title') as string,
+        category: formData.get('category') as string,
+        date: new Date().toISOString(),
+        summary: formData.get('summary') as string,
+        content: '',
+        slug: (formData.get('title') as string).toLowerCase().replace(/\s+/g, '-'),
+        imageUrl: 'https://placehold.co/800x600.png',
+        imageHint: 'soccer action'
+    };
+    if (editingArticle) {
+        setNews(news.map(n => n.id === newArticle.id ? newArticle : n));
+    } else {
+        setNews([newArticle, ...news]);
+    }
+    setEditingArticle(null);
+    setAddNewsOpen(false);
+  };
+  
+  const handleEditNews = (article: any) => {
+    setEditingArticle(article);
+    setAddNewsOpen(true);
+  }
+
+  const handleDeleteNews = (id: number) => {
+    setNews(news.filter(n => n.id !== id));
+  }
+
+  const handleSaveMatch = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const newMatch = {
+        id: editingMatch ? editingMatch.id : Date.now(),
+        homeTeam: formData.get('homeTeam') as string,
+        awayTeam: formData.get('awayTeam') as string,
+        date: new Date(formData.get('date') as string).toISOString(),
+        venue: formData.get('venue') as string,
+        status: formData.get('status') as string,
+        score: formData.get('status') === 'Upcoming' ? 'TBC' : (formData.get('score') as string)
+    };
+    if (editingMatch) {
+        setMatches(matches.map(m => m.id === newMatch.id ? newMatch : m));
+    } else {
+        setMatches([newMatch, ...matches]);
+    }
+    setEditingMatch(null);
+    setAddMatchOpen(false);
+  };
+  
+  const handleEditMatch = (match: any) => {
+    setEditingMatch(match);
+    setAddMatchOpen(true);
+  }
+
+  const handleDeleteMatch = (id: number) => {
+    setMatches(matches.filter(m => m.id !== id));
+  }
+
+  const handleSavePlayer = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const newPlayer = {
+      ...editingPlayer,
+      id: editingPlayer ? editingPlayer.id : Date.now(),
+      name: formData.get('name') as string,
+      position: formData.get('position') as string,
+      number: parseInt(formData.get('number') as string),
+      bio: formData.get('bio') as string,
+      imageUrl: editingPlayer?.imageUrl || 'https://placehold.co/400x400.png',
+      imageHint: editingPlayer?.imageHint || 'player portrait',
+      stats: editingPlayer?.stats || {},
+      form: editingPlayer?.form || [],
+      matchHistory: editingPlayer?.matchHistory || [],
+    };
+    if (editingPlayer) {
+        setPlayers(players.map(p => p.id === newPlayer.id ? newPlayer : p));
+    } else {
+        setPlayers([newPlayer, ...players]);
+    }
+    setEditingPlayer(null);
+    setAddPlayerOpen(false);
+  };
+
+  const handleEditPlayer = (player: any) => {
+    setEditingPlayer(player);
+    setAddPlayerOpen(true);
+  }
+
+  const handleDeletePlayer = (id: number) => {
+    setPlayers(players.filter(p => p.id !== id));
+  }
+  
+  if (!isMounted) {
+    return null;
+  }
   
   return (
     <div className="flex-1 space-y-4 p-8 pt-6">
@@ -100,7 +215,7 @@ export default function DashboardPage() {
                     <DollarSign className="h-4 w-4 text-muted-foreground" />
                   </CardHeader>
                   <CardContent>
-                    <div className="text-2xl font-bold">R45,231.89</div>
+                    <div className="text-2xl font-bold">{totalRevenue}</div>
                     <p className="text-xs text-muted-foreground">
                       +20.1% from last month
                     </p>
@@ -221,21 +336,36 @@ export default function DashboardPage() {
                         <CardTitle>News Articles</CardTitle>
                         <CardDescription>Manage your news articles here.</CardDescription>
                     </div>
-                    <Dialog>
+                    <Dialog open={isAddNewsOpen} onOpenChange={setAddNewsOpen}>
                         <DialogTrigger asChild>
-                            <Button>
+                            <Button onClick={() => setEditingArticle(null)}>
                                 <PlusCircle className="mr-2" />
                                 Add New Article
                             </Button>
                         </DialogTrigger>
                         <DialogContent>
                             <DialogHeader>
-                                <DialogTitle>Add New Article</DialogTitle>
+                                <DialogTitle>{editingArticle ? 'Edit Article' : 'Add New Article'}</DialogTitle>
                             </DialogHeader>
-                            {/* Add form here */}
-                             <DialogFooter>
-                                <Button type="submit">Save</Button>
-                            </DialogFooter>
+                            <form onSubmit={handleSaveNews}>
+                                <div className="grid gap-4 py-4">
+                                    <div className="grid grid-cols-4 items-center gap-4">
+                                        <Label htmlFor="title" className="text-right">Title</Label>
+                                        <Input id="title" name="title" defaultValue={editingArticle?.title} className="col-span-3" />
+                                    </div>
+                                    <div className="grid grid-cols-4 items-center gap-4">
+                                        <Label htmlFor="category" className="text-right">Category</Label>
+                                        <Input id="category" name="category" defaultValue={editingArticle?.category} className="col-span-3" />
+                                    </div>
+                                     <div className="grid grid-cols-4 items-center gap-4">
+                                        <Label htmlFor="summary" className="text-right">Summary</Label>
+                                        <Textarea id="summary" name="summary" defaultValue={editingArticle?.summary} className="col-span-3" />
+                                    </div>
+                                </div>
+                                <DialogFooter>
+                                    <Button type="submit">Save</Button>
+                                </DialogFooter>
+                            </form>
                         </DialogContent>
                     </Dialog>
                 </CardHeader>
@@ -258,18 +388,7 @@ export default function DashboardPage() {
                                     </TableCell>
                                     <TableCell>{new Date(article.date).toLocaleDateString()}</TableCell>
                                     <TableCell className="text-right">
-                                       <Dialog>
-                                          <DialogTrigger asChild>
-                                             <Button variant="ghost" size="sm">Edit</Button>
-                                          </DialogTrigger>
-                                          <DialogContent>
-                                              <DialogHeader><DialogTitle>Edit Article</DialogTitle></DialogHeader>
-                                              {/* Edit form here */}
-                                               <DialogFooter>
-                                                  <Button type="submit">Save Changes</Button>
-                                              </DialogFooter>
-                                          </DialogContent>
-                                       </Dialog>
+                                       <Button variant="ghost" size="sm" onClick={() => handleEditNews(article)}>Edit</Button>
                                         <AlertDialog>
                                           <AlertDialogTrigger asChild>
                                             <Button variant="ghost" size="sm" className="text-destructive hover:text-destructive">Delete</Button>
@@ -279,7 +398,7 @@ export default function DashboardPage() {
                                             <AlertDialogDescription>This will permanently delete the article.</AlertDialogDescription>
                                             <AlertDialogFooter>
                                               <AlertDialogCancel>Cancel</AlertDialogCancel>
-                                              <AlertDialogAction>Delete</AlertDialogAction>
+                                              <AlertDialogAction onClick={() => handleDeleteNews(article.id)}>Delete</AlertDialogAction>
                                             </AlertDialogFooter>
                                           </AlertDialogContent>
                                         </AlertDialog>
@@ -299,21 +418,48 @@ export default function DashboardPage() {
                         <CardTitle>Matches</CardTitle>
                         <CardDescription>Manage match fixtures and results.</CardDescription>
                     </div>
-                     <Dialog>
+                     <Dialog open={isAddMatchOpen} onOpenChange={setAddMatchOpen}>
                         <DialogTrigger asChild>
-                            <Button>
+                            <Button onClick={() => setEditingMatch(null)}>
                                 <PlusCircle className="mr-2" />
                                 Add New Match
                             </Button>
                         </DialogTrigger>
                         <DialogContent>
                             <DialogHeader>
-                                <DialogTitle>Add New Match</DialogTitle>
+                                <DialogTitle>{editingMatch ? 'Edit Match' : 'Add New Match'}</DialogTitle>
                             </DialogHeader>
-                            {/* Add form here */}
-                             <DialogFooter>
-                                <Button type="submit">Save</Button>
-                            </DialogFooter>
+                            <form onSubmit={handleSaveMatch}>
+                                <div className="grid gap-4 py-4">
+                                     <div className="grid grid-cols-4 items-center gap-4">
+                                        <Label htmlFor="homeTeam" className="text-right">Home Team</Label>
+                                        <Input id="homeTeam" name="homeTeam" defaultValue={editingMatch?.homeTeam} className="col-span-3" />
+                                    </div>
+                                    <div className="grid grid-cols-4 items-center gap-4">
+                                        <Label htmlFor="awayTeam" className="text-right">Away Team</Label>
+                                        <Input id="awayTeam" name="awayTeam" defaultValue={editingMatch?.awayTeam} className="col-span-3" />
+                                    </div>
+                                    <div className="grid grid-cols-4 items-center gap-4">
+                                        <Label htmlFor="date" className="text-right">Date</Label>
+                                        <Input id="date" name="date" type="datetime-local" defaultValue={editingMatch ? new Date(editingMatch.date).toISOString().substring(0, 16) : ''} className="col-span-3" />
+                                    </div>
+                                    <div className="grid grid-cols-4 items-center gap-4">
+                                        <Label htmlFor="venue" className="text-right">Venue</Label>
+                                        <Input id="venue" name="venue" defaultValue={editingMatch?.venue} className="col-span-3" />
+                                    </div>
+                                     <div className="grid grid-cols-4 items-center gap-4">
+                                        <Label htmlFor="status" className="text-right">Status</Label>
+                                        <Input id="status" name="status" defaultValue={editingMatch?.status} className="col-span-3" />
+                                    </div>
+                                    <div className="grid grid-cols-4 items-center gap-4">
+                                        <Label htmlFor="score" className="text-right">Score</Label>
+                                        <Input id="score" name="score" defaultValue={editingMatch?.score} className="col-span-3" />
+                                    </div>
+                                </div>
+                                <DialogFooter>
+                                    <Button type="submit">Save</Button>
+                                </DialogFooter>
+                            </form>
                         </DialogContent>
                     </Dialog>
                 </CardHeader>
@@ -336,18 +482,7 @@ export default function DashboardPage() {
                                     </TableCell>
                                     <TableCell>{new Date(match.date).toLocaleString()}</TableCell>
                                     <TableCell className="text-right">
-                                         <Dialog>
-                                          <DialogTrigger asChild>
-                                             <Button variant="ghost" size="sm">Edit</Button>
-                                          </DialogTrigger>
-                                          <DialogContent>
-                                              <DialogHeader><DialogTitle>Edit Match</DialogTitle></DialogHeader>
-                                              {/* Edit form here */}
-                                               <DialogFooter>
-                                                  <Button type="submit">Save Changes</Button>
-                                              </DialogFooter>
-                                          </DialogContent>
-                                       </Dialog>
+                                        <Button variant="ghost" size="sm" onClick={() => handleEditMatch(match)}>Edit</Button>
                                         <AlertDialog>
                                           <AlertDialogTrigger asChild>
                                             <Button variant="ghost" size="sm" className="text-destructive hover:text-destructive">Delete</Button>
@@ -357,7 +492,7 @@ export default function DashboardPage() {
                                             <AlertDialogDescription>This will permanently delete the match.</AlertDialogDescription>
                                             <AlertDialogFooter>
                                               <AlertDialogCancel>Cancel</AlertDialogCancel>
-                                              <AlertDialogAction>Delete</AlertDialogAction>
+                                              <AlertDialogAction onClick={() => handleDeleteMatch(match.id)}>Delete</AlertDialogAction>
                                             </AlertDialogFooter>
                                           </AlertDialogContent>
                                         </AlertDialog>
@@ -375,76 +510,172 @@ export default function DashboardPage() {
                 <CardHeader className="flex flex-row items-center justify-between">
                     <div>
                         <CardTitle>Players</CardTitle>
-                        <CardDescription>Manage player profiles.</CardDescription>
+                        <CardDescription>Manage player profiles and track their performance.</CardDescription>
                     </div>
-                    <Dialog>
+                    <Dialog open={isAddPlayerOpen} onOpenChange={setAddPlayerOpen}>
                         <DialogTrigger asChild>
-                            <Button>
+                             <Button onClick={() => setEditingPlayer(null)}>
                                 <PlusCircle className="mr-2" />
                                 Add New Player
                             </Button>
                         </DialogTrigger>
                         <DialogContent>
                             <DialogHeader>
-                                <DialogTitle>Add New Player</DialogTitle>
+                                <DialogTitle>{editingPlayer ? 'Edit Player' : 'Add New Player'}</DialogTitle>
                             </DialogHeader>
-                            {/* Add form here */}
-                             <DialogFooter>
-                                <Button type="submit">Save</Button>
-                            </DialogFooter>
+                           <form onSubmit={handleSavePlayer}>
+                                <div className="grid gap-4 py-4">
+                                    <div className="grid grid-cols-4 items-center gap-4">
+                                        <Label htmlFor="name" className="text-right">Name</Label>
+                                        <Input id="name" name="name" defaultValue={editingPlayer?.name} className="col-span-3" />
+                                    </div>
+                                    <div className="grid grid-cols-4 items-center gap-4">
+                                        <Label htmlFor="position" className="text-right">Position</Label>
+                                        <Input id="position" name="position" defaultValue={editingPlayer?.position} className="col-span-3" />
+                                    </div>
+                                    <div className="grid grid-cols-4 items-center gap-4">
+                                        <Label htmlFor="number" className="text-right">Number</Label>
+                                        <Input id="number" name="number" type="number" defaultValue={editingPlayer?.number} className="col-span-3" />
+                                    </div>
+                                    <div className="grid grid-cols-4 items-center gap-4">
+                                        <Label htmlFor="bio" className="text-right">Bio</Label>
+                                        <Textarea id="bio" name="bio" defaultValue={editingPlayer?.bio} className="col-span-3" />
+                                    </div>
+                                </div>
+                                <DialogFooter>
+                                    <Button type="submit">Save</Button>
+                                </DialogFooter>
+                            </form>
                         </DialogContent>
                     </Dialog>
                 </CardHeader>
-                <CardContent>
-                    <Table>
-                        <TableHeader>
-                            <TableRow>
-                                <TableHead>Name</TableHead>
-                                <TableHead>Position</TableHead>
-                                <TableHead>Number</TableHead>
-                                <TableHead className="text-right">Actions</TableHead>
-                            </TableRow>
-                        </TableHeader>
-                        <TableBody>
-                            {players.map(player => (
-                                <TableRow key={player.id}>
-                                    <TableCell className="font-medium">{player.name}</TableCell>
-                                    <TableCell>{player.position}</TableCell>
-                                    <TableCell>{player.number}</TableCell>
-                                    <TableCell className="text-right">
-                                        <Dialog>
-                                          <DialogTrigger asChild>
-                                             <Button variant="ghost" size="sm">Edit</Button>
-                                          </DialogTrigger>
-                                          <DialogContent>
-                                              <DialogHeader><DialogTitle>Edit Player</DialogTitle></DialogHeader>
-                                              {/* Edit form here */}
-                                               <DialogFooter>
-                                                  <Button type="submit">Save Changes</Button>
-                                              </DialogFooter>
-                                          </DialogContent>
-                                       </Dialog>
-                                        <AlertDialog>
-                                          <AlertDialogTrigger asChild>
-                                            <Button variant="ghost" size="sm" className="text-destructive hover:text-destructive">Delete</Button>
-                                          </AlertDialogTrigger>
-                                          <AlertDialogContent>
-                                            <AlertDialogHeader><AlertDialogTitle>Are you sure?</AlertDialogTitle></AlertDialogHeader>
-                                            <AlertDialogDescription>This will permanently delete the player profile.</AlertDialogDescription>
-                                            <AlertDialogFooter>
-                                              <AlertDialogCancel>Cancel</AlertDialogCancel>
-                                              <AlertDialogAction>Delete</AlertDialogAction>
-                                            </AlertDialogFooter>
-                                          </AlertDialogContent>
-                                        </AlertDialog>
-                                    </TableCell>
-                                </TableRow>
-                            ))}
-                        </TableBody>
-                    </Table>
+                <CardContent className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    {players.map(player => (
+                        <Card key={player.id} className="flex flex-col">
+                            <CardHeader className="flex-row gap-4 items-center">
+                                <div className="relative h-16 w-16">
+                                     <Image src={player.imageUrl} alt={player.name} layout="fill" objectFit="cover" className="rounded-full"/>
+                                </div>
+                                <div>
+                                    <CardTitle className="text-lg">{player.name}</CardTitle>
+                                    <CardDescription>#{player.number} • {player.position}</CardDescription>
+                                </div>
+                            </CardHeader>
+                            <CardContent className="flex-grow">
+                                <div className="flex justify-around text-center text-sm">
+                                    <div>
+                                        <p className="font-bold text-lg">{player.stats.Appearances}</p>
+                                        <p className="text-muted-foreground">Played</p>
+                                    </div>
+                                    <div>
+                                        <p className="font-bold text-lg">{player.stats.Goals ?? player.stats['Clean Sheets'] ?? 0}</p>
+                                        <p className="text-muted-foreground">{player.stats.Goals ? 'Goals' : 'Clean Sheets'}</p>
+                                    </div>
+                                    <div>
+                                        <p className="font-bold text-lg">{player.stats.Assists ?? 'N/A'}</p>
+                                        <p className="text-muted-foreground">Assists</p>
+                                    </div>
+                                </div>
+                                <div className="flex items-center justify-center gap-1 mt-2">
+                                    <span className="text-xs text-muted-foreground mr-1">Form:</span>
+                                    {player.form.map((res, i) => {
+                                        if (res === 'W') return <TrendingUp key={i} className="h-4 w-4 text-green-500" title="Win"/>
+                                        if (res === 'L') return <TrendingDown key={i} className="h-4 w-4 text-red-500" title="Loss"/>
+                                        return <Minus key={i} className="h-4 w-4 text-gray-500" title="Draw"/>
+                                    })}
+                                </div>
+                            </CardContent>
+                            <CardFooter className="flex gap-2">
+                               <Dialog>
+                                   <DialogTrigger asChild>
+                                      <Button variant="outline" className="w-full">View Stats</Button>
+                                   </DialogTrigger>
+                                   <DialogContent className="max-w-2xl">
+                                       <DialogHeader>
+                                           <DialogTitle>{player.name} - Statistics</DialogTitle>
+                                           <DialogDescription>{player.bio}</DialogDescription>
+                                       </DialogHeader>
+                                       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+                                            <div>
+                                                <h4 className="font-semibold mb-2">Career Stats</h4>
+                                                <div className="grid grid-cols-2 gap-4">
+                                                    {Object.entries(player.stats).map(([key, value]) => (
+                                                        <div key={key} className="bg-muted p-3 rounded-lg">
+                                                            <p className="text-2xl font-bold">{value}</p>
+                                                            <p className="text-sm text-muted-foreground">{key}</p>
+                                                        </div>
+                                                    ))}
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <h4 className="font-semibold mb-2">Recent Matches</h4>
+                                                <Table>
+                                                    <TableHeader>
+                                                        <TableRow>
+                                                            <TableHead>Opponent</TableHead>
+                                                            <TableHead>Result</TableHead>
+                                                            <TableHead>Perf.</TableHead>
+                                                        </TableRow>
+                                                    </TableHeader>
+                                                    <TableBody>
+                                                        {player.matchHistory.map((match, i) => (
+                                                             <TableRow key={i}>
+                                                                <TableCell>{match.opponent}</TableCell>
+                                                                <TableCell>{match.result}</TableCell>
+                                                                <TableCell>{match.performance}</TableCell>
+                                                             </TableRow>
+                                                        ))}
+                                                    </TableBody>
+                                                </Table>
+                                            </div>
+                                       </div>
+                                       <DialogFooter>
+                                           <DialogClose asChild>
+                                               <Button>Close</Button>
+                                           </DialogClose>
+                                       </DialogFooter>
+                                   </DialogContent>
+                               </Dialog>
+                                <DropdownMenu>
+                                  <DropdownMenuTrigger asChild>
+                                    <Button variant="ghost" size="icon" className="h-9 w-9">
+                                      <MoreVertical className="h-4 w-4" />
+                                    </Button>
+                                  </DropdownMenuTrigger>
+                                  <DropdownMenuContent align="end">
+                                    <DropdownMenuItem onClick={() => handleEditPlayer(player)}>
+                                      Edit
+                                    </DropdownMenuItem>
+                                    <AlertDialog>
+                                      <AlertDialogTrigger asChild>
+                                        <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="text-destructive">
+                                          Delete
+                                        </DropdownMenuItem>
+                                      </AlertDialogTrigger>
+                                      <AlertDialogContent>
+                                        <AlertDialogHeader>
+                                          <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                                          <AlertDialogDescription>
+                                            This action cannot be undone. This will permanently delete the player profile.
+                                          </AlertDialogDescription>
+                                        </AlertDialogHeader>
+                                        <AlertDialogFooter>
+                                          <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                          <AlertDialogAction onClick={() => handleDeletePlayer(player.id)} className="bg-destructive hover:bg-destructive/90">
+                                            Delete
+                                          </AlertDialogAction>
+                                        </AlertDialogFooter>
+                                      </AlertDialogContent>
+                                    </AlertDialog>
+                                  </DropdownMenuContent>
+                                </DropdownMenu>
+                            </CardFooter>
+                        </Card>
+                    ))}
                 </CardContent>
             </Card>
           </TabsContent>
+
 
           <TabsContent value="users" className="space-y-4">
             <Card>
@@ -488,5 +719,12 @@ export default function DashboardPage() {
     </div>
   );
 }
-
     
+
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+import { MoreVertical } from "lucide-react";
