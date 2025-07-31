@@ -184,22 +184,22 @@ export const socialPosts = [
         id: 1,
         content: 'Great result today! The team showed amazing spirit to get the win. Thanks to all the fans for your incredible support! #EzimnyamaNgenkani',
         timestamp: '2024-05-18T19:00:00Z',
-        imageUrl: 'https://placehold.co/600x400.png',
+        imageUrl: '/e.png',
         imageHint: 'fans celebrating'
     },
     {
         id: 2,
         content: 'Final preparations ahead of the big derby this weekend. The squad is focused and ready to go! 🔥 #MbabaneHighlanders',
         timestamp: '2024-05-17T14:30:00Z',
-        imageUrl: 'https://placehold.co/600x400.png',
+        imageUrl: '/f.png',
         imageHint: 'team training'
     },
     {
         id: 3,
         content: 'We are delighted to welcome our new signing, John Doe! He will wear the number 9 shirt. Welcome to the family, John! #WelcomeJohn',
         timestamp: '2024-05-15T13:00:00Z',
-        imageUrl: null,
-        imageHint: null,
+        imageUrl: '/g.png',
+        imageHint: 'player signing'
     },
 ];
 
