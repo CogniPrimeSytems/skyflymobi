@@ -3,7 +3,7 @@
 
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Activity, CreditCard, DollarSign, Users, PlusCircle, BarChart2, TrendingUp, TrendingDown, Minus } from 'lucide-react';
+import { Activity, CreditCard, DollarSign, Users, PlusCircle, BarChart2, TrendingUp, TrendingDown, Minus, MoreVertical } from 'lucide-react';
 import {
   Table,
   TableBody,
@@ -44,8 +44,14 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
 import { Separator } from '@/components/ui/separator';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 
-const salesData = [
+const generateSalesData = () => [
   { name: "Jan", total: Math.floor(Math.random() * 5000) + 1000 },
   { name: "Feb", total: Math.floor(Math.random() * 5000) + 1000 },
   { name: "Mar", total: Math.floor(Math.random() * 5000) + 1000 },
@@ -73,10 +79,12 @@ export default function DashboardPage() {
   const [news, setNews] = useState(initialNews);
   const [matches, setMatches] = useState(initialMatches);
   const [players, setPlayers] = useState(initialPlayers);
+  const [salesData, setSalesData] = useState<any[]>([]);
   
   const [isMounted, setIsMounted] = useState(false);
   useEffect(() => {
     setIsMounted(true);
+    setSalesData(generateSalesData());
   }, []);
 
   const [editingArticle, setEditingArticle] = useState<any>(null);
@@ -88,7 +96,7 @@ export default function DashboardPage() {
   const [isAddPlayerOpen, setAddPlayerOpen] = useState(false);
 
   // Memoize computed values
-  const totalRevenue = useMemo(() => isMounted ? salesData.reduce((acc, curr) => acc + curr.total, 0).toLocaleString('en-ZA', { style: 'currency', currency: 'ZAR' }) : "R0.00", [isMounted]);
+  const totalRevenue = useMemo(() => isMounted ? salesData.reduce((acc, curr) => acc + curr.total, 0).toLocaleString('en-ZA', { style: 'currency', currency: 'ZAR' }) : "R0.00", [isMounted, salesData]);
 
   const handleSaveNews = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -720,11 +728,3 @@ export default function DashboardPage() {
   );
 }
     
-
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
-import { MoreVertical } from "lucide-react";

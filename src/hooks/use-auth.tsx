@@ -19,21 +19,8 @@ import {
 } from "firebase/auth";
 import { auth } from "@/lib/firebase";
 
-// Mock User interface, compatible with Firebase User
-interface MockUser {
-    uid: string;
-    email: string | null;
-    displayName: string | null;
-    photoURL: string | null;
-    emailVerified: boolean;
-    isAnonymous: boolean;
-    providerData: any[];
-    // Add any other properties from Firebase User that you use
-    [key: string]: any;
-}
-
 interface AuthContextType {
-  user: User | MockUser | null;
+  user: User | null;
   loading: boolean;
   signUpWithEmail: (email: string, pass: string) => Promise<any>;
   signInWithEmail: (email: string, pass: string) => Promise<any>;
@@ -43,24 +30,10 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-const mockUser: MockUser = {
-  uid: "mock-user-123",
-  email: "admin@example.com",
-  displayName: "Admin User",
-  photoURL: "https://placehold.co/100x100.png",
-  emailVerified: true,
-  isAnonymous: false,
-  providerData: [],
-};
-
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
-  const [user, setUser] = useState<User | MockUser | null>(mockUser);
-  const [loading, setLoading] = useState(false);
+  const [user, setUser] = useState<User | null>(null);
+  const [loading, setLoading] = useState(true);
 
-  // The original Firebase auth logic is commented out to enable mock user mode.
-  // To re-enable Firebase authentication, uncomment this useEffect block
-  // and set the initial state of user to null and loading to true.
-  /*
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       setUser(user);
@@ -69,27 +42,22 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
     return () => unsubscribe();
   }, []);
-  */
 
-  const signUpWithEmail = async (email: string, pass: string) => {
-    console.log("Mock sign up with email:", email);
-    return Promise.resolve();
+  const signUpWithEmail = (email: string, pass: string) => {
+    return createUserWithEmailAndPassword(auth, email, pass);
   };
 
-  const signInWithEmail = async (email: string, pass: string) => {
-    console.log("Mock sign in with email:", email);
-    return Promise.resolve();
+  const signInWithEmail = (email: string, pass: string) => {
+    return signInWithEmailAndPassword(auth, email, pass);
   };
   
-  const signInWithGoogle = async () => {
-    console.log("Mock sign in with Google");
-    return Promise.resolve();
+  const signInWithGoogle = () => {
+    const provider = new GoogleAuthProvider();
+    return signInWithPopup(auth, provider);
   };
 
-  const logout = async () => {
-    console.log("Mock logout");
-    setUser(null);
-    return Promise.resolve();
+  const logout = () => {
+    return signOut(auth);
   };
 
   const value = {
