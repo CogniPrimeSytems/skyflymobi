@@ -19,11 +19,26 @@ import { Icons } from '@/components/icons';
 import { news, matches, products, socialPosts } from '@/lib/placeholder-data';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import { useLocalization } from '@/hooks/use-localization';
+import { useEffect, useState } from 'react';
 
 export default function Home() {
   const upcomingMatch = matches.find(m => m.status === 'Upcoming');
   const recentResult = matches.find(m => m.status !== 'Upcoming');
   const { t } = useLocalization();
+  const [upcomingMatchDate, setUpcomingMatchDate] = useState('');
+  const [recentResultDate, setRecentResultDate] = useState('');
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+    if (upcomingMatch) {
+      setUpcomingMatchDate(new Date(upcomingMatch.date).toLocaleString());
+    }
+    if (recentResult) {
+      setRecentResultDate(new Date(recentResult.date).toLocaleDateString());
+    }
+  }, [upcomingMatch, recentResult]);
+
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -77,7 +92,7 @@ export default function Home() {
                   </div>
                   <div className="text-center space-y-2 text-white/80">
                     <p className="flex items-center justify-center gap-2 text-white">
-                      <Calendar className="h-4 w-4 text-primary" /> {new Date(upcomingMatch.date).toLocaleString()}
+                      <Calendar className="h-4 w-4 text-primary" /> {isMounted ? upcomingMatchDate : '...'}
                     </p>
                     <p className="text-white">{upcomingMatch.venue}</p>
                   </div>
@@ -102,7 +117,7 @@ export default function Home() {
                   </div>
                    <div className="text-center space-y-2 text-white/80">
                     <p className="flex items-center justify-center gap-2 text-white">
-                      <Calendar className="h-4 w-4 text-primary" /> {new Date(recentResult.date).toLocaleDateString()}
+                      <Calendar className="h-4 w-4 text-primary" /> {isMounted ? recentResultDate : '...'}
                     </p>
                      <p className="text-white">{recentResult.venue}</p>
                   </div>
