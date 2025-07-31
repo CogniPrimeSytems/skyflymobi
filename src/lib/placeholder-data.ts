@@ -1,3 +1,4 @@
+
 export const news = [
   {
     id: 1,
@@ -5,7 +6,7 @@ export const news = [
     title: 'Highlanders Secure a Big Win Against Rivals in Derby Thriller',
     summary: 'A last-minute goal from Sipho Dlamini gave Mbabane Highlanders a dramatic 2-1 victory over their city rivals.',
     content: 'The atmosphere was electric as the two teams clashed. The Highlanders dominated possession early on, but it was the rivals who struck first against the run of play. The second half saw a relentless Highlanders attack, finally rewarded with an equalizer in the 75th minute. Just as the match seemed destined for a draw, Sipho Dlamini fired home a spectacular winner in stoppage time, sending the home fans into a frenzy.',
-    imageUrl: '/a.png',
+    imageUrl: '/g.png',
     imageHint: 'soccer celebration',
     date: '2024-05-18T18:00:00Z',
     category: 'Match Report',
@@ -16,7 +17,7 @@ export const news = [
     title: 'Club Announces Signing of Star Striker John Doe',
     summary: 'Mbabane Highlanders have completed the signing of prolific striker John Doe on a three-year deal.',
     content: 'The club is thrilled to announce the arrival of John Doe from City Wanderers. Doe, known for his clinical finishing and aerial ability, scored 20 goals last season. "I am excited to join this historic club and can\'t wait to play in front of the amazing fans," Doe said at his unveiling.',
-    imageUrl: '/b.png',
+    imageUrl: '/g.png',
     imageHint: 'player signing',
     date: '2024-05-15T12:00:00Z',
     category: 'Transfer News',
@@ -27,7 +28,7 @@ export const news = [
     title: 'Youth Academy Shines in National Tournament',
     summary: 'The U-19 team has won the National Youth Cup, showcasing the bright future of the club.',
     content: 'Our U-19 squad has brought home the National Youth Cup after a fantastic tournament run, culminating in a 3-0 victory in the final. This achievement is a testament to the hard work of the players, coaches, and staff at our youth academy.',
-    imageUrl: '/c.png',
+    imageUrl: '/g.png',
     imageHint: 'youth team',
     date: '2024-05-12T15:00:00Z',
     category: 'Club News',
@@ -184,14 +185,14 @@ export const socialPosts = [
         id: 1,
         content: 'Great result today! The team showed amazing spirit to get the win. Thanks to all the fans for your incredible support! #EzimnyamaNgenkani',
         timestamp: '2024-05-18T19:00:00Z',
-        imageUrl: '/e.png',
+        imageUrl: '/g.png',
         imageHint: 'fans celebrating'
     },
     {
         id: 2,
         content: 'Final preparations ahead of the big derby this weekend. The squad is focused and ready to go! 🔥 #MbabaneHighlanders',
         timestamp: '2024-05-17T14:30:00Z',
-        imageUrl: '/f.png',
+        imageUrl: '/g.png',
         imageHint: 'team training'
     },
     {
