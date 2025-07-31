@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { Menu, Search, X, Globe, Bell, LogOut, User as UserIcon } from 'lucide-react';
+import { Menu, Search, X, Globe, Bell, LogOut, User as UserIcon, LayoutDashboard } from 'lucide-react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Icons } from './icons';
@@ -115,6 +115,13 @@ export function Header() {
                       </div>
                     </DropdownMenuLabel>
                     <DropdownMenuSeparator />
+                    <DropdownMenuItem asChild>
+                      <Link href="/dashboard">
+                        <LayoutDashboard className="mr-2 h-4 w-4" />
+                        <span>Dashboard</span>
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuSeparator />
                     <DropdownMenuItem onClick={() => logout()}>
                       <LogOut className="mr-2 h-4 w-4" />
                       <span>Log out</span>
@@ -145,6 +152,18 @@ export function Header() {
                     </Button>
                   </div>
                   <nav className="flex-1 flex flex-col p-4 space-y-2">
+                    {user && (
+                       <Link
+                        href="/dashboard"
+                        onClick={() => setMobileMenuOpen(false)}
+                        className={cn(
+                          'px-3 py-2 rounded-md text-base font-medium transition-colors hover:bg-muted',
+                          pathname.startsWith('/dashboard') ? 'bg-muted text-primary' : 'text-foreground'
+                        )}
+                      >
+                        Dashboard
+                      </Link>
+                    )}
                     {navLinks.map((link) => (
                       <Link
                         key={link.href}
