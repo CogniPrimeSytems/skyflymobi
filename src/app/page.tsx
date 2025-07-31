@@ -27,7 +27,7 @@ export default function Home() {
         {/* Hero Section */}
         <section className="relative h-[60vh] min-h-[400px] w-full flex items-center justify-center text-primary-foreground bg-gray-900">
           <Image
-            src="/player.jpg"
+            src="/players.jpg"
             alt="Mbabane Highlanders team"
             data-ai-hint="team photo"
             layout="fill"
@@ -121,7 +121,7 @@ export default function Home() {
                 className="absolute inset-0 z-0 opacity-20"
             />
             <div className="relative z-10">
-              <div className="flex justify-between items-center mb-8">
+              <div className="flex flex-col sm:flex-row justify-between items-center mb-8 gap-4">
                 <h2 className="text-3xl font-headline font-bold">Latest News</h2>
                 <Button asChild variant="link">
                   <Link href="/news">
@@ -132,7 +132,6 @@ export default function Home() {
               <Carousel
                 opts={{
                   align: "start",
-                  loop: true,
                 }}
                 className="w-full"
               >

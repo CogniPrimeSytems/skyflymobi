@@ -50,6 +50,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { ScrollArea } from '@/components/ui/scroll-area';
 
 const generateSalesData = () => [
   { name: "Jan", total: Math.floor(Math.random() * 5000) + 1000 },
@@ -199,22 +200,24 @@ export default function DashboardPage() {
   }
   
   return (
-    <div className="flex-1 space-y-4 p-8 pt-6">
+    <div className="flex-1 space-y-4 p-4 sm:p-8 pt-6">
         <div className="flex items-center justify-between space-y-2">
           <h2 className="text-3xl font-bold tracking-tight">Dashboard</h2>
         </div>
 
         <Tabs defaultValue="overview" className="space-y-4">
-          <TabsList>
-            <TabsTrigger value="overview">Overview</TabsTrigger>
-            <TabsTrigger value="news">News</TabsTrigger>
-            <TabsTrigger value="matches">Matches</TabsTrigger>
-            <TabsTrigger value="players">Players</TabsTrigger>
-            <TabsTrigger value="users">Users</TabsTrigger>
-          </TabsList>
+            <ScrollArea>
+                <TabsList>
+                    <TabsTrigger value="overview">Overview</TabsTrigger>
+                    <TabsTrigger value="news">News</TabsTrigger>
+                    <TabsTrigger value="matches">Matches</TabsTrigger>
+                    <TabsTrigger value="players">Players</TabsTrigger>
+                    <TabsTrigger value="users">Users</TabsTrigger>
+                </TabsList>
+            </ScrollArea>
 
           <TabsContent value="overview" className="space-y-4">
-            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
                 <Card>
                   <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
                     <CardTitle className="text-sm font-medium">
@@ -270,8 +273,8 @@ export default function DashboardPage() {
                   </CardContent>
                 </Card>
             </div>
-            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
-                <Card className="col-span-4">
+            <div className="grid gap-4 grid-cols-1 lg:grid-cols-7">
+                <Card className="lg:col-span-4">
                   <CardHeader>
                     <CardTitle>Overview</CardTitle>
                   </CardHeader>
@@ -301,7 +304,7 @@ export default function DashboardPage() {
                     </ResponsiveContainer>
                   </CardContent>
                 </Card>
-                <Card className="col-span-3">
+                <Card className="lg:col-span-3">
                   <CardHeader>
                     <CardTitle>Recent Sales</CardTitle>
                     <CardDescription>
@@ -339,14 +342,14 @@ export default function DashboardPage() {
           
           <TabsContent value="news" className="space-y-4">
             <Card>
-                <CardHeader className="flex flex-row items-center justify-between">
+                <CardHeader className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                     <div>
                         <CardTitle>News Articles</CardTitle>
                         <CardDescription>Manage your news articles here.</CardDescription>
                     </div>
                     <Dialog open={isAddNewsOpen} onOpenChange={setAddNewsOpen}>
                         <DialogTrigger asChild>
-                            <Button onClick={() => setEditingArticle(null)}>
+                            <Button onClick={() => setEditingArticle(null)} className="w-full sm:w-auto">
                                 <PlusCircle className="mr-2" />
                                 Add New Article
                             </Button>
@@ -382,8 +385,8 @@ export default function DashboardPage() {
                         <TableHeader>
                             <TableRow>
                                 <TableHead>Title</TableHead>
-                                <TableHead>Category</TableHead>
-                                <TableHead>Date</TableHead>
+                                <TableHead className="hidden sm:table-cell">Category</TableHead>
+                                <TableHead className="hidden md:table-cell">Date</TableHead>
                                 <TableHead className="text-right">Actions</TableHead>
                             </TableRow>
                         </TableHeader>
@@ -391,10 +394,10 @@ export default function DashboardPage() {
                             {news.map(article => (
                                 <TableRow key={article.id}>
                                     <TableCell className="font-medium">{article.title}</TableCell>
-                                    <TableCell>
+                                    <TableCell className="hidden sm:table-cell">
                                         <Badge variant="outline">{article.category}</Badge>
                                     </TableCell>
-                                    <TableCell>{new Date(article.date).toLocaleDateString()}</TableCell>
+                                    <TableCell className="hidden md:table-cell">{new Date(article.date).toLocaleDateString()}</TableCell>
                                     <TableCell className="text-right">
                                        <Button variant="ghost" size="sm" onClick={() => handleEditNews(article)}>Edit</Button>
                                         <AlertDialog>
@@ -421,14 +424,14 @@ export default function DashboardPage() {
 
           <TabsContent value="matches" className="space-y-4">
              <Card>
-                <CardHeader className="flex flex-row items-center justify-between">
+                <CardHeader className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                     <div>
                         <CardTitle>Matches</CardTitle>
                         <CardDescription>Manage match fixtures and results.</CardDescription>
                     </div>
                      <Dialog open={isAddMatchOpen} onOpenChange={setAddMatchOpen}>
                         <DialogTrigger asChild>
-                            <Button onClick={() => setEditingMatch(null)}>
+                            <Button onClick={() => setEditingMatch(null)} className="w-full sm:w-auto">
                                 <PlusCircle className="mr-2" />
                                 Add New Match
                             </Button>
@@ -477,7 +480,7 @@ export default function DashboardPage() {
                             <TableRow>
                                 <TableHead>Match</TableHead>
                                 <TableHead>Status</TableHead>
-                                <TableHead>Date</TableHead>
+                                <TableHead className="hidden md:table-cell">Date</TableHead>
                                 <TableHead className="text-right">Actions</TableHead>
                             </TableRow>
                         </TableHeader>
@@ -488,7 +491,7 @@ export default function DashboardPage() {
                                     <TableCell>
                                         <Badge variant={match.status === 'Upcoming' ? 'default' : 'secondary'}>{match.status}</Badge>
                                     </TableCell>
-                                    <TableCell>{new Date(match.date).toLocaleString()}</TableCell>
+                                    <TableCell className="hidden md:table-cell">{new Date(match.date).toLocaleString()}</TableCell>
                                     <TableCell className="text-right">
                                         <Button variant="ghost" size="sm" onClick={() => handleEditMatch(match)}>Edit</Button>
                                         <AlertDialog>
@@ -515,14 +518,14 @@ export default function DashboardPage() {
 
           <TabsContent value="players" className="space-y-4">
              <Card>
-                <CardHeader className="flex flex-row items-center justify-between">
+                <CardHeader className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                     <div>
                         <CardTitle>Players</CardTitle>
                         <CardDescription>Manage player profiles and track their performance.</CardDescription>
                     </div>
                     <Dialog open={isAddPlayerOpen} onOpenChange={setAddPlayerOpen}>
                         <DialogTrigger asChild>
-                             <Button onClick={() => setEditingPlayer(null)}>
+                             <Button onClick={() => setEditingPlayer(null)} className="w-full sm:w-auto">
                                 <PlusCircle className="mr-2" />
                                 Add New Player
                             </Button>
@@ -696,7 +699,7 @@ export default function DashboardPage() {
                         <TableHeader>
                             <TableRow>
                                 <TableHead>Name</TableHead>
-                                <TableHead>Email</TableHead>
+                                <TableHead className="hidden sm:table-cell">Email</TableHead>
                                 <TableHead>Role</TableHead>
                                 <TableHead className="text-right">Actions</TableHead>
                             </TableRow>
@@ -704,7 +707,7 @@ export default function DashboardPage() {
                         <TableBody>
                             <TableRow>
                                 <TableCell>Admin User</TableCell>
-                                <TableCell>admin@example.com</TableCell>
+                                <TableCell className="hidden sm:table-cell">admin@example.com</TableCell>
                                 <TableCell><Badge>Admin</Badge></TableCell>
                                 <TableCell className="text-right">
                                     <Button variant="ghost" size="sm">Edit</Button>
@@ -712,7 +715,7 @@ export default function DashboardPage() {
                             </TableRow>
                              <TableRow>
                                 <TableCell>Sipho Dlamini</TableCell>
-                                <TableCell>s.dlamini@example.com</TableCell>
+                                <TableCell className="hidden sm:table-cell">s.dlamini@example.com</TableCell>
                                 <TableCell><Badge variant="secondary">User</Badge></TableCell>
                                 <TableCell className="text-right">
                                     <Button variant="ghost" size="sm">Edit</Button>

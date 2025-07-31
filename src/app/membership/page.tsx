@@ -86,7 +86,7 @@ export default function MembershipPage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
             <div className="space-y-8">
                <Card className="bg-primary text-primary-foreground border-yellow-400 border-2 shadow-lg">
                   <CardHeader>

@@ -18,16 +18,18 @@ export default function HistoryPage() {
           Club Milestones
         </h2>
         <div className="relative">
-          {/* Vertical line */}
+          {/* Vertical line for md and up */}
           <div className="absolute left-1/2 -translate-x-1/2 h-full w-0.5 bg-border hidden md:block"></div>
+          {/* Vertical line for mobile */}
+          <div className="absolute left-6 h-full w-0.5 bg-border md:hidden"></div>
           
           <div className="space-y-12">
             {clubHistory.timeline.map((item, index) => (
-              <div key={item.year} className="md:grid md:grid-cols-2 md:gap-x-12 relative group">
+              <div key={item.year} className="md:grid md:grid-cols-2 md:gap-x-12 relative group pl-12 md:pl-0">
                 <div className={`flex md:justify-end ${index % 2 === 0 ? 'md:order-1' : 'md:order-2'}`}>
                   {/* Dot on the timeline */}
-                  <div className="absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 w-4 h-4 bg-primary rounded-full border-4 border-card hidden md:block"></div>
-                  <div className={`text-3xl font-headline font-bold text-primary ${index % 2 === 0 ? 'md:text-right' : 'md:text-left'} mb-2 md:mb-0`}>
+                   <div className="absolute top-1/2 -translate-y-1/2 left-6 md:left-1/2 md:-translate-x-1/2 w-4 h-4 bg-primary rounded-full border-4 border-card"></div>
+                  <div className={`text-3xl font-headline font-bold text-primary md:w-full ${index % 2 === 0 ? 'md:text-right' : 'md:text-left'} mb-2 md:mb-0`}>
                     {item.year}
                   </div>
                 </div>

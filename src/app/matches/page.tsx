@@ -10,11 +10,11 @@ import { InteractiveBackground } from "@/components/interactive-background";
 
 const MatchItem = ({ match }: { match: (typeof matches)[0] }) => (
   <Card className="mb-4 shadow-md hover:shadow-lg transition-shadow bg-card/50 backdrop-blur-sm">
-    <CardContent className="p-4 flex items-center justify-between flex-wrap">
-      <div className="flex items-center gap-4 w-full sm:w-auto sm:flex-1">
-        <div className="flex items-center gap-2 min-w-[120px] justify-end">
+    <CardContent className="p-4 flex flex-col sm:flex-row items-center justify-between flex-wrap gap-4">
+      <div className="flex items-center gap-4 w-full sm:w-auto sm:flex-1 justify-center sm:justify-start">
+        <div className="flex items-center gap-2 min-w-[100px] sm:min-w-[120px] justify-end flex-1 sm:flex-none">
             <span className="font-bold text-right hidden sm:inline">{match.homeTeam}</span>
-            <span className="font-bold sm:hidden">{match.homeTeam.substring(0,3).toUpperCase()}</span>
+            <span className="font-bold sm:hidden text-right">{match.homeTeam.substring(0,3).toUpperCase()}</span>
             {match.homeTeam === 'Mbabane Highlanders' ? <Icons.logo className="h-8 w-8" /> : <Shield className="h-8 w-8 text-muted-foreground" />}
         </div>
         <div className="text-center">
@@ -24,7 +24,7 @@ const MatchItem = ({ match }: { match: (typeof matches)[0] }) => (
                 <div className="text-2xl font-bold">{match.score}</div>
             )}
         </div>
-         <div className="flex items-center gap-2 min-w-[120px]">
+         <div className="flex items-center gap-2 min-w-[100px] sm:min-w-[120px] flex-1 sm:flex-none">
             {match.awayTeam === 'Mbabane Highlanders' ? <Icons.logo className="h-8 w-8" /> : <Shield className="h-8 w-8 text-muted-foreground" />}
             <span className="font-bold hidden sm:inline">{match.awayTeam}</span>
             <span className="font-bold sm:hidden">{match.awayTeam.substring(0,3).toUpperCase()}</span>

@@ -118,7 +118,7 @@ export function Header() {
             </Sheet>
           </div>
 
-          <nav className="hidden md:flex items-center justify-center gap-4 text-nowrap">
+          <nav className="hidden md:flex items-center justify-center gap-4 text-nowrap flex-1">
             {navLinks.slice(0, 3).map((link) => (
               <Link
                 key={link.href}

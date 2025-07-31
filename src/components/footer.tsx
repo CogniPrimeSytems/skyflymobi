@@ -9,11 +9,11 @@ export function Footer() {
   return (
     <footer className="bg-card text-card-foreground border-t">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          <div className="md:col-span-1">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="md:col-span-1 lg:col-span-1">
             <Link href="/" className="flex items-center gap-2 mb-4">
               <Icons.logo className="h-12 w-12" />
-              <span className="font-headline text-lg font-bold">Mbabane Highlanders</span>
+              <span className="font-headline text-lg font-bold hidden sm:inline">Mbabane Highlanders</span>
             </Link>
             <p className="text-sm text-muted-foreground">Ezimnyama Ngenkani!</p>
           </div>
@@ -37,17 +37,17 @@ export function Footer() {
               <li><Link href="/privacy-policy" className="hover:text-primary transition-colors">Privacy Policy</Link></li>
             </ul>
           </div>
-          <div>
+          <div className="md:col-span-2 lg:col-span-1">
             <h4 className="font-headline font-semibold mb-4">Newsletter</h4>
             <p className="text-sm text-muted-foreground mb-2">Subscribe to our newsletter for the latest updates.</p>
-            <form className="flex gap-2">
+            <form className="flex flex-col sm:flex-row gap-2">
               <Input type="email" placeholder="Your email" className="bg-background" />
-              <Button type="submit" variant="destructive">Subscribe</Button>
+              <Button type="submit" variant="destructive" className="flex-shrink-0">Subscribe</Button>
             </form>
           </div>
         </div>
         <div className="mt-8 pt-8 border-t flex flex-col sm:flex-row justify-between items-center">
-          <p className="text-sm text-muted-foreground">&copy; {new Date().getFullYear()} Mbabane Highlanders AM FC. All rights reserved.</p>
+          <p className="text-sm text-muted-foreground text-center sm:text-left">&copy; {new Date().getFullYear()} Mbabane Highlanders AM FC. All rights reserved.</p>
           <div className="flex gap-4 mt-4 sm:mt-0">
             <Link href="#" aria-label="Twitter"><Twitter className="h-5 w-5 hover:text-primary transition-colors" /></Link>
             <Link href="#" aria-label="Facebook"><Facebook className="h-5 w-5 hover:text-primary transition-colors" /></Link>
