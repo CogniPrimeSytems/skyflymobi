@@ -6,7 +6,7 @@ import { Menu, Search, X, Globe, Bell, LogOut, User as UserIcon, LayoutDashboard
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Icons } from './icons';
-import { Sheet, SheetContent, SheetTrigger } from './ui/sheet';
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from './ui/sheet';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -142,6 +142,9 @@ export function Header() {
                 </Button>
               </SheetTrigger>
               <SheetContent side="left" className="w-full sm:w-[320px] bg-card p-0">
+                  <SheetHeader className="sr-only">
+                    <SheetTitle>Menu</SheetTitle>
+                  </SheetHeader>
                 <div className="flex flex-col h-full">
                   <div className="flex items-center justify-between p-4 border-b">
                     <Link href="/" onClick={() => setMobileMenuOpen(false)}>
