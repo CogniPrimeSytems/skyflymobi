@@ -1,4 +1,5 @@
 
+
 export const news = [
   {
     id: 1,
@@ -52,6 +53,15 @@ export const matches = [
     score: '1-1',
     status: 'Full Time',
     date: '2024-05-11T16:00:00Z',
+    venue: 'Somhlolo National Stadium',
+  },
+  {
+    id: 5,
+    homeTeam: 'Mbabane Highlanders',
+    awayTeam: 'Mbabane Swallows',
+    score: '1-0',
+    status: 'Live',
+    date: '2024-05-22T16:00:00Z',
     venue: 'Somhlolo National Stadium',
   },
   {
@@ -218,3 +228,15 @@ export const clubHistory = {
     { id: 103, name: "Sibusiso 'The Wall' Mamba", period: "2000-2012", position: "Defender", achievement: "Legendary captain known for his defensive prowess and leadership." },
   ]
 };
+
+export const liveMatchEvents = [
+    { time: 15, type: 'yellow-card', player: 'Themba Mabuza', description: 'Foul on the halfway line.' },
+    { time: 28, type: 'goal', player: 'Sipho Dlamini', description: 'Header from a corner kick!' },
+    { time: 44, type: 'yellow-card', player: 'Player (Swallows)', description: 'Late challenge.' },
+];
+
+export const liveChatMessages = [
+    { id: 1, user: { name: 'Fan123', avatar: 'https://placehold.co/100x100.png' }, message: 'Come on Highlanders! 🔥' },
+    { id: 2, user: { name: 'Supporter_Z', avatar: 'https://placehold.co/100x100.png' }, message: 'What a GOAL by Sipho! Ngenkani!' },
+    { id: 3, user: { name: 'Inkunzi', avatar: 'https://placehold.co/100x100.png' }, message: 'We are looking strong today.' },
+];
