@@ -2,7 +2,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Menu, Search, X, Globe, Bell, LogOut, User as UserIcon, LayoutDashboard } from 'lucide-react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
@@ -21,6 +21,7 @@ import { usePathname } from 'next/navigation';
 import { useAuth } from '@/hooks/use-auth';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 import { useLocalization } from '@/hooks/use-localization';
+import { useIsMobile } from '@/hooks/use-mobile';
 
 const navLinks = [
   { href: '/news', label: 'News' },
@@ -36,10 +37,20 @@ export function Header() {
   const pathname = usePathname();
   const { user, logout, loading } = useAuth();
   const { setLocale } = useLocalization();
+  const isMobile = useIsMobile();
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   const getInitials = (email: string | null | undefined) => {
     if (!email) return 'U';
     return email.substring(0, 2).toUpperCase();
+  }
+
+  if (!isMounted) {
+    return null; 
   }
 
   return (
