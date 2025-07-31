@@ -37,10 +37,10 @@ export default function Home() {
           <div className="relative z-10 text-center p-4">
             <Icons.logo className="h-24 w-24 mx-auto mb-4" />
             <h1 className="text-4xl md:text-6xl font-headline font-bold tracking-tight text-primary">
-              Mbabane Highlanders AM FC
+              Mbabane Highlanders AM Football Club
             </h1>
             <p className="mt-4 text-lg md:text-xl max-w-2xl mx-auto text-white">
-              Ezimnyama Ngenkani! For the Love of the Game, For the Heart of Mbabane.
+              Ezimnyama Ngenkani! For the Love of the Game, For the Heart of the Fans.
             </p>
             <Button asChild className="mt-8" size="lg">
               <Link href="/tickets">

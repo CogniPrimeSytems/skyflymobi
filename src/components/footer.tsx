@@ -1,3 +1,4 @@
+
 import Link from 'next/link';
 import { Icons } from './icons';
 import { Button } from './ui/button';
@@ -33,6 +34,7 @@ export function Footer() {
                <li><Link href="/membership" className="hover:text-primary transition-colors">Membership</Link></li>
               <li><Link href="/store" className="hover:text-primary transition-colors">Store</Link></li>
               <li><Link href="/contact" className="hover:text-primary transition-colors">Contact Us</Link></li>
+              <li><Link href="/privacy-policy" className="hover:text-primary transition-colors">Privacy Policy</Link></li>
             </ul>
           </div>
           <div>
