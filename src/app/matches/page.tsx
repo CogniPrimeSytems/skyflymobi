@@ -3,18 +3,19 @@
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { matches as initialMatches, liveMatchEvents, liveChatMessages } from "@/lib/placeholder-data";
+import { matches as initialMatches, liveMatchEvents, liveChatMessages as initialLiveChatMessages } from "@/lib/placeholder-data";
 import { Calendar, Shield, MapPin, Clock, Goal, MessageSquare } from "lucide-react";
 import { Icons } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { InteractiveBackground } from "@/components/interactive-background";
-import { useEffect, useState } from "react";
+import { useEffect, useState, FormEvent } from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
+import { useAuth } from "@/hooks/use-auth";
 
 const MatchItem = ({ match }: { match: (typeof initialMatches)[0] }) => {
   const [isMounted, setIsMounted] = useState(false);
@@ -69,6 +70,9 @@ const MatchItem = ({ match }: { match: (typeof initialMatches)[0] }) => {
 
 const LiveMatchComponent = ({ match }: { match: (typeof initialMatches)[0] }) => {
     const [time, setTime] = useState(45); // Start at 45 mins for simulation
+    const { user } = useAuth();
+    const [chatMessages, setChatMessages] = useState(initialLiveChatMessages);
+    const [newMessage, setNewMessage] = useState('');
     
     useEffect(() => {
         const timer = setInterval(() => {
@@ -76,6 +80,23 @@ const LiveMatchComponent = ({ match }: { match: (typeof initialMatches)[0] }) =>
         }, 1000 * 60); // Update every minute
         return () => clearInterval(timer);
     }, []);
+
+    const handleSendMessage = (e: FormEvent) => {
+        e.preventDefault();
+        if (!newMessage.trim() || !user) return;
+        
+        const message = {
+            id: chatMessages.length + 1,
+            user: {
+                name: user.displayName || 'Fan',
+                avatar: user.photoURL || 'https://placehold.co/100x100.png'
+            },
+            message: newMessage,
+        };
+
+        setChatMessages([...chatMessages, message]);
+        setNewMessage('');
+    };
 
     const YellowCardIcon = () => <div className="w-3 h-4 bg-yellow-400 border border-yellow-600 rounded-sm" />;
     const RedCardIcon = () => <div className="w-3 h-4 bg-red-500 border border-red-700 rounded-sm" />;
@@ -140,7 +161,7 @@ const LiveMatchComponent = ({ match }: { match: (typeof initialMatches)[0] }) =>
                          <Card className="h-72 flex flex-col">
                            <ScrollArea className="flex-1 p-4">
                             <div className="space-y-4">
-                                {liveChatMessages.map(msg => (
+                                {chatMessages.map(msg => (
                                     <div key={msg.id} className="flex gap-2 text-sm">
                                         <Avatar className="h-6 w-6">
                                             <AvatarImage src={msg.user.avatar} />
@@ -155,7 +176,14 @@ const LiveMatchComponent = ({ match }: { match: (typeof initialMatches)[0] }) =>
                             </div>
                            </ScrollArea>
                            <div className="p-2 border-t">
-                               <Input placeholder="Join the chat..." disabled/>
+                               <form onSubmit={handleSendMessage}>
+                                    <Input 
+                                        placeholder="Join the chat..." 
+                                        value={newMessage}
+                                        onChange={(e) => setNewMessage(e.target.value)}
+                                        disabled={!user}
+                                    />
+                               </form>
                            </div>
                          </Card>
                      </div>
@@ -236,3 +264,5 @@ export default function MatchesPage() {
     </InteractiveBackground>
   );
 }
+
+    
