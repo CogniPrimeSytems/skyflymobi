@@ -23,14 +23,20 @@ import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 import { useLocalization } from '@/hooks/use-localization';
 import { useIsMobile } from '@/hooks/use-mobile';
 
-const navLinks = [
+const navLinksLeft = [
   { href: '/news', labelKey: 'news' },
   { href: '/matches', labelKey: 'matches' },
   { href: '/team', labelKey: 'team' },
+];
+
+const navLinksRight = [
   { href: '/store', labelKey: 'store' },
   { href: '/tickets', labelKey: 'tickets' },
   { href: '/fan-zone', labelKey: 'fanZone' },
-];
+]
+
+const allNavLinks = [...navLinksLeft, ...navLinksRight];
+
 
 export function Header() {
   const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -90,7 +96,7 @@ export function Header() {
                         {t('dashboard')}
                       </Link>
                     )}
-                    {navLinks.map((link) => (
+                    {allNavLinks.map((link) => (
                       <Link
                         key={link.href}
                         href={link.href}
@@ -127,13 +133,26 @@ export function Header() {
                 </div>
               </SheetContent>
             </Sheet>
-             <Link href="/" className="hidden md:flex items-center gap-2">
-              <Icons.logo className="h-12 w-12" />
-            </Link>
+            <div className="hidden md:flex" />
           </div>
 
           <nav className="hidden md:flex items-center justify-center gap-6 text-nowrap flex-1">
-            {navLinks.map((link) => (
+            {navLinksLeft.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={cn(
+                  'text-sm font-medium transition-colors hover:text-primary',
+                  pathname.startsWith(link.href) ? 'text-primary' : 'text-muted-foreground'
+                )}
+              >
+                {t(link.labelKey as any)}
+              </Link>
+            ))}
+             <Link href="/" className="flex items-center gap-2">
+                <Icons.logo className="h-12 w-12" />
+            </Link>
+            {navLinksRight.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
