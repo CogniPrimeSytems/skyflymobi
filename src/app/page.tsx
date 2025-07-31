@@ -15,6 +15,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Icons } from '@/components/icons';
 import { news, matches, products, socialPosts } from '@/lib/placeholder-data';
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 
 export default function Home() {
   const upcomingMatch = matches.find(m => m.status === 'Upcoming');
@@ -27,7 +28,7 @@ export default function Home() {
         <section className="relative h-[60vh] min-h-[400px] w-full flex items-center justify-center text-primary-foreground bg-gray-900">
           <Image
             src="/players.jpg"
-            alt="Mbabane Highlanders team"
+            alt="Mbabane Highlanders team celebrating a goal"
             data-ai-hint="team photo"
             layout="fill"
             objectFit="cover"
@@ -128,34 +129,48 @@ export default function Home() {
                   </Link>
                 </Button>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {news.slice(0, 3).map((article) => (
-                  <Link key={article.id} href={`/news/${article.slug}`} className="group block">
-                    <Card className="overflow-hidden h-full shadow-lg hover:shadow-xl transition-shadow duration-300 bg-card/80 backdrop-blur-sm">
-                      <div className="relative h-48 w-full">
-                        <Image
-                          src={article.imageUrl}
-                          alt={article.title}
-                          data-ai-hint={article.imageHint}
-                          layout="fill"
-                          objectFit="cover"
-                          className="group-hover:scale-105 transition-transform duration-300"
-                        />
+              <Carousel
+                opts={{
+                  align: "start",
+                  loop: true,
+                }}
+                className="w-full"
+              >
+                <CarouselContent>
+                  {news.map((article) => (
+                    <CarouselItem key={article.id} className="md:basis-1/2 lg:basis-1/3">
+                      <div className="p-1 h-full">
+                        <Link href={`/news/${article.slug}`} className="group block h-full">
+                          <Card className="overflow-hidden h-full shadow-lg hover:shadow-xl transition-shadow duration-300 bg-card/80 backdrop-blur-sm flex flex-col">
+                            <div className="relative h-48 w-full">
+                              <Image
+                                src={article.imageUrl}
+                                alt={article.title}
+                                data-ai-hint={article.imageHint}
+                                layout="fill"
+                                objectFit="cover"
+                                className="group-hover:scale-105 transition-transform duration-300"
+                              />
+                            </div>
+                            <CardContent className="p-4 flex flex-col flex-grow">
+                              <Badge variant="destructive" className="mb-2 w-fit">{article.category}</Badge>
+                              <h3 className="text-lg font-headline font-semibold group-hover:text-primary transition-colors flex-grow">
+                                {article.title}
+                              </h3>
+                              <p className="text-sm text-muted-foreground mt-2 line-clamp-2">
+                                {article.summary}
+                              </p>
+                              <p className="text-xs text-muted-foreground mt-4">{new Date(article.date).toLocaleDateString()}</p>
+                            </CardContent>
+                          </Card>
+                        </Link>
                       </div>
-                      <CardContent className="p-4">
-                        <Badge variant="destructive" className="mb-2">{article.category}</Badge>
-                        <h3 className="text-lg font-headline font-semibold group-hover:text-primary transition-colors">
-                          {article.title}
-                        </h3>
-                        <p className="text-sm text-muted-foreground mt-2 line-clamp-2">
-                          {article.summary}
-                        </p>
-                         <p className="text-xs text-muted-foreground mt-4">{new Date(article.date).toLocaleDateString()}</p>
-                      </CardContent>
-                    </Card>
-                  </Link>
-                ))}
-              </div>
+                    </CarouselItem>
+                  ))}
+                </CarouselContent>
+                <CarouselPrevious className="absolute left-[-50px] top-1/2 -translate-y-1/2 hidden sm:flex" />
+                <CarouselNext className="absolute right-[-50px] top-1/2 -translate-y-1/2 hidden sm:flex" />
+              </Carousel>
             </div>
           </section>
 
