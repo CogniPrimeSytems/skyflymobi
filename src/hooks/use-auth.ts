@@ -8,16 +8,46 @@ import {
   useContext,
   ReactNode,
 } from "react";
-import {
-  onAuthStateChanged,
-  User,
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  signOut,
-  GoogleAuthProvider,
-  signInWithPopup,
-} from "firebase/auth";
-import { auth } from "@/lib/firebase";
+import type { User } from "firebase/auth";
+// import {
+//   onAuthStateChanged,
+//   createUserWithEmailAndPassword,
+//   signInWithEmailAndPassword,
+//   signOut,
+//   GoogleAuthProvider,
+//   signInWithPopup,
+// } from "firebase/auth";
+// import { auth } from "@/lib/firebase";
+
+// Mock user for development
+const mockUser: User = {
+  uid: 'mock-user-id',
+  email: 'admin@example.com',
+  displayName: 'Admin User',
+  photoURL: 'https://placehold.co/100x100.png',
+  emailVerified: true,
+  isAnonymous: false,
+  metadata: {},
+  providerData: [],
+  // Add other required User properties with mock values
+  providerId: 'password',
+  tenantId: null,
+  refreshToken: 'mock-refresh-token',
+  delete: async () => {},
+  getIdToken: async () => 'mock-id-token',
+  getIdTokenResult: async () => ({
+    token: 'mock-id-token',
+    expirationTime: '',
+    authTime: '',
+    issuedAtTime: '',
+    signInProvider: null,
+    signInSecondFactor: null,
+    claims: {},
+  }),
+  reload: async () => {},
+  toJSON: () => ({}),
+};
+
 
 interface AuthContextType {
   user: User | null;
@@ -35,29 +65,37 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
-      setUser(user);
-      setLoading(false);
-    });
+    // Use mock user instead of live auth
+    setUser(mockUser);
+    setLoading(false);
 
-    return () => unsubscribe();
+    // const unsubscribe = onAuthStateChanged(auth, (user) => {
+    //   setUser(user);
+    //   setLoading(false);
+    // });
+
+    // return () => unsubscribe();
   }, []);
 
-  const signUpWithEmail = (email: string, pass: string) => {
-    return createUserWithEmailAndPassword(auth, email, pass);
+  const signUpWithEmail = async (email: string, pass: string) => {
+    console.log("Mock sign up with:", email);
+    return Promise.resolve();
   };
 
-  const signInWithEmail = (email: string, pass: string) => {
-    return signInWithEmailAndPassword(auth, email, pass);
+  const signInWithEmail = async (email: string, pass: string) => {
+     console.log("Mock sign in with:", email);
+    return Promise.resolve();
   };
   
-  const signInWithGoogle = () => {
-    const provider = new GoogleAuthProvider();
-    return signInWithPopup(auth, provider);
+  const signInWithGoogle = async () => {
+    console.log("Mock sign in with Google");
+    return Promise.resolve();
   };
 
-  const logout = () => {
-    return signOut(auth);
+  const logout = async () => {
+    console.log("Mock logout");
+    setUser(null);
+    return Promise.resolve();
   };
 
   const value = {
@@ -69,7 +107,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     logout,
   };
 
-  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+  return <AuthContext.Provider value={value}>{children}</AuthContext.IProvider>;
 };
 
 export const useAuth = () => {
