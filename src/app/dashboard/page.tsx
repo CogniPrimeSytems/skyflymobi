@@ -3,7 +3,7 @@
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Activity, CreditCard, DollarSign, Users, Newspaper, Shield, User as UserIcon, PlusCircle } from 'lucide-react';
+import { Activity, CreditCard, DollarSign, Users, PlusCircle } from 'lucide-react';
 import {
   Table,
   TableBody,
@@ -13,10 +13,34 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { news, matches, players } from '@/lib/placeholder-data';
+import { news as initialNews, matches as initialMatches, players as initialPlayers } from '@/lib/placeholder-data';
 import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis, Tooltip } from 'recharts';
 import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
+import { useState } from 'react';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { Textarea } from '@/components/ui/textarea';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog"
 
 const salesData = [
   { name: "Jan", total: Math.floor(Math.random() * 5000) + 1000 },
@@ -43,6 +67,13 @@ const recentSales = [
 
 
 export default function DashboardPage() {
+  const [news, setNews] = useState(initialNews);
+  const [matches, setMatches] = useState(initialMatches);
+  const [players, setPlayers] = useState(initialPlayers);
+
+  const [editingArticle, setEditingArticle] = useState<any>(null);
+  const [editingMatch, setEditingMatch] = useState<any>(null);
+  const [editingPlayer, setEditingPlayer] = useState<any>(null);
   
   return (
     <div className="flex-1 space-y-4 p-8 pt-6">
@@ -193,10 +224,23 @@ export default function DashboardPage() {
                         <CardTitle>News Articles</CardTitle>
                         <CardDescription>Manage your news articles here.</CardDescription>
                     </div>
-                    <Button>
-                        <PlusCircle className="mr-2" />
-                        Add New Article
-                    </Button>
+                    <Dialog>
+                        <DialogTrigger asChild>
+                            <Button>
+                                <PlusCircle className="mr-2" />
+                                Add New Article
+                            </Button>
+                        </DialogTrigger>
+                        <DialogContent>
+                            <DialogHeader>
+                                <DialogTitle>Add New Article</DialogTitle>
+                            </DialogHeader>
+                            {/* Add form here */}
+                             <DialogFooter>
+                                <Button type="submit">Save</Button>
+                            </DialogFooter>
+                        </DialogContent>
+                    </Dialog>
                 </CardHeader>
                 <CardContent>
                     <Table>
@@ -217,8 +261,31 @@ export default function DashboardPage() {
                                     </TableCell>
                                     <TableCell>{new Date(article.date).toLocaleDateString()}</TableCell>
                                     <TableCell className="text-right">
-                                        <Button variant="ghost" size="sm">Edit</Button>
-                                        <Button variant="ghost" size="sm" className="text-destructive hover:text-destructive">Delete</Button>
+                                       <Dialog>
+                                          <DialogTrigger asChild>
+                                             <Button variant="ghost" size="sm">Edit</Button>
+                                          </DialogTrigger>
+                                          <DialogContent>
+                                              <DialogHeader><DialogTitle>Edit Article</DialogTitle></DialogHeader>
+                                              {/* Edit form here */}
+                                               <DialogFooter>
+                                                  <Button type="submit">Save Changes</Button>
+                                              </DialogFooter>
+                                          </DialogContent>
+                                       </Dialog>
+                                        <AlertDialog>
+                                          <AlertDialogTrigger asChild>
+                                            <Button variant="ghost" size="sm" className="text-destructive hover:text-destructive">Delete</Button>
+                                          </AlertDialogTrigger>
+                                          <AlertDialogContent>
+                                            <AlertDialogHeader><AlertDialogTitle>Are you sure?</AlertDialogTitle></AlertDialogHeader>
+                                            <AlertDialogDescription>This will permanently delete the article.</AlertDialogDescription>
+                                            <AlertDialogFooter>
+                                              <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                              <AlertDialogAction>Delete</AlertDialogAction>
+                                            </AlertDialogFooter>
+                                          </AlertDialogContent>
+                                        </AlertDialog>
                                     </TableCell>
                                 </TableRow>
                             ))}
@@ -235,10 +302,23 @@ export default function DashboardPage() {
                         <CardTitle>Matches</CardTitle>
                         <CardDescription>Manage match fixtures and results.</CardDescription>
                     </div>
-                    <Button>
-                        <PlusCircle className="mr-2" />
-                        Add New Match
-                    </Button>
+                     <Dialog>
+                        <DialogTrigger asChild>
+                            <Button>
+                                <PlusCircle className="mr-2" />
+                                Add New Match
+                            </Button>
+                        </DialogTrigger>
+                        <DialogContent>
+                            <DialogHeader>
+                                <DialogTitle>Add New Match</DialogTitle>
+                            </DialogHeader>
+                            {/* Add form here */}
+                             <DialogFooter>
+                                <Button type="submit">Save</Button>
+                            </DialogFooter>
+                        </DialogContent>
+                    </Dialog>
                 </CardHeader>
                 <CardContent>
                     <Table>
@@ -259,8 +339,31 @@ export default function DashboardPage() {
                                     </TableCell>
                                     <TableCell>{new Date(match.date).toLocaleString()}</TableCell>
                                     <TableCell className="text-right">
-                                        <Button variant="ghost" size="sm">Edit</Button>
-                                        <Button variant="ghost" size="sm" className="text-destructive hover:text-destructive">Delete</Button>
+                                         <Dialog>
+                                          <DialogTrigger asChild>
+                                             <Button variant="ghost" size="sm">Edit</Button>
+                                          </DialogTrigger>
+                                          <DialogContent>
+                                              <DialogHeader><DialogTitle>Edit Match</DialogTitle></DialogHeader>
+                                              {/* Edit form here */}
+                                               <DialogFooter>
+                                                  <Button type="submit">Save Changes</Button>
+                                              </DialogFooter>
+                                          </DialogContent>
+                                       </Dialog>
+                                        <AlertDialog>
+                                          <AlertDialogTrigger asChild>
+                                            <Button variant="ghost" size="sm" className="text-destructive hover:text-destructive">Delete</Button>
+                                          </AlertDialogTrigger>
+                                          <AlertDialogContent>
+                                            <AlertDialogHeader><AlertDialogTitle>Are you sure?</AlertDialogTitle></AlertDialogHeader>
+                                            <AlertDialogDescription>This will permanently delete the match.</AlertDialogDescription>
+                                            <AlertDialogFooter>
+                                              <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                              <AlertDialogAction>Delete</AlertDialogAction>
+                                            </AlertDialogFooter>
+                                          </AlertDialogContent>
+                                        </AlertDialog>
                                     </TableCell>
                                 </TableRow>
                             ))}
@@ -277,10 +380,23 @@ export default function DashboardPage() {
                         <CardTitle>Players</CardTitle>
                         <CardDescription>Manage player profiles.</CardDescription>
                     </div>
-                    <Button>
-                        <PlusCircle className="mr-2" />
-                        Add New Player
-                    </Button>
+                    <Dialog>
+                        <DialogTrigger asChild>
+                            <Button>
+                                <PlusCircle className="mr-2" />
+                                Add New Player
+                            </Button>
+                        </DialogTrigger>
+                        <DialogContent>
+                            <DialogHeader>
+                                <DialogTitle>Add New Player</DialogTitle>
+                            </DialogHeader>
+                            {/* Add form here */}
+                             <DialogFooter>
+                                <Button type="submit">Save</Button>
+                            </DialogFooter>
+                        </DialogContent>
+                    </Dialog>
                 </CardHeader>
                 <CardContent>
                     <Table>
@@ -299,8 +415,31 @@ export default function DashboardPage() {
                                     <TableCell>{player.position}</TableCell>
                                     <TableCell>{player.number}</TableCell>
                                     <TableCell className="text-right">
-                                        <Button variant="ghost" size="sm">Edit</Button>
-                                        <Button variant="ghost" size="sm" className="text-destructive hover:text-destructive">Delete</Button>
+                                        <Dialog>
+                                          <DialogTrigger asChild>
+                                             <Button variant="ghost" size="sm">Edit</Button>
+                                          </DialogTrigger>
+                                          <DialogContent>
+                                              <DialogHeader><DialogTitle>Edit Player</DialogTitle></DialogHeader>
+                                              {/* Edit form here */}
+                                               <DialogFooter>
+                                                  <Button type="submit">Save Changes</Button>
+                                              </DialogFooter>
+                                          </DialogContent>
+                                       </Dialog>
+                                        <AlertDialog>
+                                          <AlertDialogTrigger asChild>
+                                            <Button variant="ghost" size="sm" className="text-destructive hover:text-destructive">Delete</Button>
+                                          </AlertDialogTrigger>
+                                          <AlertDialogContent>
+                                            <AlertDialogHeader><AlertDialogTitle>Are you sure?</AlertDialogTitle></AlertDialogHeader>
+                                            <AlertDialogDescription>This will permanently delete the player profile.</AlertDialogDescription>
+                                            <AlertDialogFooter>
+                                              <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                              <AlertDialogAction>Delete</AlertDialogAction>
+                                            </AlertDialogFooter>
+                                          </AlertDialogContent>
+                                        </AlertDialog>
                                     </TableCell>
                                 </TableRow>
                             ))}
@@ -352,4 +491,3 @@ export default function DashboardPage() {
     </div>
   );
 }
-
