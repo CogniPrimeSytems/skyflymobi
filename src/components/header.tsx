@@ -3,7 +3,7 @@
 
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
-import { Menu, Search, X, Globe, Bell, LogOut, User as UserIcon, LayoutDashboard } from 'lucide-react';
+import { Menu, Search, X, Globe, Bell, LogOut, User as UserIcon, LayoutDashboard, ArrowRight } from 'lucide-react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Icons } from './icons';
@@ -14,7 +14,8 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
   DropdownMenuSeparator,
-  DropdownMenuLabel
+  DropdownMenuLabel,
+  DropdownMenuFooter
 } from "@/components/ui/dropdown-menu"
 import { cn } from '@/lib/utils';
 import { usePathname } from 'next/navigation';
@@ -22,6 +23,7 @@ import { useAuth } from '@/hooks/use-auth';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 import { useLocalization } from '@/hooks/use-localization';
 import { useIsMobile } from '@/hooks/use-mobile';
+import { notifications } from '@/lib/placeholder-data';
 
 const navLinksLeft = [
   { href: '/news', labelKey: 'news' },
@@ -184,9 +186,37 @@ export function Header() {
               </Button>
             </div>
             
-            <Button variant="ghost" size="icon" className="hidden md:inline-flex" aria-label="Notifications">
-              <Bell className="h-5 w-5" />
-            </Button>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                 <Button variant="ghost" size="icon" className="hidden md:inline-flex relative" aria-label="Notifications">
+                  <Bell className="h-5 w-5" />
+                  <span className="absolute top-1 right-1 h-2 w-2 rounded-full bg-primary animate-pulse" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="w-80" align="end">
+                  <DropdownMenuLabel>Notifications</DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  {notifications.map(notification => (
+                    <DropdownMenuItem key={notification.id} className="flex items-start gap-2">
+                      <div className="flex-shrink-0">
+                         {notification.icon === 'goal' && <Icons.logo className="h-6 w-6"/>}
+                         {notification.icon === 'ticket' && <Ticket className="h-6 w-6 text-primary"/>}
+                         {notification.icon === 'news' && <Newspaper className="h-6 w-6 text-primary"/>}
+                      </div>
+                      <div className="flex-1">
+                          <p className="text-sm font-medium whitespace-normal">{notification.message}</p>
+                          <p className="text-xs text-muted-foreground">{notification.time}</p>
+                      </div>
+                    </DropdownMenuItem>
+                  ))}
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem asChild>
+                    <Link href="#" className="flex items-center justify-center text-sm text-primary">
+                      View all notifications <ArrowRight className="ml-2 h-4 w-4" />
+                    </Link>
+                  </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
 
             <DropdownMenu>
               <DropdownMenuTrigger asChild>

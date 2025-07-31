@@ -1,4 +1,6 @@
 
+import { Ticket } from "lucide-react";
+
 
 export const news = [
   {
@@ -240,3 +242,9 @@ export const liveChatMessages = [
     { id: 2, user: { name: 'Supporter_Z', avatar: 'https://placehold.co/100x100.png' }, message: 'What a GOAL by Sipho! Ngenkani!' },
     { id: 3, user: { name: 'Inkunzi', avatar: 'https://placehold.co/100x100.png' }, message: 'We are looking strong today.' },
 ];
+
+export const notifications = [
+  { id: 1, icon: 'goal', message: "Goal! Sipho Dlamini scores against Mbabane Swallows.", time: "2 mins ago" },
+  { id: 2, icon: 'ticket', message: "Tickets for the match against Royal Leopards are now on sale.", time: "1 hour ago" },
+  { id: 3, icon: 'news', message: "New article: 'Highlanders Secure a Big Win Against Rivals in Derby Thriller'", time: "5 hours ago" },
+]
