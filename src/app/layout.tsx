@@ -5,6 +5,7 @@ import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 import { Toaster } from '@/components/ui/toaster';
 import { AuthProvider } from '@/hooks/use-auth';
+import { LocalizationProvider } from '@/hooks/use-localization';
 
 export const metadata: Metadata = {
   title: 'Mbabane Highlanders AM FC',
@@ -29,10 +30,12 @@ export default function RootLayout({
         )}
       >
         <AuthProvider>
-          <Header />
-          <main className="flex-1">{children}</main>
-          <Footer />
-          <Toaster />
+          <LocalizationProvider>
+            <Header />
+            <main className="flex-1">{children}</main>
+            <Footer />
+            <Toaster />
+          </LocalizationProvider>
         </AuthProvider>
       </body>
     </html>

@@ -19,6 +19,7 @@ import { cn } from '@/lib/utils';
 import { usePathname } from 'next/navigation';
 import { useAuth } from '@/hooks/use-auth';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
+import { useLocalization } from '@/hooks/use-localization';
 
 const navLinks = [
   { href: '/news', label: 'News' },
@@ -33,6 +34,7 @@ export function Header() {
   const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
   const { user, logout, loading } = useAuth();
+  const { setLocale } = useLocalization();
 
   const getInitials = (email: string | null | undefined) => {
     if (!email) return 'U';
@@ -86,9 +88,9 @@ export function Header() {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent>
-                <DropdownMenuItem>English</DropdownMenuItem>
-                <DropdownMenuItem>siSwati</DropdownMenuItem>
-                <DropdownMenuItem>Zulu</DropdownMenuItem>
+                <DropdownMenuItem onSelect={() => setLocale('en')}>English</DropdownMenuItem>
+                <DropdownMenuItem onSelect={() => setLocale('ss')}>siSwati</DropdownMenuItem>
+                <DropdownMenuItem onSelect={() => setLocale('zu')}>Zulu</DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
 
