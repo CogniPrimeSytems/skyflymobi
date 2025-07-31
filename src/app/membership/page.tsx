@@ -38,6 +38,7 @@ const membershipSchema = z.object({
   dob: z.date({
     required_error: "A date of birth is required.",
   }),
+  passportOrId: z.string().min(5, 'Passport or ID number is required'),
   address: z.string().min(5, 'A valid address is required'),
   country: z.string().min(2, 'Country is required'),
   membershipTier: z.enum(['gold', 'silver', 'bronze'], {
@@ -60,6 +61,7 @@ export default function MembershipPage() {
       phone: '',
       address: '',
       country: '',
+      passportOrId: '',
       agreeToTerms: false,
     },
   });
@@ -217,6 +219,19 @@ export default function MembershipPage() {
                           </FormItem>
                         )}
                       />
+                       <FormField
+                        control={form.control}
+                        name="passportOrId"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Passport or ID Number</FormLabel>
+                            <FormControl>
+                              <Input placeholder="Enter your Passport or ID" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
                       <FormField
                         control={form.control}
                         name="address"
@@ -331,5 +346,3 @@ export default function MembershipPage() {
     </div>
   );
 }
-
-    
