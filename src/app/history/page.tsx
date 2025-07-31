@@ -23,7 +23,7 @@ export default function HistoryPage() {
           
           <div className="space-y-12">
             {clubHistory.timeline.map((item, index) => (
-              <div key={item.year} className="md:grid md:grid-cols-2 md:gap-x-12 relative">
+              <div key={item.year} className="md:grid md:grid-cols-2 md:gap-x-12 relative group">
                 <div className={`flex md:justify-end ${index % 2 === 0 ? 'md:order-1' : 'md:order-2'}`}>
                   {/* Dot on the timeline */}
                   <div className="absolute top-1/2 -translate-y-1/2 left-1/2 -translate-x-1/2 w-4 h-4 bg-primary rounded-full border-4 border-card hidden md:block"></div>
@@ -32,7 +32,7 @@ export default function HistoryPage() {
                   </div>
                 </div>
 
-                <div className={`${index % 2 === 0 ? 'md:order-2' : 'md:order-1'}`}>
+                <div className={`md:order-1 ${index % 2 === 0 ? 'md:order-2' : ''} transition-all duration-500 transform opacity-50 group-hover:opacity-100 ${index % 2 === 0 ? 'md:translate-x-4' : 'md:-translate-x-4'} group-hover:translate-x-0`}>
                   <Card className="shadow-lg hover:shadow-xl transition-shadow w-full">
                     <CardHeader>
                       <CardTitle className="font-headline text-xl">{item.event}</CardTitle>
