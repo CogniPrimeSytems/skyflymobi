@@ -46,7 +46,7 @@ export function Header() {
     <header className="sticky top-0 z-50 w-full border-b bg-card text-card-foreground shadow-sm">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
-          <div className="flex items-center gap-4 md:w-1/3">
+          <div className="flex items-center gap-4 md:flex-1">
              <Sheet open={isMobileMenuOpen} onOpenChange={setMobileMenuOpen}>
               <SheetTrigger asChild>
                 <Button variant="ghost" size="icon" className="md:hidden" aria-label="Open menu">
@@ -118,7 +118,7 @@ export function Header() {
             </Sheet>
           </div>
 
-          <nav className="hidden md:flex items-center justify-center gap-6 md:w-1/3">
+          <nav className="hidden md:flex items-center justify-center gap-4 text-nowrap">
             {navLinks.slice(0, 3).map((link) => (
               <Link
                 key={link.href}
@@ -148,7 +148,7 @@ export function Header() {
             ))}
           </nav>
 
-          <div className="flex items-center justify-end gap-2 md:gap-4 md:w-1/3">
+          <div className="flex items-center justify-end gap-2 md:gap-4 md:flex-1">
             <div className="hidden md:flex items-center gap-2 border rounded-md p-1">
               <Input type="search" placeholder="Search..." className="h-8 border-none focus-visible:ring-0" />
               <Button variant="ghost" size="icon" className="h-7 w-7">
