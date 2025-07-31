@@ -16,10 +16,80 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Icons } from '@/components/icons';
-import { news, matches, products, socialPosts } from '@/lib/placeholder-data';
+import { news as newsData, matches, products, socialPosts as socialPostsData } from '@/lib/placeholder-data';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 import { useLocalization } from '@/hooks/use-localization';
 import { useEffect, useState } from 'react';
+
+const NewsCarouselItem = ({ article }: { article: (typeof newsData)[0] }) => {
+    const [date, setDate] = useState('');
+    useEffect(() => {
+        setDate(new Date(article.date).toLocaleDateString());
+    }, [article.date]);
+
+    return (
+        <CarouselItem className="md:basis-1/2 lg:basis-1/3">
+            <div className="p-1 h-full">
+            <Link href={`/news/${article.slug}`} className="group block h-full">
+                <Card className="overflow-hidden h-full shadow-lg hover:shadow-xl transition-shadow duration-300 bg-card/80 backdrop-blur-sm flex flex-col">
+                <div className="relative h-48 w-full">
+                    <Image
+                    src={article.imageUrl}
+                    alt={article.title}
+                    data-ai-hint={article.imageHint}
+                    layout="fill"
+                    objectFit="cover"
+                    className="group-hover:scale-105 transition-transform duration-300"
+                    />
+                </div>
+                <CardContent className="p-4 flex flex-col flex-grow">
+                    <Badge variant="destructive" className="mb-2 w-fit">{article.category}</Badge>
+                    <h3 className="text-lg font-headline font-semibold group-hover:text-primary transition-colors flex-grow">
+                    {article.title}
+                    </h3>
+                    <p className="text-sm text-muted-foreground mt-2 line-clamp-2">
+                    {article.summary}
+                    </p>
+                    <p className="text-xs text-muted-foreground mt-4">{date || '...'}</p>
+                </CardContent>
+                </Card>
+            </Link>
+            </div>
+        </CarouselItem>
+    )
+}
+
+const SocialPostCard = ({ post }: { post: (typeof socialPostsData)[0] }) => {
+    const [timestamp, setTimestamp] = useState('');
+    useEffect(() => {
+        setTimestamp(new Date(post.timestamp).toLocaleString());
+    }, [post.timestamp]);
+
+    return (
+        <Card className="flex flex-col p-6 shadow-lg hover:shadow-xl transition-shadow duration-300">
+            <div className="flex items-start mb-4">
+            <div className="flex-shrink-0">
+                <Icons.logo className="h-10 w-10" />
+            </div>
+            <div className="ml-4">
+                <div className="flex items-center">
+                <p className="font-bold font-headline">Mbabane Highlanders</p>
+                <Twitter className="h-4 w-4 ml-2 text-blue-500" />
+                </div>
+                <p className="text-sm text-muted-foreground">@MbabaneHFC</p>
+            </div>
+            </div>
+            <p className="text-sm flex-1">{post.content}</p>
+            {post.imageUrl && (
+                <div className="mt-4 rounded-lg overflow-hidden h-40 relative">
+                <Image src={post.imageUrl} data-ai-hint={post.imageHint} alt="Social media image" layout="fill" objectFit="cover" />
+                </div>
+            )}
+            <p className="text-xs text-muted-foreground mt-4">{timestamp || '...'}</p>
+        </Card>
+    );
+};
+
 
 export default function Home() {
   const upcomingMatch = matches.find(m => m.status === 'Upcoming');
@@ -155,35 +225,8 @@ export default function Home() {
                 className="w-full"
               >
                 <CarouselContent>
-                  {news.map((article) => (
-                    <CarouselItem key={article.id} className="md:basis-1/2 lg:basis-1/3">
-                      <div className="p-1 h-full">
-                        <Link href={`/news/${article.slug}`} className="group block h-full">
-                          <Card className="overflow-hidden h-full shadow-lg hover:shadow-xl transition-shadow duration-300 bg-card/80 backdrop-blur-sm flex flex-col">
-                            <div className="relative h-48 w-full">
-                              <Image
-                                src={article.imageUrl}
-                                alt={article.title}
-                                data-ai-hint={article.imageHint}
-                                layout="fill"
-                                objectFit="cover"
-                                className="group-hover:scale-105 transition-transform duration-300"
-                              />
-                            </div>
-                            <CardContent className="p-4 flex flex-col flex-grow">
-                              <Badge variant="destructive" className="mb-2 w-fit">{article.category}</Badge>
-                              <h3 className="text-lg font-headline font-semibold group-hover:text-primary transition-colors flex-grow">
-                                {article.title}
-                              </h3>
-                              <p className="text-sm text-muted-foreground mt-2 line-clamp-2">
-                                {article.summary}
-                              </p>
-                              <p className="text-xs text-muted-foreground mt-4">{new Date(article.date).toLocaleDateString()}</p>
-                            </CardContent>
-                          </Card>
-                        </Link>
-                      </div>
-                    </CarouselItem>
+                  {newsData.map((article) => (
+                    <NewsCarouselItem key={article.id} article={article} />
                   ))}
                 </CarouselContent>
                 <CarouselPrevious className="absolute left-[-50px] top-1/2 -translate-y-1/2 hidden sm:flex" />
@@ -223,28 +266,8 @@ export default function Home() {
           <section className="py-12 md:py-16">
             <h2 className="text-3xl font-headline font-bold text-center mb-8">{t('fromTheSidelines')}</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {socialPosts.map((post) => (
-                <Card key={post.id} className="flex flex-col p-6 shadow-lg hover:shadow-xl transition-shadow duration-300">
-                  <div className="flex items-start mb-4">
-                    <div className="flex-shrink-0">
-                      <Icons.logo className="h-10 w-10" />
-                    </div>
-                    <div className="ml-4">
-                      <div className="flex items-center">
-                        <p className="font-bold font-headline">Mbabane Highlanders</p>
-                        <Twitter className="h-4 w-4 ml-2 text-blue-500" />
-                      </div>
-                      <p className="text-sm text-muted-foreground">@MbabaneHFC</p>
-                    </div>
-                  </div>
-                  <p className="text-sm flex-1">{post.content}</p>
-                  {post.imageUrl && (
-                     <div className="mt-4 rounded-lg overflow-hidden h-40 relative">
-                        <Image src={post.imageUrl} data-ai-hint={post.imageHint} alt="Social media image" layout="fill" objectFit="cover" />
-                     </div>
-                  )}
-                  <p className="text-xs text-muted-foreground mt-4">{new Date(post.timestamp).toLocaleString()}</p>
-                </Card>
+              {socialPostsData.map((post) => (
+                <SocialPostCard key={post.id} post={post} />
               ))}
             </div>
           </section>
