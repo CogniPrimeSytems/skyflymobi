@@ -121,6 +121,7 @@ export default function Home() {
             data-ai-hint="team photo"
             layout="fill"
             objectFit="cover"
+            objectPosition="center"
             className="absolute inset-0 z-0 opacity-30"
           />
           <div className="relative z-10 text-center p-4">
