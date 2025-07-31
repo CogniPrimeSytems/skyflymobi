@@ -3,6 +3,8 @@ import Image from 'next/image';
 import { players } from '@/lib/placeholder-data';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { TrendingUp, TrendingDown, Minus } from 'lucide-react';
 
 export default function PlayerProfilePage({ params }: { params: { id: string } }) {
   const player = players.find((p) => p.id.toString() === params.id);
@@ -31,6 +33,18 @@ export default function PlayerProfilePage({ params }: { params: { id: string } }
                   </div>
               </div>
             </Card>
+             <Card className="shadow-xl mt-8">
+                <CardHeader>
+                    <CardTitle className="font-headline text-2xl">Recent Form</CardTitle>
+                </CardHeader>
+                <CardContent className="flex items-center justify-center gap-2">
+                    {player.form.map((res, i) => {
+                        if (res === 'W') return <div key={i} className="h-10 w-10 flex items-center justify-center rounded-full bg-green-500/20 text-green-500" title="Win"><TrendingUp className="h-5 w-5"/></div>
+                        if (res === 'L') return <div key={i} className="h-10 w-10 flex items-center justify-center rounded-full bg-red-500/20 text-red-500" title="Loss"><TrendingDown className="h-5 w-5"/></div>
+                        return <div key={i} className="h-10 w-10 flex items-center justify-center rounded-full bg-gray-500/20 text-gray-500" title="Draw"><Minus className="h-5 w-5"/></div>
+                    })}
+                </CardContent>
+             </Card>
           </div>
           <div className="md:col-span-2">
             <Card className="shadow-xl">
@@ -67,6 +81,33 @@ export default function PlayerProfilePage({ params }: { params: { id: string } }
                 </div>
               </CardContent>
             </Card>
+
+             <Card className="mt-8 shadow-xl">
+                <CardHeader>
+                    <CardTitle className="font-headline text-2xl">Match History</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    <Table>
+                        <TableHeader>
+                            <TableRow>
+                                <TableHead>Opponent</TableHead>
+                                <TableHead>Result</TableHead>
+                                <TableHead className="text-right">Performance</TableHead>
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                            {player.matchHistory.map((match, i) => (
+                                <TableRow key={i}>
+                                <TableCell>{match.opponent}</TableCell>
+                                <TableCell>{match.result}</TableCell>
+                                <TableCell className="text-right">{match.performance}</TableCell>
+                                </TableRow>
+                            ))}
+                        </TableBody>
+                    </Table>
+                </CardContent>
+             </Card>
+
           </div>
         </div>
       </div>
