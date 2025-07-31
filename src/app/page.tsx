@@ -1,3 +1,4 @@
+
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -51,7 +52,7 @@ export default function Home() {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           {/* Match Center */}
            <section className="py-12 md:py-20">
-            <h2 className="text-3xl md:text-4xl font-headline font-bold text-center mb-10 text-primary-foreground">
+            <h2 className="text-3xl md:text-4xl font-headline font-bold text-center mb-10 text-white">
               Match Center
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -75,7 +76,7 @@ export default function Home() {
                     </p>
                     <p className="text-white">{upcomingMatch.venue}</p>
                   </div>
-                  <Button asChild className="w-full mt-6 bg-primary/10 border-primary/50 border text-primary-foreground hover:bg-primary/20" variant="outline">
+                  <Button asChild className="w-full mt-6 bg-primary/10 border-primary/50 border text-white hover:bg-primary/20" variant="outline">
                     <Link href="/tickets">Match Details</Link>
                   </Button>
                 </div>
@@ -100,7 +101,7 @@ export default function Home() {
                     </p>
                      <p className="text-white">{recentResult.venue}</p>
                   </div>
-                  <Button asChild className="w-full mt-6 bg-primary/10 border-primary/50 border text-primary-foreground hover:bg-primary/20" variant="outline">
+                  <Button asChild className="w-full mt-6 bg-primary/10 border-primary/50 border text-white hover:bg-primary/20" variant="outline">
                     <Link href="/matches">View Highlights</Link>
                   </Button>
                 </div>
