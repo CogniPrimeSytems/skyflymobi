@@ -47,7 +47,7 @@ export function Header() {
         <div className="flex h-16 items-center justify-between">
           <div className="flex items-center gap-4">
             <Link href="/" className="flex items-center gap-2">
-              <Icons.logo className="h-10 w-10 text-primary" />
+              <Icons.logo className="h-10 w-10" />
               <span className="hidden sm:inline-block font-headline font-bold text-lg">
                 Mbabane Highlanders
               </span>
@@ -138,7 +138,7 @@ export function Header() {
                 <div className="flex flex-col h-full">
                   <div className="flex items-center justify-between p-4 border-b">
                     <Link href="/" onClick={() => setMobileMenuOpen(false)}>
-                      <Icons.logo className="h-8 w-8 text-primary" />
+                      <Icons.logo className="h-8 w-8" />
                     </Link>
                     <Button variant="ghost" size="icon" onClick={() => setMobileMenuOpen(false)}>
                       <X className="h-6 w-6" />

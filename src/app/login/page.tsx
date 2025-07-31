@@ -72,7 +72,7 @@ export default function LoginPage() {
       <Card className="w-full max-w-sm mx-auto shadow-2xl">
         <CardHeader className="text-center">
           <Link href="/" className="inline-block mx-auto">
-            <Icons.logo className="h-16 w-16 text-primary" />
+            <Icons.logo className="h-16 w-16" />
           </Link>
           <CardTitle className="text-2xl font-headline">Welcome Back</CardTitle>
           <CardDescription>

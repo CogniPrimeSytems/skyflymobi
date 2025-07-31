@@ -33,7 +33,7 @@ export default function Home() {
             className="absolute inset-0 z-0 opacity-30"
           />
           <div className="relative z-10 text-center p-4">
-            <Icons.logo className="h-24 w-24 mx-auto mb-4 text-primary" />
+            <Icons.logo className="h-24 w-24 mx-auto mb-4" />
             <h1 className="text-4xl md:text-6xl font-headline font-bold tracking-tight">
               Mbabane Highlanders AM FC
             </h1>
@@ -63,7 +63,7 @@ export default function Home() {
                   <CardContent className="text-center">
                     <div className="flex justify-around items-center mb-4">
                       <div className="flex flex-col items-center">
-                        <Icons.logo className="h-16 w-16 text-primary" />
+                        <Icons.logo className="h-16 w-16" />
                         <p className="font-bold mt-2">{upcomingMatch.homeTeam}</p>
                       </div>
                       <span className="text-2xl font-bold text-muted-foreground">VS</span>
@@ -90,7 +90,7 @@ export default function Home() {
                   <CardContent className="text-center">
                     <div className="flex justify-around items-center mb-4">
                       <div className="flex flex-col items-center">
-                        <Icons.logo className="h-16 w-16 text-primary" />
+                        <Icons.logo className="h-16 w-16" />
                         <p className="font-bold mt-2">{recentResult.homeTeam}</p>
                       </div>
                       <span className="text-4xl font-bold">{recentResult.score}</span>
@@ -187,7 +187,7 @@ export default function Home() {
                 <Card key={post.id} className="flex flex-col p-6 shadow-lg hover:shadow-xl transition-shadow duration-300">
                   <div className="flex items-start mb-4">
                     <div className="flex-shrink-0">
-                      <Icons.logo className="h-10 w-10 text-primary" />
+                      <Icons.logo className="h-10 w-10" />
                     </div>
                     <div className="ml-4">
                       <div className="flex items-center">

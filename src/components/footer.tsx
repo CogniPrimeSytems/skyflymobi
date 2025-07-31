@@ -11,7 +11,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="md:col-span-1">
             <Link href="/" className="flex items-center gap-2 mb-4">
-              <Icons.logo className="h-12 w-12 text-primary" />
+              <Icons.logo className="h-12 w-12" />
               <span className="font-headline text-lg font-bold">Mbabane Highlanders</span>
             </Link>
             <p className="text-sm text-muted-foreground">Ezimnyama Ngenkani!</p>

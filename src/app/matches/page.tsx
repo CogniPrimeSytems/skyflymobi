@@ -14,7 +14,7 @@ const MatchItem = ({ match }: { match: (typeof matches)[0] }) => (
         <div className="flex items-center gap-2 min-w-[120px] justify-end">
             <span className="font-bold text-right hidden sm:inline">{match.homeTeam}</span>
             <span className="font-bold sm:hidden">{match.homeTeam.substring(0,3).toUpperCase()}</span>
-            {match.homeTeam === 'Mbabane Highlanders' ? <Icons.logo className="h-8 w-8 text-primary" /> : <Shield className="h-8 w-8 text-muted-foreground" />}
+            {match.homeTeam === 'Mbabane Highlanders' ? <Icons.logo className="h-8 w-8" /> : <Shield className="h-8 w-8 text-muted-foreground" />}
         </div>
         <div className="text-center">
             {match.status === 'Upcoming' ? (
@@ -24,7 +24,7 @@ const MatchItem = ({ match }: { match: (typeof matches)[0] }) => (
             )}
         </div>
          <div className="flex items-center gap-2 min-w-[120px]">
-            {match.awayTeam === 'Mbabane Highlanders' ? <Icons.logo className="h-8 w-8 text-primary" /> : <Shield className="h-8 w-8 text-muted-foreground" />}
+            {match.awayTeam === 'Mbabane Highlanders' ? <Icons.logo className="h-8 w-8" /> : <Shield className="h-8 w-8 text-muted-foreground" />}
             <span className="font-bold hidden sm:inline">{match.awayTeam}</span>
             <span className="font-bold sm:hidden">{match.awayTeam.substring(0,3).toUpperCase()}</span>
         </div>
