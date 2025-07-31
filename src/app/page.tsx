@@ -27,7 +27,7 @@ export default function Home() {
         {/* Hero Section */}
         <section className="relative h-[60vh] min-h-[400px] w-full flex items-center justify-center text-primary-foreground bg-gray-900">
           <Image
-            src="/players.jpg"
+            src="/team.webp"
             alt="Mbabane Highlanders team celebrating a goal"
             data-ai-hint="team photo"
             layout="fill"
