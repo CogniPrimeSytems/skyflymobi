@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { Menu, Search, X, Globe, Bell } from 'lucide-react';
+import { Menu, Search, X, Globe, Bell, LogOut, User as UserIcon } from 'lucide-react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Icons } from './icons';
@@ -12,9 +12,13 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
+  DropdownMenuSeparator,
+  DropdownMenuLabel
 } from "@/components/ui/dropdown-menu"
 import { cn } from '@/lib/utils';
 import { usePathname } from 'next/navigation';
+import { useAuth } from '@/hooks/use-auth';
+import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 
 const navLinks = [
   { href: '/news', label: 'News' },
@@ -28,6 +32,12 @@ const navLinks = [
 export function Header() {
   const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
+  const { user, logout, loading } = useAuth();
+
+  const getInitials = (email: string | null | undefined) => {
+    if (!email) return 'U';
+    return email.substring(0, 2).toUpperCase();
+  }
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-card text-card-foreground shadow-sm">
@@ -83,9 +93,37 @@ export function Header() {
             </DropdownMenu>
 
             <div className="hidden md:flex items-center gap-2">
-              <Button asChild variant="outline" size="sm">
-                <Link href="/login">Login</Link>
-              </Button>
+              {loading ? null : user ? (
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button variant="ghost" className="relative h-8 w-8 rounded-full">
+                       <Avatar className="h-8 w-8">
+                        <AvatarImage src={user.photoURL ?? ''} alt={user.displayName ?? 'User'} />
+                        <AvatarFallback>{getInitials(user.email)}</AvatarFallback>
+                      </Avatar>
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent className="w-56" align="end" forceMount>
+                     <DropdownMenuLabel className="font-normal">
+                      <div className="flex flex-col space-y-1">
+                        <p className="text-sm font-medium leading-none">{user.displayName ?? 'User'}</p>
+                        <p className="text-xs leading-none text-muted-foreground">
+                          {user.email}
+                        </p>
+                      </div>
+                    </DropdownMenuLabel>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem onClick={() => logout()}>
+                      <LogOut className="mr-2 h-4 w-4" />
+                      <span>Log out</span>
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              ) : (
+                <Button asChild variant="outline" size="sm">
+                  <Link href="/login">Login</Link>
+                </Button>
+              )}
             </div>
             
             <Sheet open={isMobileMenuOpen} onOpenChange={setMobileMenuOpen}>
@@ -120,9 +158,24 @@ export function Header() {
                     ))}
                   </nav>
                   <div className="p-4 border-t">
-                    <Button asChild className="w-full" variant="default" size="sm" onClick={() => setMobileMenuOpen(false)}>
-                      <Link href="/login">Login</Link>
-                    </Button>
+                    {user ? (
+                        <div className="flex items-center justify-between">
+                            <div className="flex items-center gap-2">
+                                <Avatar className="h-8 w-8">
+                                    <AvatarImage src={user.photoURL ?? ''} alt={user.displayName ?? 'User'} />
+                                    <AvatarFallback>{getInitials(user.email)}</AvatarFallback>
+                                </Avatar>
+                                <span className="text-sm font-medium">{user.displayName ?? user.email}</span>
+                            </div>
+                            <Button variant="ghost" size="icon" onClick={() => { logout(); setMobileMenuOpen(false); }}>
+                                <LogOut className="h-5 w-5" />
+                            </Button>
+                        </div>
+                    ) : (
+                      <Button asChild className="w-full" variant="default" size="sm" onClick={() => setMobileMenuOpen(false)}>
+                        <Link href="/login">Login</Link>
+                      </Button>
+                    )}
                   </div>
                 </div>
               </SheetContent>
