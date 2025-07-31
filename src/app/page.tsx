@@ -50,64 +50,60 @@ export default function Home() {
 
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           {/* Match Center */}
-          <section className="py-12 md:py-16">
-            <h2 className="text-3xl font-headline font-bold text-center mb-8">
+           <section className="py-12 md:py-20">
+            <h2 className="text-3xl md:text-4xl font-headline font-bold text-center mb-10 text-primary-foreground">
               Match Center
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {upcomingMatch && (
-                <Card className="shadow-lg hover:shadow-xl transition-shadow duration-300">
-                  <CardHeader>
-                    <CardTitle className="font-headline text-center">Upcoming Match</CardTitle>
-                  </CardHeader>
-                  <CardContent className="text-center">
-                    <div className="flex justify-around items-center mb-4">
-                      <div className="flex flex-col items-center">
-                        <Icons.logo className="h-16 w-16" />
-                        <p className="font-bold mt-2">{upcomingMatch.homeTeam}</p>
-                      </div>
-                      <span className="text-2xl font-bold text-muted-foreground">VS</span>
-                      <div className="flex flex-col items-center">
-                         <Shield className="h-16 w-16 text-muted-foreground" />
-                        <p className="font-bold mt-2">{upcomingMatch.awayTeam}</p>
-                      </div>
+                <div className="bg-black/30 backdrop-blur-md border border-primary/50 shadow-lg shadow-primary/20 hover:border-primary hover:shadow-primary/40 transition-all duration-300 rounded-2xl p-6">
+                  <h3 className="font-headline text-2xl text-center text-primary-foreground mb-4">Upcoming Match</h3>
+                  <div className="flex justify-around items-center mb-6">
+                    <div className="flex flex-col items-center gap-2 text-primary-foreground">
+                      <Icons.logo className="h-16 w-16" />
+                      <p className="font-bold mt-2 text-center">{upcomingMatch.homeTeam}</p>
                     </div>
-                    <p className="flex items-center justify-center gap-2 text-muted-foreground">
+                    <span className="text-3xl font-bold text-muted-foreground">VS</span>
+                    <div className="flex flex-col items-center gap-2 text-primary-foreground">
+                       <Shield className="h-16 w-16 text-muted-foreground" />
+                      <p className="font-bold mt-2 text-center">{upcomingMatch.awayTeam}</p>
+                    </div>
+                  </div>
+                  <div className="text-center space-y-2 text-muted-foreground">
+                    <p className="flex items-center justify-center gap-2">
                       <Calendar className="h-4 w-4" /> {new Date(upcomingMatch.date).toLocaleString()}
                     </p>
-                    <p className="mt-2 text-muted-foreground">{upcomingMatch.venue}</p>
-                    <Button asChild className="mt-4" variant="outline">
-                      <Link href="/tickets">Match Details</Link>
-                    </Button>
-                  </CardContent>
-                </Card>
+                    <p>{upcomingMatch.venue}</p>
+                  </div>
+                  <Button asChild className="w-full mt-6 bg-primary/10 border-primary/50 border text-primary-foreground hover:bg-primary/20" variant="outline">
+                    <Link href="/tickets">Match Details</Link>
+                  </Button>
+                </div>
               )}
               {recentResult && (
-                <Card className="shadow-lg hover:shadow-xl transition-shadow duration-300">
-                  <CardHeader>
-                    <CardTitle className="font-headline text-center">Recent Result</CardTitle>
-                  </CardHeader>
-                  <CardContent className="text-center">
-                    <div className="flex justify-around items-center mb-4">
-                      <div className="flex flex-col items-center">
-                        <Icons.logo className="h-16 w-16" />
-                        <p className="font-bold mt-2">{recentResult.homeTeam}</p>
-                      </div>
-                      <span className="text-4xl font-bold">{recentResult.score}</span>
-                       <div className="flex flex-col items-center">
-                        <Shield className="h-16 w-16 text-muted-foreground" />
-                        <p className="font-bold mt-2">{recentResult.awayTeam}</p>
-                      </div>
+                 <div className="bg-black/30 backdrop-blur-md border border-primary/50 shadow-lg shadow-primary/20 hover:border-primary hover:shadow-primary/40 transition-all duration-300 rounded-2xl p-6">
+                  <h3 className="font-headline text-2xl text-center text-primary-foreground mb-4">Recent Result</h3>
+                  <div className="flex justify-around items-center mb-6">
+                    <div className="flex flex-col items-center gap-2 text-primary-foreground">
+                      <Icons.logo className="h-16 w-16" />
+                      <p className="font-bold mt-2 text-center">{recentResult.homeTeam}</p>
                     </div>
-                     <p className="flex items-center justify-center gap-2 text-muted-foreground">
+                    <span className="text-5xl font-bold text-primary-foreground">{recentResult.score}</span>
+                     <div className="flex flex-col items-center gap-2 text-primary-foreground">
+                      <Shield className="h-16 w-16 text-muted-foreground" />
+                      <p className="font-bold mt-2 text-center">{recentResult.awayTeam}</p>
+                    </div>
+                  </div>
+                   <div className="text-center space-y-2 text-muted-foreground">
+                    <p className="flex items-center justify-center gap-2">
                       <Calendar className="h-4 w-4" /> {new Date(recentResult.date).toLocaleDateString()}
                     </p>
-                    <p className="mt-2 text-muted-foreground">{recentResult.venue}</p>
-                    <Button asChild className="mt-4" variant="outline">
-                      <Link href="/matches">View Highlights</Link>
-                    </Button>
-                  </CardContent>
-                </Card>
+                     <p>{recentResult.venue}</p>
+                  </div>
+                  <Button asChild className="w-full mt-6 bg-primary/10 border-primary/50 border text-primary-foreground hover:bg-primary/20" variant="outline">
+                    <Link href="/matches">View Highlights</Link>
+                  </Button>
+                </div>
               )}
             </div>
           </section>
