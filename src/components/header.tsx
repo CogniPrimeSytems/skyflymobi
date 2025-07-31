@@ -3,7 +3,7 @@
 
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
-import { Menu, Search, X, Globe, Bell, LogOut, User as UserIcon, LayoutDashboard, ArrowRight } from 'lucide-react';
+import { Menu, Search, X, Globe, Bell, LogOut, User as UserIcon, LayoutDashboard, ArrowRight, Ticket, Newspaper } from 'lucide-react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Icons } from './icons';
@@ -75,7 +75,7 @@ export function Header() {
     <header className="sticky top-0 z-50 w-full border-b bg-card text-card-foreground shadow-sm">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
-          <div className="flex items-center gap-4 flex-1">
+          <div className="flex items-center gap-4">
              <Sheet open={isMobileMenuOpen} onOpenChange={setMobileMenuOpen}>
               <SheetTrigger asChild>
                 <Button variant="ghost" size="icon" className="md:hidden" aria-label="Open menu">
@@ -178,7 +178,7 @@ export function Header() {
             ))}
           </nav>
 
-          <div className="flex items-center justify-end gap-2 md:gap-4 flex-1">
+          <div className="flex items-center justify-end gap-2 md:gap-4">
             <div className="hidden md:flex items-center gap-2 border rounded-md p-1">
               <Input type="search" placeholder={t('search')} className="h-8 border-none focus-visible:ring-0" />
               <Button variant="ghost" size="icon" className="h-7 w-7">
