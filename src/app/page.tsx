@@ -1325,7 +1325,7 @@ export default function Home() {
             <p className="mt-4 text-lg md:text-xl max-w-2xl mx-auto text-white">
               {t('heroSlogan')}
             </p>
-            <Button asChild size="lg" className="mt-8">
+             <Button asChild size="lg" className="mt-8">
                 <Link href="/news">
                     Read More <Newspaper className="ml-2" />
                 </Link>
@@ -1386,7 +1386,7 @@ export default function Home() {
                   </DialogContent>
                 </Dialog>
                 
-                <div className="bg-black/30 backdrop-blur-md border border-primary/50 shadow-lg shadow-primary/20 hover:border-primary hover:shadow-primary/40 transition-all duration-300 rounded-2xl p-4 flex flex-col items-center text-center">
+                 <div className="bg-black/30 backdrop-blur-md border border-primary/50 shadow-lg shadow-primary/20 hover:border-primary hover:shadow-primary/40 transition-all duration-300 rounded-2xl p-4 flex flex-col items-center text-center cursor-pointer">
                    <Newspaper className="h-12 w-12 text-primary mb-3" />
                   <h3 className="font-headline text-xl text-primary mb-2">Latest News &amp; Newsletters</h3>
                    <p className="text-white/80 flex-grow text-sm">Stay informed with the latest club news, match reports, and transfer updates. Sign up for our newsletter to get it all delivered to your inbox.</p>
