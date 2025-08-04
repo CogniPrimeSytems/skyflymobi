@@ -1381,18 +1381,18 @@ export default function Home() {
                   </DialogContent>
                 </Dialog>
                 
-                <Button asChild className="bg-black/30 backdrop-blur-md border border-primary/50 shadow-lg shadow-primary/20 hover:border-primary hover:shadow-primary/40 transition-all duration-300 rounded-2xl p-4 flex flex-col items-center text-center cursor-pointer h-full">
-                    <Link href="/news" className="flex flex-col items-center text-center w-full h-full justify-between">
-                        <div>
-                            <Newspaper className="h-12 w-12 text-primary mb-3" />
-                            <h3 className="font-headline text-xl text-primary mb-2">Latest News &amp; Newsletters</h3>
-                            <p className="text-white/80 flex-grow text-sm">Stay informed with the latest club news, match reports, and transfer updates. Sign up for our newsletter to get it all delivered to your inbox.</p>
-                        </div>
-                        <span className="w-full mt-4 text-sm font-medium h-9 rounded-md px-3 bg-card text-card-foreground hover:bg-card/90 inline-flex items-center justify-center">
-                            Read More
-                        </span>
-                    </Link>
-                </Button>
+                 <div className="bg-black/30 backdrop-blur-md border border-primary/50 shadow-lg shadow-primary/20 hover:border-primary hover:shadow-primary/40 transition-all duration-300 rounded-2xl p-4 flex flex-col items-center text-center">
+                   <Link href="/news" className="flex flex-col items-center text-center w-full h-full justify-between">
+                     <div>
+                       <Newspaper className="h-12 w-12 text-primary mb-3" />
+                       <h3 className="font-headline text-xl text-primary mb-2">Latest News &amp; Newsletters</h3>
+                       <p className="text-white/80 flex-grow text-sm">Stay informed with the latest club news, match reports, and transfer updates. Sign up for our newsletter to get it all delivered to your inbox.</p>
+                     </div>
+                     <Button className="w-full mt-4" variant="outline" size="sm">
+                       Read More
+                     </Button>
+                   </Link>
+                </div>
             </div>
           </section>
 
