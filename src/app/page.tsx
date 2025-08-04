@@ -1038,7 +1038,34 @@ const PackageForm = ({setOpen, userType, setPaymentOpen}: {setOpen: (open: boole
 const paymentSchema = z.object({
   paymentMethod: z.enum(['bank', 'momo', 'emali', 'instacash'], { required_error: 'Please select a payment method.' }),
   mobileNumber: z.string().optional(),
+  instacashMethod: z.enum(['voucher', 'phone']).optional(),
+  voucherNumber: z.string().optional(),
+}).refine(data => {
+    if ((data.paymentMethod === 'momo' || data.paymentMethod === 'emali')) {
+        return z.string().min(6).safeParse(data.mobileNumber).success;
+    }
+    return true;
+}, {
+    message: "A valid mobile number is required.",
+    path: ["mobileNumber"],
+}).refine(data => {
+    if (data.paymentMethod === 'instacash' && data.instacashMethod === 'phone') {
+        return z.string().min(6).safeParse(data.mobileNumber).success;
+    }
+    return true;
+}, {
+    message: "A valid mobile number is required.",
+    path: ["mobileNumber"],
+}).refine(data => {
+    if (data.paymentMethod === 'instacash' && data.instacashMethod === 'voucher') {
+        return z.string().min(8).safeParse(data.voucherNumber).success;
+    }
+    return true;
+}, {
+    message: "A valid voucher number is required.",
+    path: ["voucherNumber"],
 });
+
 
 type PaymentFormValues = z.infer<typeof paymentSchema>;
 
@@ -1049,6 +1076,7 @@ const PaymentOptionsForm = ({setOpen, onSuccess}: {setOpen: (open: boolean) => v
   });
 
   const watchedPaymentMethod = form.watch("paymentMethod");
+  const watchedInstacashMethod = form.watch("instacashMethod");
 
   const onSubmit = (data: PaymentFormValues) => {
     console.log(`Payment submission:`, data);
@@ -1128,7 +1156,7 @@ const PaymentOptionsForm = ({setOpen, onSuccess}: {setOpen: (open: boolean) => v
             </Card>
         )}
 
-        {(watchedPaymentMethod === 'momo' || watchedPaymentMethod === 'emali' || watchedPaymentMethod === 'instacash') && (
+        {(watchedPaymentMethod === 'momo' || watchedPaymentMethod === 'emali') && (
             <div>
                  <FormField
                     control={form.control}
@@ -1149,6 +1177,76 @@ const PaymentOptionsForm = ({setOpen, onSuccess}: {setOpen: (open: boolean) => v
                         </FormItem>
                     )}
                  />
+            </div>
+        )}
+        
+        {watchedPaymentMethod === 'instacash' && (
+            <div>
+                <FormField
+                    control={form.control}
+                    name="instacashMethod"
+                    render={({ field }) => (
+                        <FormItem className="space-y-3">
+                        <FormLabel>Instacash Payment Method</FormLabel>
+                        <FormControl>
+                            <RadioGroup
+                            onValueChange={field.onChange}
+                            defaultValue={field.value}
+                            className="flex space-x-4"
+                            >
+                            <FormItem className="flex items-center space-x-2">
+                                <FormControl>
+                                <RadioGroupItem value="voucher" />
+                                </FormControl>
+                                <FormLabel className="font-normal">Voucher</FormLabel>
+                            </FormItem>
+                            <FormItem className="flex items-center space-x-2">
+                                <FormControl>
+                                <RadioGroupItem value="phone" />
+                                </FormControl>
+                                <FormLabel className="font-normal">Phone Number</FormLabel>
+                            </FormItem>
+                            </RadioGroup>
+                        </FormControl>
+                        <FormMessage />
+                        </FormItem>
+                    )}
+                />
+
+                {watchedInstacashMethod === 'voucher' && (
+                     <FormField
+                        control={form.control}
+                        name="voucherNumber"
+                        render={({ field }) => (
+                            <FormItem className="mt-4">
+                                <FormLabel>Voucher Number</FormLabel>
+                                <FormControl>
+                                    <Input placeholder="Enter your voucher number" {...field} />
+                                </FormControl>
+                                <FormMessage />
+                            </FormItem>
+                        )}
+                    />
+                )}
+
+                {watchedInstacashMethod === 'phone' && (
+                     <FormField
+                        control={form.control}
+                        name="mobileNumber"
+                        render={({ field }) => (
+                            <FormItem className="mt-4">
+                            <FormLabel>Phone Number</FormLabel>
+                            <div className="flex items-center">
+                                <span className="p-2 bg-muted rounded-l-md border border-r-0">+268</span>
+                                <FormControl>
+                                    <Input type="tel" placeholder="Enter your mobile number" {...field} className="rounded-l-none" />
+                                </FormControl>
+                            </div>
+                            <FormMessage />
+                            </FormItem>
+                        )}
+                    />
+                )}
             </div>
         )}
 
@@ -1347,3 +1445,4 @@ export default function Home() {
     </div>
   );
 }
+
