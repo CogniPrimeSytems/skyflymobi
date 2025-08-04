@@ -15,7 +15,7 @@
     "more": "More",
     "clubHistory": "Club History",
     "membership": "Membership",
-    "contactUs": "Contact Us",
+    "contactUs": "Contact",
     "privacyPolicy": "Privacy Policy",
     "newsletter": "Newsletter",
     "newsletterSub": "Subscribe to our newsletter for the latest updates.",
@@ -36,5 +36,10 @@
     "teamStore": "Team Store",
     "teamStoreSub": "Get the latest official merchandise.",
     "fanZoneSub": "Join the community and get exclusive content.",
-    "fromTheSidelines": "From the Sidelines"
+    "fromTheSidelines": "From the Sidelines",
+    "home": "Home",
+    "aboutUs": "About Us",
+    "fixturesResults": "Fixtures/Results"
 }
+
+    
