@@ -40,9 +40,9 @@ export default function Home() {
             <p className="mt-4 text-lg md:text-xl max-w-2xl mx-auto text-white">
               {t('heroSlogan')}
             </p>
-            <Link href="/tickets">
+            <Link href="/news">
               <Button size="lg" className="mt-8">
-                {t('getTickets')} <Ticket className="ml-2" />
+                Read More <Newspaper className="ml-2" />
               </Button>
             </Link>
           </div>
