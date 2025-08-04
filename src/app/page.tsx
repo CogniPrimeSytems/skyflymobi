@@ -14,6 +14,7 @@ import {
   Banknote,
   Landmark,
   Smartphone,
+  Phone,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Icons } from '@/components/icons';
@@ -40,6 +41,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Checkbox } from '@/components/ui/checkbox';
 import { Card, CardContent } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
+import { Separator } from '@/components/ui/separator';
 
 
 const currentYear = new Date().getFullYear();
@@ -1035,6 +1037,7 @@ const PackageForm = ({setOpen, userType, setPaymentOpen}: {setOpen: (open: boole
 
 const paymentSchema = z.object({
   paymentMethod: z.enum(['bank', 'momo', 'emali', 'instacash'], { required_error: 'Please select a payment method.' }),
+  mobileNumber: z.string().optional(),
 });
 
 type PaymentFormValues = z.infer<typeof paymentSchema>;
@@ -1045,68 +1048,114 @@ const PaymentOptionsForm = ({setOpen, onSuccess}: {setOpen: (open: boolean) => v
     resolver: zodResolver(paymentSchema),
   });
 
+  const watchedPaymentMethod = form.watch("paymentMethod");
+
   const onSubmit = (data: PaymentFormValues) => {
-    console.log(`Payment method selected:`, data.paymentMethod);
+    console.log(`Payment submission:`, data);
     toast({
       title: "Payment Initiated!",
       description: `Please follow the instructions for the ${data.paymentMethod} payment method.`,
     });
+    // In a real app, you would initiate payment here
+    onSuccess();
     form.reset();
     setOpen(false);
-    onSuccess();
   };
 
   return (
     <Form {...form}>
-       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
         <FormField
             control={form.control}
             name="paymentMethod"
             render={({ field }) => (
                 <FormItem className="space-y-3">
-                  <FormControl>
-                      <RadioGroup
-                        onValueChange={field.onChange}
-                        defaultValue={field.value}
-                        className="grid grid-cols-2 gap-4"
-                      >
-                        <FormItem>
-                            <RadioGroupItem value="bank" id="bank" className="sr-only" />
-                            <Label htmlFor="bank" className="flex flex-col items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground [&:has([data-state=checked])]:border-primary h-28">
-                                <Landmark className="h-8 w-8 mb-2" />
-                                <h3 className="font-bold">Bank</h3>
-                            </Label>
-                        </FormItem>
-                        <FormItem>
-                            <RadioGroupItem value="momo" id="momo" className="sr-only" />
-                            <Label htmlFor="momo" className="flex flex-col items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground [&:has([data-state=checked])]:border-primary h-28">
-                                <Smartphone className="h-8 w-8 mb-2" />
-                                <h3 className="font-bold">MTN MoMo</h3>
-                            </Label>
-                        </FormItem>
-                        <FormItem>
-                            <RadioGroupItem value="emali" id="emali" className="sr-only" />
-                            <Label htmlFor="emali" className="flex flex-col items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground [&:has([data-state=checked])]:border-primary h-28">
-                                <Banknote className="h-8 w-8 mb-2" />
-                                <h3 className="font-bold">E-Mali</h3>
-                            </Label>
-                        </FormItem>
-                        <FormItem>
-                            <RadioGroupItem value="instacash" id="instacash" className="sr-only" />
-                            <Label htmlFor="instacash" className="flex flex-col items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground [&:has([data-state=checked])]:border-primary h-28">
-                                <CreditCard className="h-8 w-8 mb-2" />
-                                <h3 className="font-bold">Instacash</h3>
-                            </Label>
-                        </FormItem>
-                      </RadioGroup>
-                  </FormControl>
-                  <FormMessage />
+                    <FormLabel>Choose a payment method</FormLabel>
+                    <FormControl>
+                        <RadioGroup
+                            onValueChange={field.onChange}
+                            defaultValue={field.value}
+                            className="grid grid-cols-2 gap-4"
+                        >
+                            <FormItem>
+                                <RadioGroupItem value="bank" id="bank" className="sr-only" />
+                                <Label htmlFor="bank" className="flex flex-col items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent [&:has([data-state=checked])]:border-primary h-28">
+                                    <Landmark className="h-8 w-8 mb-2" />
+                                    <h3 className="font-bold">Bank</h3>
+                                </Label>
+                            </FormItem>
+                            <FormItem>
+                                <RadioGroupItem value="momo" id="momo" className="sr-only" />
+                                <Label htmlFor="momo" className="flex flex-col items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent [&:has([data-state=checked])]:border-primary h-28">
+                                    <Smartphone className="h-8 w-8 mb-2" />
+                                    <h3 className="font-bold">MTN MoMo</h3>
+                                </Label>
+                            </FormItem>
+                            <FormItem>
+                                <RadioGroupItem value="emali" id="emali" className="sr-only" />
+                                <Label htmlFor="emali" className="flex flex-col items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent [&:has([data-state=checked])]:border-primary h-28">
+                                    <Banknote className="h-8 w-8 mb-2" />
+                                    <h3 className="font-bold">E-Mali</h3>
+                                </Label>
+                            </FormItem>
+                            <FormItem>
+                                <RadioGroupItem value="instacash" id="instacash" className="sr-only" />
+                                <Label htmlFor="instacash" className="flex flex-col items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent [&:has([data-state=checked])]:border-primary h-28">
+                                    <CreditCard className="h-8 w-8 mb-2" />
+                                    <h3 className="font-bold">Instacash</h3>
+                                </Label>
+                            </FormItem>
+                        </RadioGroup>
+                    </FormControl>
+                    <FormMessage />
                 </FormItem>
             )}
         />
         
+        {watchedPaymentMethod === 'bank' && (
+            <Card>
+                <CardHeader>
+                    <CardTitle>Bank Transfer Details</CardTitle>
+                    <CardDescription>Use the details below to make a payment from your bank.</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-2 text-sm">
+                    <div className="flex justify-between"><span>Account Name:</span> <span className="font-mono">Mbabane Highlanders</span></div>
+                    <div className="flex justify-between"><span>Account Number:</span> <span className="font-mono">123456789</span></div>
+                    <div className="flex justify-between"><span>Bank:</span> <span className="font-mono">Standard Bank</span></div>
+                    <div className="flex justify-between"><span>Branch Code:</span> <span className="font-mono">663355</span></div>
+                    <div className="flex justify-between"><span>Reference:</span> <span className="font-mono">YourName123</span></div>
+                </CardContent>
+            </Card>
+        )}
+
+        {(watchedPaymentMethod === 'momo' || watchedPaymentMethod === 'emali' || watchedPaymentMethod === 'instacash') && (
+            <div>
+                 <FormField
+                    control={form.control}
+                    name="mobileNumber"
+                    render={({ field }) => (
+                        <FormItem>
+                        <FormLabel>Phone Number</FormLabel>
+                        <div className="flex items-center">
+                            <span className="p-2 bg-muted rounded-l-md border border-r-0">+268</span>
+                            <FormControl>
+                                <Input type="tel" placeholder="Enter your mobile number" {...field} className="rounded-l-none" />
+                            </FormControl>
+                        </div>
+                        <FormDescription>
+                            A payment request will be sent to this number.
+                        </FormDescription>
+                        <FormMessage />
+                        </FormItem>
+                    )}
+                 />
+            </div>
+        )}
+
         <DialogFooter>
-          <Button type="submit">Proceed</Button>
+          <Button type="submit" disabled={!watchedPaymentMethod}>
+            {watchedPaymentMethod === 'bank' ? 'Confirm Payment Made' : 'Proceed'}
+          </Button>
         </DialogFooter>
        </form>
     </Form>
@@ -1298,8 +1347,3 @@ export default function Home() {
     </div>
   );
 }
-
-
-    
-
-    
