@@ -130,6 +130,7 @@ const communicationOptions = [
 
 const PatronForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void, setPackageOpen: (open: boolean) => void}) => {
   const { toast } = useToast();
+  const [countryPopoverOpen, setCountryPopoverOpen] = useState(false);
   const form = useForm<PatronFormValues>({
     resolver: zodResolver(patronSchema),
     defaultValues: {
@@ -246,7 +247,7 @@ const PatronForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void
                 render={({ field }) => (
                   <FormItem className="flex flex-col">
                     <FormLabel>Country</FormLabel>
-                    <Popover>
+                    <Popover open={countryPopoverOpen} onOpenChange={setCountryPopoverOpen}>
                       <PopoverTrigger asChild>
                         <FormControl>
                           <Button
@@ -277,7 +278,8 @@ const PatronForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void
                                     value={country.label}
                                     key={country.value}
                                     onSelect={() => {
-                                    form.setValue("country", country.value)
+                                      form.setValue("country", country.value)
+                                      setCountryPopoverOpen(false)
                                     }}
                                 >
                                     <CheckIcon
@@ -616,6 +618,7 @@ type SupporterFormValues = z.infer<typeof supporterSchema>;
 
 const SupporterForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void, setPackageOpen: (open: boolean) => void}) => {
   const { toast } = useToast();
+  const [countryPopoverOpen, setCountryPopoverOpen] = useState(false);
   const form = useForm<SupporterFormValues>({
     resolver: zodResolver(supporterSchema),
     defaultValues: {
@@ -732,7 +735,7 @@ const SupporterForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => v
                 render={({ field }) => (
                   <FormItem className="flex flex-col">
                     <FormLabel>Country</FormLabel>
-                    <Popover>
+                    <Popover open={countryPopoverOpen} onOpenChange={setCountryPopoverOpen}>
                       <PopoverTrigger asChild>
                         <FormControl>
                           <Button
@@ -763,7 +766,8 @@ const SupporterForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => v
                                     value={country.label}
                                     key={country.value}
                                     onSelect={() => {
-                                    form.setValue("country", country.value)
+                                      form.setValue("country", country.value)
+                                      setCountryPopoverOpen(false)
                                     }}
                                 >
                                     <CheckIcon
