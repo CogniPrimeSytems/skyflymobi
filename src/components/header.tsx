@@ -170,19 +170,20 @@ const ListItem = React.forwardRef<
   return (
     <li>
       <NavigationMenuLink asChild>
-        <a
+        <Link
           ref={ref}
           className={cn(
             "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground",
             className
           )}
+          href={props.href || '#'}
           {...props}
         >
           <div className="text-sm font-medium leading-none">{title}</div>
           <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
             {children}
           </p>
-        </a>
+        </Link>
       </NavigationMenuLink>
     </li>
   )
@@ -217,7 +218,10 @@ export function Header() {
     <header className="sticky top-0 z-50 w-full border-b bg-card text-card-foreground shadow-sm">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center">
-          <div className="flex items-center md:flex-1">
+            <Link href="/" className="flex items-center gap-2 mr-6">
+              <Icons.logo className="h-12 w-12" />
+            </Link>
+
             <Sheet open={isMobileMenuOpen} onOpenChange={setMobileMenuOpen}>
               <SheetTrigger asChild>
                 <Button variant="ghost" size="icon" className="md:hidden" aria-label="Open menu">
@@ -302,12 +306,8 @@ export function Header() {
                 </div>
               </SheetContent>
             </Sheet>
-            <Link href="/" className="flex items-center gap-2">
-              <Icons.logo className="h-12 w-12" />
-            </Link>
-          </div>
 
-          <NavigationMenu className="hidden md:flex justify-center">
+          <NavigationMenu className="hidden md:flex justify-center flex-1">
             <NavigationMenuList>
               {navLinks.map((link) => (
                 <NavigationMenuItem key={link.labelKey}>
@@ -336,7 +336,7 @@ export function Header() {
             </NavigationMenuList>
           </NavigationMenu>
 
-          <div className="flex items-center justify-end gap-2 md:gap-4 md:flex-1">
+          <div className="flex items-center justify-end gap-2 md:gap-4">
             <div className="hidden md:flex items-center gap-2 border rounded-md p-1">
               <Input type="search" placeholder={t('search')} className="h-8 border-none focus-visible:ring-0" />
               <Button variant="ghost" size="icon" className="h-7 w-7">
