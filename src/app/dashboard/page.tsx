@@ -3,7 +3,7 @@
 
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Activity, CreditCard, DollarSign, Users, PlusCircle, BarChart2, TrendingUp, TrendingDown, Minus, MoreVertical, CheckCircle, XCircle, AlertCircle, User, Edit, Star, Shield, BadgeCheck, Calendar, FileText, Eye, EyeOff, Send, Bot, MessageSquare } from 'lucide-react';
+import { Activity, CreditCard, DollarSign, Users, PlusCircle, BarChart2, TrendingUp, TrendingDown, Minus, MoreVertical, CheckCircle, XCircle, AlertCircle, User, Edit, Star, Shield, BadgeCheck, Calendar, FileText, Eye, EyeOff, Send, Bot, MessageSquare, Upload } from 'lucide-react';
 import {
   Table,
   TableBody,
@@ -18,7 +18,7 @@ import { news as initialNews, matches as initialMatches, players as initialPlaye
 import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis, Tooltip } from 'recharts';
 import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
-import { useState, useMemo, useEffect, FormEvent } from 'react';
+import { useState, useMemo, useEffect, FormEvent, ChangeEvent } from 'react';
 import {
   Dialog,
   DialogContent,
@@ -55,7 +55,7 @@ import { cn } from '@/lib/utils';
 import { useAuth } from '@/hooks/use-auth';
 import { Icons } from '@/components/icons';
 import { fanzoneChat, FanzoneChatInput } from '@/ai/flows/fanzone-chat-flow';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Skeleton } from '@/components/ui/skeleton';
 
 const generateSalesData = () => [
@@ -721,104 +721,14 @@ const AdminDashboard = () => {
   )
 }
 
-interface ChatMessage {
-    role: 'user' | 'assistant';
-    content: string;
-}
-
-const FanzoneChat = () => {
-    const [message, setMessage] = useState('');
-    const [chatHistory, setChatHistory] = useState<ChatMessage[]>([]);
-    const [isLoading, setIsLoading] = useState(false);
-
-    const handleSendMessage = async (e: FormEvent) => {
-        e.preventDefault();
-        if (!message.trim() || isLoading) return;
-
-        const newUserMessage: ChatMessage = { role: 'user', content: message };
-        setChatHistory(prev => [...prev, newUserMessage]);
-        setIsLoading(true);
-        setMessage('');
-
-        try {
-            const input: FanzoneChatInput = { message };
-            const response = await fanzoneChat(input);
-            const newAiMessage: ChatMessage = { role: 'assistant', content: response };
-            setChatHistory(prev => [...prev, newAiMessage]);
-        } catch (error) {
-            console.error('Error in fanzone chat:', error);
-            const errorMessage: ChatMessage = { role: 'assistant', content: "Sorry, I couldn't get a response. Please try again." };
-            setChatHistory(prev => [...prev, errorMessage]);
-        } finally {
-            setIsLoading(false);
-        }
-    };
-    
-    return (
-        <Card>
-            <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                    <MessageSquare />
-                    Fanzone Chat
-                </CardTitle>
-                <CardDescription>Share your constructive feedback on team performance.</CardDescription>
-            </CardHeader>
-            <CardContent>
-                <ScrollArea className="h-64 pr-4">
-                    <div className="space-y-4">
-                         {chatHistory.map((msg, index) => (
-                             <div key={index} className={`flex items-start gap-3 ${msg.role === 'user' ? 'justify-end' : ''}`}>
-                                {msg.role === 'assistant' && (
-                                    <Avatar className="h-8 w-8">
-                                        <AvatarFallback><Bot /></AvatarFallback>
-                                    </Avatar>
-                                )}
-                                <div className={`rounded-lg p-3 text-sm max-w-[80%] ${msg.role === 'user' ? 'bg-primary text-primary-foreground' : 'bg-muted'}`}>
-                                    <p>{msg.content}</p>
-                                </div>
-                                 {msg.role === 'user' && (
-                                    <Avatar className="h-8 w-8">
-                                        <AvatarFallback><User /></AvatarFallback>
-                                    </Avatar>
-                                )}
-                            </div>
-                        ))}
-                        {isLoading && (
-                            <div className="flex items-start gap-3">
-                                <Avatar className="h-8 w-8">
-                                    <AvatarFallback><Bot /></AvatarFallback>
-                                </Avatar>
-                                <div className="rounded-lg p-3 text-sm bg-muted">
-                                    <Skeleton className="h-4 w-24" />
-                                </div>
-                            </div>
-                        )}
-                    </div>
-                </ScrollArea>
-            </CardContent>
-            <CardFooter>
-                 <form onSubmit={handleSendMessage} className="flex w-full items-center space-x-2">
-                    <Input
-                        id="message"
-                        placeholder="e.g., Our defense needs to be tighter on set pieces..."
-                        value={message}
-                        onChange={(e) => setMessage(e.target.value)}
-                        disabled={isLoading}
-                    />
-                    <Button type="submit" disabled={isLoading}>
-                       <Send className="h-4 w-4" />
-                    </Button>
-                </form>
-            </CardFooter>
-        </Card>
-    );
-};
-
-
 const UserDashboard = () => {
     const { user } = useAuth();
     const [isFlipped, setIsFlipped] = useState(false);
+    
+    // User profile state
     const [nickname, setNickname] = useState('');
+    const [profilePic, setProfilePic] = useState<string | null>(user?.photoURL || null);
+    
     const [balance, setBalance] = useState(1234.56);
     const [isBalanceVisible, setIsBalanceVisible] = useState(true);
 
@@ -827,6 +737,19 @@ const UserDashboard = () => {
       {id: 2, date: "2024-04-01", amount: "R100.00", description: "Monthly Subscription", status: "Paid"},
       {id: 3, date: "2024-03-01", amount: "R100.00", description: "Monthly Subscription", status: "Paid"},
     ]
+
+    const handleProfilePicChange = (e: ChangeEvent<HTMLInputElement>) => {
+        if (e.target.files && e.target.files[0]) {
+            const file = e.target.files[0];
+            const reader = new FileReader();
+            reader.onloadend = () => {
+                setProfilePic(reader.result as string);
+            };
+            reader.readAsDataURL(file);
+        }
+    };
+    
+    const fileInputRef = React.useRef<HTMLInputElement>(null);
 
     return (
         <div>
@@ -851,10 +774,27 @@ const UserDashboard = () => {
                                     <DialogHeader>
                                         <DialogTitle>Edit Profile</DialogTitle>
                                         <DialogDescription>
-                                            Update your nickname. Your name cannot be changed.
+                                            Update your nickname or profile picture.
                                         </DialogDescription>
                                     </DialogHeader>
                                     <div className="grid gap-4 py-4">
+                                        <div className="flex flex-col items-center gap-4">
+                                            <Avatar className="h-24 w-24">
+                                                <AvatarImage src={profilePic ?? ''} alt="Profile Picture" />
+                                                <AvatarFallback><User className="h-10 w-10" /></AvatarFallback>
+                                            </Avatar>
+                                            <Button variant="outline" onClick={() => fileInputRef.current?.click()}>
+                                                <Upload className="mr-2 h-4 w-4" />
+                                                Change Picture
+                                            </Button>
+                                            <Input 
+                                                type="file" 
+                                                ref={fileInputRef} 
+                                                className="hidden" 
+                                                onChange={handleProfilePicChange} 
+                                                accept="image/*"
+                                            />
+                                        </div>
                                         <div className="grid grid-cols-4 items-center gap-4">
                                             <Label htmlFor="name" className="text-right">Name</Label>
                                             <Input id="name" defaultValue={user?.displayName || ''} disabled className="col-span-3" />
@@ -948,7 +888,7 @@ const UserDashboard = () => {
                             </Dialog>
                         </CardContent>
                     </Card>
-                    <FanzoneChat />
+                    
                 </div>
                  <div className="w-full">
                     <h3 className="text-xl font-bold tracking-tight mb-2">My Digital Card</h3>
@@ -1012,3 +952,4 @@ export default function DashboardPage() {
     
 
     
+
