@@ -42,6 +42,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
+import { cn } from '@/lib/utils';
 
 
 const currentYear = new Date().getFullYear();
@@ -1261,6 +1262,7 @@ const PaymentOptionsForm = ({setOpen, onSuccess}: {setOpen: (open: boolean) => v
 }
 
 const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boolean) => void}) => {
+    const [isFlipped, setIsFlipped] = useState(false);
     return (
         <Dialog open={open} onOpenChange={setOpen}>
             <DialogContent>
@@ -1268,8 +1270,23 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
                     <DialogTitle>Welcome to the Family!</DialogTitle>
                     <DialogDescription>Here is your official supporter card. Thank you for your support!</DialogDescription>
                 </DialogHeader>
-                <div className="my-4">
-                    <Image src="/card.png" alt="Supporter Card" width={400} height={250} className="mx-auto rounded-lg shadow-lg" />
+                <div className="my-4 flex flex-col items-center justify-center">
+                    <div 
+                        className="group h-52 w-80 [perspective:1000px] cursor-pointer"
+                        onClick={() => setIsFlipped(!isFlipped)}
+                    >
+                        <div 
+                            className={cn("relative h-full w-full rounded-xl shadow-xl transition-all duration-500 [transform-style:preserve-3d]", isFlipped && "[transform:rotateY(180deg)]")}
+                        >
+                            <div className="absolute inset-0">
+                                <Image src="/1.png" alt="Supporter Card Front" width={320} height={208} className="h-full w-full rounded-xl object-cover shadow-xl" />
+                            </div>
+                            <div className="absolute inset-0 h-full w-full rounded-xl [transform:rotateY(180deg)] [backface-visibility:hidden]">
+                               <Image src="/2.png" alt="Supporter Card Back" width={320} height={208} className="h-full w-full rounded-xl object-cover shadow-xl" />
+                            </div>
+                        </div>
+                    </div>
+                    <p className="mt-4 text-sm text-muted-foreground">Click card to flip</p>
                 </div>
                 <DialogFooter>
                     <Button onClick={() => setOpen(false)}>Finish</Button>
@@ -1445,4 +1462,3 @@ export default function Home() {
     </div>
   );
 }
-
