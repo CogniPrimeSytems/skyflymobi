@@ -44,15 +44,13 @@ const navLinks = [
             { href: '/royal-ranch', labelKey: 'royalRanch', description: 'Discover our state-of-the-art facilities.' },
         ]
     },
-    {
-        labelKey: 'fixturesResults',
-        sublinks: [
-            { href: '/matches', labelKey: 'matches', description: 'Check fixtures, results, and live scores.' }
-        ]
-    },
-    { href: '/team', labelKey: 'team' },
-    { href: '/store', labelKey: 'store' },
+    { href: '/gallery', labelKey: 'gallery' },
+    { href: '/team', labelKey: 'ourTeam' },
+    { href: '/matches', labelKey: 'fixturesResults' },
+    { href: '/fan-zone', labelKey: 'fanZone' },
+    { href: '/store', labelKey: 'shop' },
     { href: '/news', labelKey: 'news' },
+    { href: '/ram-cares', labelKey: 'ramCares' },
     { href: '/contact', labelKey: 'contactUs' },
 ];
 
@@ -332,7 +330,7 @@ export function Header() {
                       </NavigationMenuContent>
                     </>
                   ) : (
-                    <Link href={link.href!} passHref>
+                    <Link href={link.href!} legacyBehavior passHref>
                       <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), pathname === link.href ? "bg-accent text-accent-foreground" : "")}>
                         {t(link.labelKey as any)}
                       </NavigationMenuLink>
