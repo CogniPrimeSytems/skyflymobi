@@ -3,7 +3,7 @@
 
 import Link from 'next/link';
 import React, { useState, useEffect } from 'react';
-import { Menu, Search, X, Globe, Bell, LogOut, LayoutDashboard, ArrowRight, Newspaper } from 'lucide-react';
+import { Menu, Search, X, Globe, Bell, LogOut, LayoutDashboard, ArrowRight, Newspaper, Ticket } from 'lucide-react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Icons } from './icons';
@@ -31,8 +31,6 @@ import {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
-import { Ticket } from 'lucide-react';
-
 
 const navLinks = [
     { href: '/', labelKey: 'home' },
