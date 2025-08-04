@@ -275,10 +275,10 @@ const PatronForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void
                              <div className="max-h-64 overflow-y-auto">
                                 {countries.map((country) => (
                                 <CommandItem
-                                    value={country.label}
+                                    value={country.value}
                                     key={country.value}
-                                    onSelect={() => {
-                                      form.setValue("country", country.value)
+                                    onSelect={(currentValue) => {
+                                      form.setValue("country", currentValue.toUpperCase())
                                       setCountryPopoverOpen(false)
                                     }}
                                 >
@@ -763,10 +763,10 @@ const SupporterForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => v
                              <div className="max-h-64 overflow-y-auto">
                                 {countries.map((country) => (
                                 <CommandItem
-                                    value={country.label}
+                                    value={country.value}
                                     key={country.value}
-                                    onSelect={() => {
-                                      form.setValue("country", country.value)
+                                    onSelect={(currentValue) => {
+                                      form.setValue("country", currentValue.toUpperCase())
                                       setCountryPopoverOpen(false)
                                     }}
                                 >
