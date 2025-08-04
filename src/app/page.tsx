@@ -9,6 +9,7 @@ import {
   Users,
   Newspaper,
   Shield,
+  Calendar as CalendarIcon,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Icons } from '@/components/icons';
@@ -30,12 +31,22 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { cn } from '@/lib/utils';
+import { format } from 'date-fns';
+import { Calendar } from '@/components/ui/calendar';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 
 const patronSchema = z.object({
-  fullName: z.string().min(2, "Full name is required"),
-  email: z.string().email("Invalid email address"),
-  phone: z.string().min(10, "Phone number is required"),
+  firstName: z.string().min(2, "First name is required"),
+  middleName: z.string().optional(),
+  surname: z.string().min(2, "Surname is required"),
+  idType: z.enum(['id', 'passport'], { required_error: 'Please select an ID type' }),
+  idNumber: z.string().min(5, "A valid ID or Passport number is required"),
+  dob: z.date({ required_error: "Date of birth is required" }),
+  region: z.string({ required_error: "Please select your region" }),
   message: z.string().optional(),
 });
 
@@ -46,9 +57,10 @@ const PatronForm = ({setOpen}: {setOpen: (open: boolean) => void}) => {
   const form = useForm<PatronFormValues>({
     resolver: zodResolver(patronSchema),
     defaultValues: {
-      fullName: '',
-      email: '',
-      phone: '',
+      firstName: '',
+      middleName: '',
+      surname: '',
+      idNumber: '',
       message: '',
     },
   });
@@ -66,44 +78,153 @@ const PatronForm = ({setOpen}: {setOpen: (open: boolean) => void}) => {
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <FormField
+              control={form.control}
+              name="firstName"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>First Name</FormLabel>
+                  <FormControl>
+                    <Input placeholder="John" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="middleName"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Middle Name (Optional)</FormLabel>
+                  <FormControl>
+                    <Input placeholder="Fitzgerald" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+        </div>
         <FormField
           control={form.control}
-          name="fullName"
+          name="surname"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Full Name</FormLabel>
+              <FormLabel>Surname</FormLabel>
               <FormControl>
-                <Input placeholder="John Doe" {...field} />
+                <Input placeholder="Doe" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
           )}
         />
         <FormField
+            control={form.control}
+            name="idType"
+            render={({ field }) => (
+                <FormItem className="space-y-3">
+                <FormLabel>ID Type</FormLabel>
+                <FormControl>
+                    <RadioGroup
+                    onValueChange={field.onChange}
+                    defaultValue={field.value}
+                    className="flex items-center space-x-4"
+                    >
+                    <FormItem className="flex items-center space-x-2 space-y-0">
+                        <FormControl>
+                        <RadioGroupItem value="id" />
+                        </FormControl>
+                        <FormLabel className="font-normal">ID</FormLabel>
+                    </FormItem>
+                    <FormItem className="flex items-center space-x-2 space-y-0">
+                        <FormControl>
+                        <RadioGroupItem value="passport" />
+                        </FormControl>
+                        <FormLabel className="font-normal">Passport</FormLabel>
+                    </FormItem>
+                    </RadioGroup>
+                </FormControl>
+                <FormMessage />
+                </FormItem>
+            )}
+        />
+        <FormField
           control={form.control}
-          name="email"
+          name="idNumber"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Email Address</FormLabel>
+              <FormLabel>ID / Passport Number</FormLabel>
               <FormControl>
-                <Input placeholder="m@example.com" {...field} />
+                <Input placeholder="Enter your ID or Passport Number" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
           )}
         />
         <FormField
-          control={form.control}
-          name="phone"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Phone Number</FormLabel>
-              <FormControl>
-                <Input placeholder="+268 1234 5678" {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
+            control={form.control}
+            name="dob"
+            render={({ field }) => (
+                <FormItem className="flex flex-col">
+                <FormLabel>Date of Birth</FormLabel>
+                <Popover>
+                    <PopoverTrigger asChild>
+                    <FormControl>
+                        <Button
+                        variant={"outline"}
+                        className={cn(
+                            "w-full pl-3 text-left font-normal",
+                            !field.value && "text-muted-foreground"
+                        )}
+                        >
+                        {field.value ? (
+                            format(field.value, "PPP")
+                        ) : (
+                            <span>Pick a date</span>
+                        )}
+                        <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                        </Button>
+                    </FormControl>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-auto p-0" align="start">
+                    <Calendar
+                        mode="single"
+                        selected={field.value}
+                        onSelect={field.onChange}
+                        disabled={(date) =>
+                        date > new Date() || date < new Date("1900-01-01")
+                        }
+                        initialFocus
+                    />
+                    </PopoverContent>
+                </Popover>
+                <FormMessage />
+                </FormItem>
+            )}
+        />
+        <FormField
+            control={form.control}
+            name="region"
+            render={({ field }) => (
+                <FormItem>
+                <FormLabel>Region</FormLabel>
+                 <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <FormControl>
+                    <SelectTrigger>
+                        <SelectValue placeholder="Select your region" />
+                    </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                        <SelectItem value="hhohho">Hhohho</SelectItem>
+                        <SelectItem value="manzini">Manzini</SelectItem>
+                        <SelectItem value="lubombo">Lubombo</SelectItem>
+                        <SelectItem value="shiselweni">Shiselweni</SelectItem>
+                    </SelectContent>
+                </Select>
+                <FormMessage />
+                </FormItem>
+            )}
         />
         <FormField
           control={form.control}
@@ -180,7 +301,8 @@ export default function Home() {
                       </div>
                   </DialogTrigger>
                   <DialogContent>
-                    <DialogHeader>
+                    <DialogHeader className="text-center items-center">
+                       <Icons.logo className="h-24 w-24 mb-4" />
                       <DialogTitle>Become a Patron</DialogTitle>
                       <DialogDescription>
                         Fill out the form below to register your interest in becoming a patron.
