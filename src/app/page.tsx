@@ -171,8 +171,8 @@ export default function Home() {
                     <p className="text-white">{upcomingMatch.venue}</p>
                   </div>
                   <Link href="/tickets">
-                    <Button asChild className="w-full mt-6 bg-primary/10 border-primary/50 border text-white hover:bg-primary/20" variant="outline">
-                      <a>{t('matchDetails')}</a>
+                    <Button className="w-full mt-6" variant="outline">
+                      {t('matchDetails')}
                     </Button>
                   </Link>
                 </div>
@@ -198,8 +198,8 @@ export default function Home() {
                      <p className="text-white">{recentResult.venue}</p>
                   </div>
                   <Link href="/matches">
-                    <Button asChild className="w-full mt-6 bg-primary/10 border-primary/50 border text-white hover:bg-primary/20" variant="outline">
-                      <a>{t('viewHighlights')}</a>
+                    <Button className="w-full mt-6" variant="outline">
+                        {t('viewHighlights')}
                     </Button>
                   </Link>
                 </div>
@@ -285,5 +285,4 @@ export default function Home() {
     </div>
   );
 }
-
     
