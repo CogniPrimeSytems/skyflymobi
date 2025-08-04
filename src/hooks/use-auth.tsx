@@ -1,3 +1,4 @@
+
 // hooks/use-auth.tsx
 "use client";
 
@@ -20,32 +21,35 @@ import type { User } from "firebase/auth";
 // import { auth } from "@/lib/firebase";
 
 // Helper to create a mock user
-const createMockUser = (email: string): User => ({
-  uid: `mock-user-id-${email}`,
-  email: email,
-  displayName: email.split('@')[0],
-  photoURL: 'https://placehold.co/100x100.png',
-  emailVerified: true,
-  isAnonymous: false,
-  metadata: {},
-  providerData: [],
-  providerId: 'password',
-  tenantId: null,
-  refreshToken: 'mock-refresh-token',
-  delete: async () => {},
-  getIdToken: async () => `mock-id-token-for-${email}`,
-  getIdTokenResult: async () => ({
-    token: `mock-id-token-for-${email}`,
-    expirationTime: '',
-    authTime: '',
-    issuedAtTime: '',
-    signInProvider: null,
-    signInSecondFactor: null,
-    claims: {},
-  }),
-  reload: async () => {},
-  toJSON: () => ({}),
-});
+const createMockUser = (email: string): User => {
+    const isAdmin = email === 'admin@example.com';
+    return {
+        uid: `mock-user-id-${email}`,
+        email: email,
+        displayName: isAdmin ? 'Admin User' : 'Regular User',
+        photoURL: 'https://placehold.co/100x100.png',
+        emailVerified: true,
+        isAnonymous: false,
+        metadata: {},
+        providerData: [],
+        providerId: 'password',
+        tenantId: null,
+        refreshToken: 'mock-refresh-token',
+        delete: async () => {},
+        getIdToken: async () => `mock-id-token-for-${email}`,
+        getIdTokenResult: async () => ({
+            token: `mock-id-token-for-${email}`,
+            expirationTime: '',
+            authTime: '',
+            issuedAtTime: '',
+            signInProvider: null,
+            signInSecondFactor: null,
+            claims: {},
+        }),
+        reload: async () => {},
+        toJSON: () => ({}),
+    }
+};
 
 
 interface AuthContextType {
