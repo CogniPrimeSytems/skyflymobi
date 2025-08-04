@@ -11,6 +11,9 @@ import {
   Shield,
   Calendar as CalendarIcon,
   CreditCard,
+  Banknote,
+  Landmark,
+  Smartphone,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Icons } from '@/components/icons';
@@ -961,7 +964,7 @@ const packageSchema = z.object({
 
 type PackageFormValues = z.infer<typeof packageSchema>;
 
-const PackageForm = ({setOpen, userType, setCardOpen}: {setOpen: (open: boolean) => void, userType: 'Patron' | 'Supporter', setCardOpen?: (open: boolean) => void}) => {
+const PackageForm = ({setOpen, userType, setPaymentOpen}: {setOpen: (open: boolean) => void, userType: 'Patron' | 'Supporter', setPaymentOpen: (open: boolean) => void}) => {
   const { toast } = useToast();
   const form = useForm<PackageFormValues>({
     resolver: zodResolver(packageSchema),
@@ -971,14 +974,12 @@ const PackageForm = ({setOpen, userType, setCardOpen}: {setOpen: (open: boolean)
   const onSubmit = (data: PackageFormValues) => {
     console.log(`${userType} Package Selection:`, data);
     toast({
-      title: "Subscription Confirmed!",
-      description: `You have successfully subscribed to the ${data.package} package. Welcome to the family!`,
+      title: "Package Selected!",
+      description: `You have selected the ${data.package} package. Please choose a payment method.`,
     });
     form.reset();
     setOpen(false);
-    if(userType === 'Supporter' && setCardOpen) {
-      setCardOpen(true);
-    }
+    setPaymentOpen(true);
   };
 
   return (
@@ -1032,6 +1033,86 @@ const PackageForm = ({setOpen, userType, setCardOpen}: {setOpen: (open: boolean)
   )
 }
 
+const paymentSchema = z.object({
+  paymentMethod: z.enum(['bank', 'momo', 'emali', 'instacash'], { required_error: 'Please select a payment method.' }),
+});
+
+type PaymentFormValues = z.infer<typeof paymentSchema>;
+
+const PaymentOptionsForm = ({setOpen, onSuccess}: {setOpen: (open: boolean) => void, onSuccess: () => void}) => {
+  const { toast } = useToast();
+  const form = useForm<PaymentFormValues>({
+    resolver: zodResolver(paymentSchema),
+  });
+
+  const onSubmit = (data: PaymentFormValues) => {
+    console.log(`Payment method selected:`, data.paymentMethod);
+    toast({
+      title: "Payment Initiated!",
+      description: `Please follow the instructions for the ${data.paymentMethod} payment method.`,
+    });
+    form.reset();
+    setOpen(false);
+    onSuccess();
+  };
+
+  return (
+    <Form {...form}>
+       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+        <FormField
+            control={form.control}
+            name="paymentMethod"
+            render={({ field }) => (
+                <FormItem className="space-y-3">
+                  <FormControl>
+                      <RadioGroup
+                        onValueChange={field.onChange}
+                        defaultValue={field.value}
+                        className="grid grid-cols-2 gap-4"
+                      >
+                        <FormItem>
+                            <RadioGroupItem value="bank" id="bank" className="sr-only" />
+                            <Label htmlFor="bank" className="flex flex-col items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground [&:has([data-state=checked])]:border-primary h-28">
+                                <Landmark className="h-8 w-8 mb-2" />
+                                <h3 className="font-bold">Bank</h3>
+                            </Label>
+                        </FormItem>
+                        <FormItem>
+                            <RadioGroupItem value="momo" id="momo" className="sr-only" />
+                            <Label htmlFor="momo" className="flex flex-col items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground [&:has([data-state=checked])]:border-primary h-28">
+                                <Smartphone className="h-8 w-8 mb-2" />
+                                <h3 className="font-bold">MTN MoMo</h3>
+                            </Label>
+                        </FormItem>
+                        <FormItem>
+                            <RadioGroupItem value="emali" id="emali" className="sr-only" />
+                            <Label htmlFor="emali" className="flex flex-col items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground [&:has([data-state=checked])]:border-primary h-28">
+                                <Banknote className="h-8 w-8 mb-2" />
+                                <h3 className="font-bold">E-Mali</h3>
+                            </Label>
+                        </FormItem>
+                        <FormItem>
+                            <RadioGroupItem value="instacash" id="instacash" className="sr-only" />
+                            <Label htmlFor="instacash" className="flex flex-col items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground [&:has([data-state=checked])]:border-primary h-28">
+                                <CreditCard className="h-8 w-8 mb-2" />
+                                <h3 className="font-bold">Instacash</h3>
+                            </Label>
+                        </FormItem>
+                      </RadioGroup>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+            )}
+        />
+        
+        <DialogFooter>
+          <Button type="submit">Proceed</Button>
+        </DialogFooter>
+       </form>
+    </Form>
+  )
+}
+
 const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boolean) => void}) => {
     return (
         <Dialog open={open} onOpenChange={setOpen}>
@@ -1057,6 +1138,8 @@ export default function Home() {
   const [isSupporterDialogOpen, setSupporterDialogOpen] = useState(false);
   const [isPatronPackageDialogOpen, setPatronPackageDialogOpen] = useState(false);
   const [isSupporterPackageDialogOpen, setSupporterPackageDialogOpen] = useState(false);
+  const [isPatronPaymentDialogOpen, setPatronPaymentDialogOpen] = useState(false);
+  const [isSupporterPaymentDialogOpen, setSupporterPaymentDialogOpen] = useState(false);
   const [isSupporterCardDialogOpen, setSupporterCardDialogOpen] = useState(false);
 
 
@@ -1166,7 +1249,21 @@ export default function Home() {
                     Select a subscription and complete the payment to join.
                 </DialogDescription>
             </DialogHeader>
-            <PackageForm setOpen={setPatronPackageDialogOpen} userType="Patron" />
+            <PackageForm setOpen={setPatronPackageDialogOpen} userType="Patron" setPaymentOpen={setPatronPaymentDialogOpen} />
+        </DialogContent>
+      </Dialog>
+      
+      <Dialog open={isPatronPaymentDialogOpen} onOpenChange={setPatronPaymentDialogOpen}>
+        <DialogContent className="max-h-[90vh] overflow-y-auto">
+            <DialogHeader className="text-center items-center">
+                <DialogTitle>Select Payment Method</DialogTitle>
+                <DialogDescription>
+                    Choose your preferred payment option to continue.
+                </DialogDescription>
+            </DialogHeader>
+            <PaymentOptionsForm setOpen={setPatronPaymentDialogOpen} onSuccess={() => {
+                toast({title: "Registration Complete!", description: "Welcome to the family, Patron!"});
+            }} />
         </DialogContent>
       </Dialog>
 
@@ -1178,7 +1275,21 @@ export default function Home() {
                     Select a subscription and complete the payment to join.
                 </DialogDescription>
             </DialogHeader>
-            <PackageForm setOpen={setSupporterPackageDialogOpen} userType="Supporter" setCardOpen={setSupporterCardDialogOpen} />
+            <PackageForm setOpen={setSupporterPackageDialogOpen} userType="Supporter" setPaymentOpen={setSupporterPaymentDialogOpen} />
+        </DialogContent>
+      </Dialog>
+
+       <Dialog open={isSupporterPaymentDialogOpen} onOpenChange={setSupporterPaymentDialogOpen}>
+        <DialogContent className="max-h-[90vh] overflow-y-auto">
+            <DialogHeader className="text-center items-center">
+                <DialogTitle>Select Payment Method</DialogTitle>
+                <DialogDescription>
+                    Choose your preferred payment option to continue.
+                </DialogDescription>
+            </DialogHeader>
+            <PaymentOptionsForm setOpen={setSupporterPaymentDialogOpen} onSuccess={() => {
+                setSupporterCardDialogOpen(true);
+            }} />
         </DialogContent>
       </Dialog>
 
@@ -1188,5 +1299,7 @@ export default function Home() {
   );
 }
 
+
+    
 
     
