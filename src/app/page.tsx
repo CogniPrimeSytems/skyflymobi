@@ -663,7 +663,7 @@ export default function Home() {
     <div className="flex flex-col min-h-screen">
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="relative h-[60vh] min-h-[400px] w-full flex items-center justify-center text-primary-foreground bg-gray-900">
+        <section className="relative h-[50vh] min-h-[350px] w-full flex items-center justify-center text-primary-foreground bg-gray-900">
           <Image
             src="/heroimage.jpg"
             alt="Mbabane Highlanders team"
@@ -691,18 +691,18 @@ export default function Home() {
 
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           {/* Registrations Section */}
-           <section className="py-12 md:py-20">
-            <h2 className="text-3xl md:text-4xl font-headline font-bold text-center mb-10 text-white">
+           <section className="py-8 md:py-12">
+            <h2 className="text-3xl md:text-4xl font-headline font-bold text-center mb-8 text-white">
               {t('registrations')}
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <Dialog open={isPatronDialogOpen} onOpenChange={setPatronDialogOpen}>
                   <DialogTrigger asChild>
-                     <div className="bg-black/30 backdrop-blur-md border border-primary/50 shadow-lg shadow-primary/20 hover:border-primary hover:shadow-primary/40 transition-all duration-300 rounded-2xl p-6 flex flex-col items-center text-center cursor-pointer">
-                        <Shield className="h-16 w-16 text-primary mb-4" />
-                        <h3 className="font-headline text-2xl text-primary mb-4">Patrons</h3>
-                        <p className="text-white/80 flex-grow">Become a patron of the club and enjoy exclusive benefits and recognition for your support.</p>
-                        <Button className="w-full mt-6" variant="outline">
+                     <div className="bg-black/30 backdrop-blur-md border border-primary/50 shadow-lg shadow-primary/20 hover:border-primary hover:shadow-primary/40 transition-all duration-300 rounded-2xl p-4 flex flex-col items-center text-center cursor-pointer">
+                        <Shield className="h-12 w-12 text-primary mb-3" />
+                        <h3 className="font-headline text-xl text-primary mb-2">Patrons</h3>
+                        <p className="text-white/80 flex-grow text-sm">Become a patron of the club and enjoy exclusive benefits and recognition for your support.</p>
+                        <Button className="w-full mt-4" variant="outline" size="sm">
                           Register as Patron
                         </Button>
                       </div>
@@ -721,11 +721,11 @@ export default function Home() {
 
                 <Dialog open={isSupporterDialogOpen} onOpenChange={setSupporterDialogOpen}>
                   <DialogTrigger asChild>
-                    <div className="bg-black/30 backdrop-blur-md border border-primary/50 shadow-lg shadow-primary/20 hover:border-primary hover:shadow-primary/40 transition-all duration-300 rounded-2xl p-6 flex flex-col items-center text-center cursor-pointer">
-                      <Users className="h-16 w-16 text-primary mb-4" />
-                      <h3 className="font-headline text-2xl text-primary mb-4">Supporters &amp; Fans</h3>
-                      <p className="text-white/80 flex-grow">Join the official Highlanders family. Register as a supporter to get exclusive updates, connect with other fans, and show your pride.</p>
-                      <Button className="w-full mt-6" variant="outline">
+                    <div className="bg-black/30 backdrop-blur-md border border-primary/50 shadow-lg shadow-primary/20 hover:border-primary hover:shadow-primary/40 transition-all duration-300 rounded-2xl p-4 flex flex-col items-center text-center cursor-pointer">
+                      <Users className="h-12 w-12 text-primary mb-3" />
+                      <h3 className="font-headline text-xl text-primary mb-2">Supporters &amp; Fans</h3>
+                      <p className="text-white/80 flex-grow text-sm">Join the official Highlanders family. Register as a supporter to get exclusive updates, connect with other fans, and show your pride.</p>
+                      <Button className="w-full mt-4" variant="outline" size="sm">
                         Register Now
                       </Button>
                     </div>
@@ -742,12 +742,12 @@ export default function Home() {
                   </DialogContent>
                 </Dialog>
                 
-                 <div className="bg-black/30 backdrop-blur-md border border-primary/50 shadow-lg shadow-primary/20 hover:border-primary hover:shadow-primary/40 transition-all duration-300 rounded-2xl p-6 flex flex-col items-center text-center">
-                   <Newspaper className="h-16 w-16 text-primary mb-4" />
-                  <h3 className="font-headline text-2xl text-primary mb-4">Latest News &amp; Newsletters</h3>
-                   <p className="text-white/80 flex-grow">Stay informed with the latest club news, match reports, and transfer updates. Sign up for our newsletter to get it all delivered to your inbox.</p>
+                 <div className="bg-black/30 backdrop-blur-md border border-primary/50 shadow-lg shadow-primary/20 hover:border-primary hover:shadow-primary/40 transition-all duration-300 rounded-2xl p-4 flex flex-col items-center text-center">
+                   <Newspaper className="h-12 w-12 text-primary mb-3" />
+                  <h3 className="font-headline text-xl text-primary mb-2">Latest News &amp; Newsletters</h3>
+                   <p className="text-white/80 flex-grow text-sm">Stay informed with the latest club news, match reports, and transfer updates. Sign up for our newsletter to get it all delivered to your inbox.</p>
                   <Link href="/news" className='w-full'>
-                    <Button className="w-full mt-6" variant="outline">
+                    <Button className="w-full mt-4" variant="outline" size="sm">
                         Read More
                     </Button>
                   </Link>
