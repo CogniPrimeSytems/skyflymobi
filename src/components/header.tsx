@@ -34,23 +34,23 @@ import {
 
 const navLinks = [
     { href: '/', labelKey: 'home' },
-    // {
-    //     labelKey: 'aboutUs',
-    //     sublinks: [
-    //         { href: '/history', labelKey: 'clubHistory', description: 'Explore our rich legacy and milestones.' },
-    //         { href: '/board-of-directors', labelKey: 'boardOfDirectors', description: 'Meet the leaders guiding our club.' },
-    //         { href: '/management', labelKey: 'management', description: 'The team behind the team.' },
-    //         { href: '/ambassadors', labelKey: 'ambassadors', description: 'Our representatives across the globe.' },
-    //         { href: '/royal-ranch', labelKey: 'royalRanch', description: 'Discover our state-of-the-art facilities.' },
-    //     ]
-    // },
-    // { href: '/gallery', labelKey: 'gallery' },
-    // { href: '/team', labelKey: 'ourTeam' },
-    // { href: '/matches', labelKey: 'fixturesResults' },
-    // { href: '/fan-zone', labelKey: 'fanZone' },
-    // { href: '/store', labelKey: 'shop' },
-    // { href: '/news', labelKey: 'news' },
-    // { href: '/contact', labelKey: 'contactUs' },
+    {
+        labelKey: 'aboutUs',
+        sublinks: [
+            { href: '/', labelKey: 'clubHistory', description: 'Explore our rich legacy and milestones.' },
+            { href: '/', labelKey: 'boardOfDirectors', description: 'Meet the leaders guiding our club.' },
+            { href: '/', labelKey: 'management', description: 'The team behind the team.' },
+            { href: '/', labelKey: 'ambassadors', description: 'Our representatives across the globe.' },
+            { href: '/', labelKey: 'royalRanch', description: 'Discover our state-of-the-art facilities.' },
+        ]
+    },
+    { href: '/', labelKey: 'gallery' },
+    { href: '/', labelKey: 'ourTeam' },
+    { href: '/', labelKey: 'fixturesResults' },
+    { href: '/', labelKey: 'fanZone' },
+    { href: '/', labelKey: 'shop' },
+    { href: '/', labelKey: 'news' },
+    { href: '/', labelKey: 'contactUs' },
 ];
 
 const UserProfile = () => {
@@ -166,7 +166,7 @@ const Notifications = () => (
 );
 
 const ListItem = React.forwardRef<
-  React.ElementRef<typeof NavigationMenuLink>,
+  React.ElementRef<"a">,
   React.ComponentPropsWithoutRef<typeof Link> & { title: string }
 >(({ className, title, children, href, ...props }, ref) => {
   return (
@@ -274,7 +274,7 @@ export function Header() {
                                 onClick={() => setMobileMenuOpen(false)}
                                 className={cn(
                                   'px-3 py-2 rounded-md text-base font-medium transition-colors hover:bg-muted',
-                                  pathname.startsWith(sublink.href) ? 'bg-muted text-primary' : 'text-foreground'
+                                  pathname.startsWith(sublink.href) && sublink.href !== '/' ? 'bg-muted text-primary' : 'text-foreground'
                                 )}
                                 >
                                 {t(sublink.labelKey as any)}
@@ -333,7 +333,7 @@ export function Header() {
                       </NavigationMenuContent>
                     </>
                   ) : (
-                    <Link href={link.href!} legacyBehavior={false} passHref={false} asChild>
+                    <Link href={link.href!} legacyBehavior passHref>
                       <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), pathname === link.href ? "bg-accent text-accent-foreground" : "")}>
                          {t(link.labelKey as any)}
                       </NavigationMenuLink>
