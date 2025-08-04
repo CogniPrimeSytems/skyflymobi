@@ -275,10 +275,10 @@ const PatronForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void
                              <div className="max-h-64 overflow-y-auto">
                                 {countries.map((country) => (
                                 <CommandItem
-                                    value={country.label}
+                                    value={country.value}
                                     key={country.value}
-                                    onSelect={() => {
-                                      form.setValue("country", country.value)
+                                    onSelect={(currentValue) => {
+                                      form.setValue("country", currentValue === field.value ? "" : currentValue)
                                       setCountryPopoverOpen(false)
                                     }}
                                 >
@@ -763,10 +763,10 @@ const SupporterForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => v
                              <div className="max-h-64 overflow-y-auto">
                                 {countries.map((country) => (
                                 <CommandItem
-                                    value={country.label}
+                                    value={country.value}
                                     key={country.value}
-                                    onSelect={() => {
-                                      form.setValue("country", country.value)
+                                    onSelect={(currentValue) => {
+                                      form.setValue("country", currentValue === field.value ? "" : currentValue)
                                       setCountryPopoverOpen(false)
                                     }}
                                 >
@@ -1078,27 +1078,13 @@ const PackageForm = ({setOpen, userType, setPaymentOpen}: {setOpen: (open: boole
                       <RadioGroup
                       onValueChange={field.onChange}
                       defaultValue={field.value}
-                      className="grid grid-cols-1 md:grid-cols-3 gap-4"
+                      className="grid grid-cols-1 gap-4"
                       >
                       <FormItem>
                           <RadioGroupItem value="monthly" id="monthly" className="sr-only" />
                           <Label htmlFor="monthly" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent [&:has([data-state=checked])]:border-primary [&:has([data-state=checked])]:bg-accent">
                               <h3 className="font-bold">Monthly</h3>
                               <p className="text-sm">R100/pm</p>
-                          </Label>
-                      </FormItem>
-                      <FormItem>
-                          <RadioGroupItem value="biannual" id="biannual" className="sr-only" />
-                           <Label htmlFor="biannual" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent [&:has([data-state=checked])]:border-primary [&:has([data-state=checked])]:bg-accent">
-                              <h3 className="font-bold">6 Months</h3>
-                              <p className="text-sm">R600</p>
-                          </Label>
-                      </FormItem>
-                      <FormItem>
-                          <RadioGroupItem value="annual" id="annual" className="sr-only" />
-                           <Label htmlFor="annual" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent [&:has([data-state=checked])]:border-primary [&:has([data-state=checked])]:bg-accent">
-                              <h3 className="font-bold">Annual</h3>
-                              <p className="text-sm">R1200</p>
                           </Label>
                       </FormItem>
                       </RadioGroup>
