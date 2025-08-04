@@ -135,10 +135,10 @@ export default function Home() {
             <p className="mt-4 text-lg md:text-xl max-w-2xl mx-auto text-white">
               {t('heroSlogan')}
             </p>
-            <Link href="/tickets">
-              <Button className="mt-8" size="lg">
-                {t('getTickets')} <Ticket className="ml-2" />
-              </Button>
+            <Link href="/tickets" className="mt-8 inline-block">
+                <Button size="lg">
+                    {t('getTickets')} <Ticket className="ml-2" />
+                </Button>
             </Link>
           </div>
         </section>
@@ -204,79 +204,6 @@ export default function Home() {
                   </Link>
                 </div>
               )}
-            </div>
-          </section>
-
-          {/* Latest News */}
-          <section className="relative py-12 md:py-16 bg-card rounded-lg p-6 md:p-10 overflow-hidden">
-             <Image
-                src="/somhlolo.jpg"
-                alt="Somhlolo stadium background"
-                data-ai-hint="stadium background"
-                layout="fill"
-                objectFit="cover"
-                className="absolute inset-0 z-0 opacity-20"
-            />
-            <div className="relative z-10">
-              <div className="flex flex-col sm:flex-row justify-between items-center mb-8 gap-4">
-                <h2 className="text-3xl font-headline font-bold">{t('latestNews')}</h2>
-                <Button asChild variant="link">
-                  <Link href="/news">
-                    {t('viewAllNews')} <ArrowRight className="ml-2" />
-                  </Link>
-                </Button>
-              </div>
-              <Carousel
-                opts={{
-                  align: "start",
-                }}
-                className="w-full"
-              >
-                <CarouselContent>
-                  {newsData.map((article) => (
-                    <NewsCarouselItem key={article.id} article={article} />
-                  ))}
-                </CarouselContent>
-                <CarouselPrevious className="absolute left-[-50px] top-1/2 -translate-y-1/2 hidden sm:flex" />
-                <CarouselNext className="absolute right-[-50px] top-1/2 -translate-y-1/2 hidden sm:flex" />
-              </Carousel>
-            </div>
-          </section>
-
-          {/* Quick Links */}
-          <section className="py-12 md:py-16">
-             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <Link href="/tickets" className="group block">
-                    <div className="text-center p-8 h-full bg-black/30 backdrop-blur-md border border-primary/50 shadow-lg shadow-primary/20 hover:border-primary hover:shadow-primary/40 transition-all duration-300 rounded-2xl">
-                        <Ticket className="h-12 w-12 mx-auto text-primary group-hover:scale-110 transition-transform duration-300"/>
-                        <h3 className="mt-4 text-2xl font-headline font-bold text-white">{t('buyTickets')}</h3>
-                        <p className="mt-2 text-white/80">{t('buyTicketsSub')}</p>
-                    </div>
-                </Link>
-                 <Link href="/store" className="group block">
-                    <div className="text-center p-8 h-full bg-black/30 backdrop-blur-md border border-primary/50 shadow-lg shadow-primary/20 hover:border-primary hover:shadow-primary/40 transition-all duration-300 rounded-2xl">
-                        <Shirt className="h-12 w-12 mx-auto text-primary group-hover:scale-110 transition-transform duration-300"/>
-                        <h3 className="mt-4 text-2xl font-headline font-bold text-white">{t('teamStore')}</h3>
-                        <p className="mt-2 text-white/80">{t('teamStoreSub')}</p>
-                    </div>
-                </Link>
-                 <Link href="/fan-zone" className="group block">
-                    <div className="text-center p-8 h-full bg-black/30 backdrop-blur-md border border-primary/50 shadow-lg shadow-primary/20 hover:border-primary hover:shadow-primary/40 transition-all duration-300 rounded-2xl">
-                        <Newspaper className="h-12 w-12 mx-auto text-primary group-hover:scale-110 transition-transform duration-300"/>
-                        <h3 className="mt-4 text-2xl font-headline font-bold text-white">{t('fanZone')}</h3>
-                        <p className="mt-2 text-white/80">{t('fanZoneSub')}</p>
-                    </div>
-                </Link>
-             </div>
-          </section>
-
-          {/* Social Feed */}
-          <section className="py-12 md:py-16">
-            <h2 className="text-3xl font-headline font-bold text-center mb-8">{t('fromTheSidelines')}</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {socialPostsData.map((post) => (
-                <SocialPostCard key={post.id} post={post} />
-              ))}
             </div>
           </section>
 
