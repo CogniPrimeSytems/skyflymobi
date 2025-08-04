@@ -338,10 +338,282 @@ const PatronForm = ({setOpen}: {setOpen: (open: boolean) => void}) => {
   )
 }
 
+const SupporterForm = ({setOpen}: {setOpen: (open: boolean) => void}) => {
+  const { toast } = useToast();
+  const form = useForm<PatronFormValues>({
+    resolver: zodResolver(patronSchema),
+    defaultValues: {
+      firstName: '',
+      middleName: '',
+      surname: '',
+      idNumber: '',
+      message: '',
+      communicationMethods: [],
+      confirmCreation: false,
+    },
+  });
+
+  const onSubmit = (data: PatronFormValues) => {
+    console.log("Supporter Registration:", data);
+    toast({
+      title: "Thank you for your support!",
+      description: "Your supporter registration has been received.",
+    });
+    form.reset();
+    setOpen(false);
+  };
+
+  return (
+    <Form {...form}>
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <FormField
+              control={form.control}
+              name="firstName"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>First Name</FormLabel>
+                  <FormControl>
+                    <Input placeholder="John" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="middleName"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Middle Name (Optional)</FormLabel>
+                  <FormControl>
+                    <Input placeholder="Fitzgerald" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+        </div>
+        <FormField
+          control={form.control}
+          name="surname"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Surname</FormLabel>
+              <FormControl>
+                <Input placeholder="Doe" {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+            control={form.control}
+            name="idType"
+            render={({ field }) => (
+                <FormItem className="space-y-3">
+                  <FormLabel>ID Type</FormLabel>
+                  <FormDescription>
+                    Please select ID if you are a Swazi national, or Passport if you are a non-Swazi supporter.
+                  </FormDescription>
+                  <FormControl>
+                      <RadioGroup
+                      onValueChange={field.onChange}
+                      defaultValue={field.value}
+                      className="flex items-center space-x-4"
+                      >
+                      <FormItem className="flex items-center space-x-2 space-y-0">
+                          <FormControl>
+                          <RadioGroupItem value="id" />
+                          </FormControl>
+                          <FormLabel className="font-normal">ID</FormLabel>
+                      </FormItem>
+                      <FormItem className="flex items-center space-x-2 space-y-0">
+                          <FormControl>
+                          <RadioGroupItem value="passport" />
+                          </FormControl>
+                          <FormLabel className="font-normal">Passport</FormLabel>
+                      </FormItem>
+                      </RadioGroup>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+            )}
+        />
+        <FormField
+          control={form.control}
+          name="idNumber"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>ID / Passport Number</FormLabel>
+              <FormControl>
+                <Input placeholder="Enter your ID or Passport Number" {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+            control={form.control}
+            name="dob"
+            render={({ field }) => (
+                <FormItem className="flex flex-col">
+                <FormLabel>Date of Birth</FormLabel>
+                <Popover>
+                    <PopoverTrigger asChild>
+                    <FormControl>
+                        <Button
+                        variant={"outline"}
+                        className={cn(
+                            "w-full pl-3 text-left font-normal",
+                            !field.value && "text-muted-foreground"
+                        )}
+                        >
+                        {field.value ? (
+                            format(field.value, "PPP")
+                        ) : (
+                            <span>Pick a date</span>
+                        )}
+                        <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                        </Button>
+                    </FormControl>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-auto p-0" align="start">
+                    <Calendar
+                        mode="single"
+                        captionLayout="dropdown-buttons"
+                        fromYear={1920}
+                        toYear={new Date().getFullYear()}
+                        selected={field.value}
+                        onSelect={field.onChange}
+                        disabled={(date) =>
+                        date > new Date() || date < new Date("1900-01-01")
+                        }
+                        initialFocus
+                    />
+                    </PopoverContent>
+                </Popover>
+                <FormMessage />
+                </FormItem>
+            )}
+        />
+        <FormField
+            control={form.control}
+            name="region"
+            render={({ field }) => (
+                <FormItem>
+                <FormLabel>Region</FormLabel>
+                 <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <FormControl>
+                    <SelectTrigger>
+                        <SelectValue placeholder="Select your region" />
+                    </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                        <SelectItem value="hhohho">Hhohho</SelectItem>
+                        <SelectItem value="manzini">Manzini</SelectItem>
+                        <SelectItem value="lubombo">Lubombo</SelectItem>
+                        <SelectItem value="shiselweni">Shiselweni</SelectItem>
+                    </SelectContent>
+                </Select>
+                <FormMessage />
+                </FormItem>
+            )}
+        />
+        <FormField
+          control={form.control}
+          name="message"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Message (Optional)</FormLabel>
+              <FormControl>
+                <Textarea placeholder="Share a message with the club..." {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
+          name="communicationMethods"
+          render={() => (
+            <FormItem>
+              <div className="mb-4">
+                <FormLabel>Preferred Communication Methods</FormLabel>
+                <FormDescription>
+                  Select all the ways you'd like us to communicate with you.
+                </FormDescription>
+              </div>
+              {communicationOptions.map((item) => (
+                <FormField
+                  key={item.id}
+                  control={form.control}
+                  name="communicationMethods"
+                  render={({ field }) => {
+                    return (
+                      <FormItem
+                        key={item.id}
+                        className="flex flex-row items-start space-x-3 space-y-0"
+                      >
+                        <FormControl>
+                          <Checkbox
+                            checked={field.value?.includes(item.id)}
+                            onCheckedChange={(checked) => {
+                              const currentValue = field.value || [];
+                              return checked
+                                ? field.onChange([...currentValue, item.id])
+                                : field.onChange(
+                                    currentValue?.filter(
+                                      (value) => value !== item.id
+                                    )
+                                  );
+                            }}
+                          />
+                        </FormControl>
+                        <FormLabel className="font-normal">
+                          {item.label}
+                        </FormLabel>
+                      </FormItem>
+                    );
+                  }}
+                />
+              ))}
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+            control={form.control}
+            name="confirmCreation"
+            render={({ field }) => (
+                <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4">
+                <FormControl>
+                    <Checkbox
+                    checked={field.value}
+                    onCheckedChange={field.onChange}
+                    />
+                </FormControl>
+                <div className="space-y-1 leading-none">
+                    <FormLabel>
+                        I confirm that the information provided is correct and wish to proceed.
+                    </FormLabel>
+                    <FormMessage />
+                </div>
+                </FormItem>
+            )}
+        />
+        <DialogFooter>
+          <Button type="submit">Register as Supporter</Button>
+        </DialogFooter>
+      </form>
+    </Form>
+  )
+}
 
 export default function Home() {
   const { t } = useLocalization();
   const [isPatronDialogOpen, setPatronDialogOpen] = useState(false);
+  const [isSupporterDialogOpen, setSupporterDialogOpen] = useState(false);
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -402,16 +674,30 @@ export default function Home() {
                     <PatronForm setOpen={setPatronDialogOpen} />
                   </DialogContent>
                 </Dialog>
-                <div className="bg-black/30 backdrop-blur-md border border-primary/50 shadow-lg shadow-primary/20 hover:border-primary hover:shadow-primary/40 transition-all duration-300 rounded-2xl p-6 flex flex-col items-center text-center">
-                  <Users className="h-16 w-16 text-primary mb-4" />
-                  <h3 className="font-headline text-2xl text-primary mb-4">Supporters &amp; Fans</h3>
-                  <p className="text-white/80 flex-grow">Join the official Highlanders family. Register as a supporter to get exclusive updates, connect with other fans, and show your pride.</p>
-                  <Link href="/fan-zone" className='w-full'>
-                    <Button className="w-full mt-6" variant="outline">
-                      Register Now
-                    </Button>
-                  </Link>
-                </div>
+
+                <Dialog open={isSupporterDialogOpen} onOpenChange={setSupporterDialogOpen}>
+                  <DialogTrigger asChild>
+                    <div className="bg-black/30 backdrop-blur-md border border-primary/50 shadow-lg shadow-primary/20 hover:border-primary hover:shadow-primary/40 transition-all duration-300 rounded-2xl p-6 flex flex-col items-center text-center cursor-pointer">
+                      <Users className="h-16 w-16 text-primary mb-4" />
+                      <h3 className="font-headline text-2xl text-primary mb-4">Supporters &amp; Fans</h3>
+                      <p className="text-white/80 flex-grow">Join the official Highlanders family. Register as a supporter to get exclusive updates, connect with other fans, and show your pride.</p>
+                      <Button className="w-full mt-6" variant="outline">
+                        Register Now
+                      </Button>
+                    </div>
+                  </DialogTrigger>
+                   <DialogContent className="max-h-[90vh] overflow-y-auto">
+                    <DialogHeader className="text-center items-center">
+                       <Icons.logo className="h-24 w-24 mb-4" />
+                      <DialogTitle>Become a Supporter</DialogTitle>
+                      <DialogDescription>
+                        Fill out the form below to register as a supporter.
+                      </DialogDescription>
+                    </DialogHeader>
+                    <SupporterForm setOpen={setSupporterDialogOpen} />
+                  </DialogContent>
+                </Dialog>
+                
                  <div className="bg-black/30 backdrop-blur-md border border-primary/50 shadow-lg shadow-primary/20 hover:border-primary hover:shadow-primary/40 transition-all duration-300 rounded-2xl p-6 flex flex-col items-center text-center">
                    <Newspaper className="h-16 w-16 text-primary mb-4" />
                   <h3 className="font-headline text-2xl text-primary mb-4">Latest News &amp; Newsletters</h3>
@@ -430,3 +716,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
