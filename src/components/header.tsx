@@ -34,23 +34,23 @@ import {
 
 const navLinks = [
     { href: '/', labelKey: 'home' },
-    {
-        labelKey: 'aboutUs',
-        sublinks: [
-            { href: '/history', labelKey: 'clubHistory', description: 'Explore our rich legacy and milestones.' },
-            { href: '/board-of-directors', labelKey: 'boardOfDirectors', description: 'Meet the leaders guiding our club.' },
-            { href: '/management', labelKey: 'management', description: 'The team behind the team.' },
-            { href: '/ambassadors', labelKey: 'ambassadors', description: 'Our representatives across the globe.' },
-            { href: '/royal-ranch', labelKey: 'royalRanch', description: 'Discover our state-of-the-art facilities.' },
-        ]
-    },
-    { href: '/gallery', labelKey: 'gallery' },
-    { href: '/team', labelKey: 'ourTeam' },
-    { href: '/matches', labelKey: 'fixturesResults' },
-    { href: '/fan-zone', labelKey: 'fanZone' },
-    { href: '/store', labelKey: 'shop' },
-    { href: '/news', labelKey: 'news' },
-    { href: '/contact', labelKey: 'contactUs' },
+    // {
+    //     labelKey: 'aboutUs',
+    //     sublinks: [
+    //         { href: '/history', labelKey: 'clubHistory', description: 'Explore our rich legacy and milestones.' },
+    //         { href: '/board-of-directors', labelKey: 'boardOfDirectors', description: 'Meet the leaders guiding our club.' },
+    //         { href: '/management', labelKey: 'management', description: 'The team behind the team.' },
+    //         { href: '/ambassadors', labelKey: 'ambassadors', description: 'Our representatives across the globe.' },
+    //         { href: '/royal-ranch', labelKey: 'royalRanch', description: 'Discover our state-of-the-art facilities.' },
+    //     ]
+    // },
+    // { href: '/gallery', labelKey: 'gallery' },
+    // { href: '/team', labelKey: 'ourTeam' },
+    // { href: '/matches', labelKey: 'fixturesResults' },
+    // { href: '/fan-zone', labelKey: 'fanZone' },
+    // { href: '/store', labelKey: 'shop' },
+    // { href: '/news', labelKey: 'news' },
+    // { href: '/contact', labelKey: 'contactUs' },
 ];
 
 const UserProfile = () => {
@@ -166,13 +166,13 @@ const Notifications = () => (
 );
 
 const ListItem = React.forwardRef<
-  React.ElementRef<"a">,
-  React.ComponentPropsWithoutRef<"a"> & { title: string }
+  React.ElementRef<typeof Link>,
+  React.ComponentPropsWithoutRef<typeof Link> & { title: string }
 >(({ className, title, children, ...props }, ref) => {
   return (
     <li>
       <NavigationMenuLink asChild>
-        <a
+        <Link
           ref={ref}
           className={cn(
             'block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground',
@@ -184,7 +184,7 @@ const ListItem = React.forwardRef<
           <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
             {children}
           </p>
-        </a>
+        </Link>
       </NavigationMenuLink>
     </li>
   );
@@ -320,19 +320,19 @@ export function Header() {
                       <NavigationMenuContent>
                         <ul className="grid w-[400px] gap-3 p-4 md:w-[250px] lg:w-[300px] ">
                           {link.sublinks.map((sublink) => (
-                             <Link key={sublink.href} href={sublink.href} passHref>
-                              <ListItem
+                             <ListItem
+                                key={sublink.href}
+                                href={sublink.href}
                                 title={t(sublink.labelKey as any)}
                               >
                                 {sublink.description}
                               </ListItem>
-                            </Link>
                           ))}
                         </ul>
                       </NavigationMenuContent>
                     </>
                   ) : (
-                    <Link href={link.href!} passHref>
+                    <Link href={link.href!} legacyBehavior passHref>
                       <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), pathname === link.href ? "bg-accent text-accent-foreground" : "")}>
                          {t(link.labelKey as any)}
                       </NavigationMenuLink>
