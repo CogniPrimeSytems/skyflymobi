@@ -1,6 +1,7 @@
 
 'use client';
 
+import React, { useState, useMemo, useEffect, FormEvent, ChangeEvent } from 'react';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Activity, CreditCard, DollarSign, Users, PlusCircle, BarChart2, TrendingUp, TrendingDown, Minus, MoreVertical, CheckCircle, XCircle, AlertCircle, User, Edit, Star, Shield, BadgeCheck, Calendar, FileText, Eye, EyeOff, Send, Bot, MessageSquare, Upload } from 'lucide-react';
@@ -18,7 +19,6 @@ import { news as initialNews, matches as initialMatches, players as initialPlaye
 import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis, Tooltip } from 'recharts';
 import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
-import { useState, useMemo, useEffect, FormEvent, ChangeEvent } from 'react';
 import {
   Dialog,
   DialogContent,
@@ -54,7 +54,6 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/hooks/use-auth';
 import { Icons } from '@/components/icons';
-import { fanzoneChat, FanzoneChatInput } from '@/ai/flows/fanzone-chat-flow';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Skeleton } from '@/components/ui/skeleton';
 
@@ -952,4 +951,5 @@ export default function DashboardPage() {
     
 
     
+
 
