@@ -165,7 +165,7 @@ const Notifications = () => (
 );
 
 const ListItem = React.forwardRef<
-  React.ElementRef<typeof NavigationMenuLink>,
+  React.ElementRef<'a'>,
   React.ComponentPropsWithoutRef<typeof Link> & { title: string }
 >(({ className, title, children, href, ...props }, ref) => {
   return (
@@ -332,9 +332,9 @@ export function Header() {
                       </NavigationMenuContent>
                     </>
                   ) : (
-                    <Link href={link.href!} legacyBehavior={false} passHref>
-                      <NavigationMenuLink asChild className={cn(navigationMenuTriggerStyle(), pathname === link.href ? "bg-accent text-accent-foreground" : "")}>
-                         <Link href={link.href!}>{t(link.labelKey as any)}</Link>
+                    <Link href={link.href!} legacyBehavior passHref>
+                      <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), pathname === link.href ? "bg-accent text-accent-foreground" : "")}>
+                         {t(link.labelKey as any)}
                       </NavigationMenuLink>
                     </Link>
                   )}
