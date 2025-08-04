@@ -29,13 +29,6 @@
     "matchDetails": "Imininingwane Yomdlalo",
     "recentResult": "Umphumela Wakamuva",
     "viewHighlights": "Buka Okugqamile",
-    "latestNews": "Izindaba Zakamuva",
-    "viewAllNews": "Buka Zonke Izindaba",
-    "buyTickets": "Thenga Amathikithi",
-    "buyTicketsSub": "Qinisekisa isihlalo sakho kumdlalo omkhulu olandelayo.",
-    "teamStore": "Isitolo Seqembu",
-    "teamStoreSub": "Thola izimpahla zakamuva ezisemthethweni.",
-    "fanZoneSub": "Joyina umphakathi futhi uthole okuqukethwe okukhethekile.",
     "fromTheSidelines": "Kusuka Emaceleni",
     "home": "Ikhaya",
     "aboutUs": "Mayelana Nathi",
@@ -47,5 +40,6 @@
     "gallery": "Igalari",
     "ourTeam": "Ithimba Lethu",
     "shop": "Thenga",
-    "ramCares": "RAM CARES"
+    "ramCares": "RAM CARES",
+    "registrations": "Ukubhalisa"
 }

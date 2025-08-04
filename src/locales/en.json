@@ -3,7 +3,7 @@
     "news": "News",
     "matches": "Matches",
     "team": "Team",
-    "store": "Store",
+    "store": "Shop",
     "tickets": "Tickets",
     "fanZone": "Fan Zone",
     "menu": "Menu",
@@ -29,13 +29,6 @@
     "matchDetails": "Match Details",
     "recentResult": "Recent Result",
     "viewHighlights": "View Highlights",
-    "latestNews": "Latest News",
-    "viewAllNews": "View All News",
-    "buyTickets": "Buy Tickets",
-    "buyTicketsSub": "Secure your seat for the next big game.",
-    "teamStore": "Team Store",
-    "teamStoreSub": "Get the latest official merchandise.",
-    "fanZoneSub": "Join the community and get exclusive content.",
     "fromTheSidelines": "From the Sidelines",
     "home": "Home",
     "aboutUs": "About Us",
@@ -47,5 +40,6 @@
     "gallery": "Gallery",
     "ourTeam": "Our Team",
     "shop": "Shop",
-    "ramCares": "RAM CARES"
+    "ramCares": "RAM CARES",
+    "registrations": "Registrations"
 }

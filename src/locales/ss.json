@@ -29,13 +29,6 @@
     "matchDetails": "Imininingwane Yomdlalo",
     "recentResult": "Umphumela Wanyalo",
     "viewHighlights": "Buka Lokucokeme",
-    "latestNews": "Tindzaba Letisashisako",
-    "viewAllNews": "Buka Tonkhe Tindzaba",
-    "buyTickets": "Tsenga Amathikithi",
-    "buyTicketsSub": "Cinisekisa sihlalo sakho emdlalweni lomkhulu lolandzelako.",
-    "teamStore": "Sitolo Selicembu",
-    "teamStoreSub": "Tfola timphahla letisemtsetfweni letisashisako.",
-    "fanZoneSub": "Joyina umphakatsi futsi utfole lokukhetsekile.",
     "fromTheSidelines": "Kusuka Emaceleni",
     "home": "Ekhaya",
     "aboutUs": "Mayelana Natsi",
@@ -47,5 +40,6 @@
     "gallery": "Igalari",
     "ourTeam": "Licembu Letfu",
     "shop": "Sitolo",
-    "ramCares": "RAM CARES"
+    "ramCares": "RAM CARES",
+    "registrations": "Kubhalisa"
 }
