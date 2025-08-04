@@ -8,6 +8,7 @@ import {
   Ticket,
   Users,
   Newspaper,
+  Shield,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Icons } from '@/components/icons';
@@ -54,7 +55,17 @@ export default function Home() {
             <h2 className="text-3xl md:text-4xl font-headline font-bold text-center mb-10 text-white">
               {t('registrations')}
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div className="bg-black/30 backdrop-blur-md border border-primary/50 shadow-lg shadow-primary/20 hover:border-primary hover:shadow-primary/40 transition-all duration-300 rounded-2xl p-6 flex flex-col items-center text-center">
+                  <Shield className="h-16 w-16 text-primary mb-4" />
+                  <h3 className="font-headline text-2xl text-primary mb-4">Patrons</h3>
+                  <p className="text-white/80 flex-grow">Become a patron of the club and enjoy exclusive benefits and recognition for your support.</p>
+                   <Link href="/membership" className='w-full'>
+                    <Button className="w-full mt-6" variant="outline">
+                      Become a Patron
+                    </Button>
+                  </Link>
+                </div>
                 <div className="bg-black/30 backdrop-blur-md border border-primary/50 shadow-lg shadow-primary/20 hover:border-primary hover:shadow-primary/40 transition-all duration-300 rounded-2xl p-6 flex flex-col items-center text-center">
                   <Users className="h-16 w-16 text-primary mb-4" />
                   <h3 className="font-headline text-2xl text-primary mb-4">Supporters &amp; Fans</h3>
