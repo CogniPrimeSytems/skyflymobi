@@ -1267,6 +1267,10 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
     return (
         <Dialog open={open} onOpenChange={setOpen}>
             <DialogContent className="max-w-md w-full bg-transparent border-none shadow-none p-0">
+                 <DialogHeader>
+                    <DialogTitle className="sr-only">Supporter Card</DialogTitle>
+                    <DialogDescription className="sr-only">Your digital supporter card. Click to flip.</DialogDescription>
+                </DialogHeader>
                 <div className="aspect-[85.6/53.98] w-full [perspective:1000px] cursor-pointer" onClick={() => setIsFlipped(!isFlipped)}>
                     <div 
                         className={cn("relative h-full w-full rounded-xl shadow-xl transition-all duration-500 [transform-style:preserve-3d]", isFlipped && "[transform:rotateY(180deg)]")}
