@@ -50,7 +50,6 @@ const navLinks = [
     { href: '/fan-zone', labelKey: 'fanZone' },
     { href: '/store', labelKey: 'shop' },
     { href: '/news', labelKey: 'news' },
-    { href: '/ram-cares', labelKey: 'ramCares' },
     { href: '/contact', labelKey: 'contactUs' },
 ];
 
