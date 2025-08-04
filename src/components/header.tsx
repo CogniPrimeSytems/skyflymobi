@@ -320,17 +320,19 @@ export function Header() {
                       <NavigationMenuContent>
                         <ul className="grid w-[400px] gap-3 p-4 md:w-[250px] lg:w-[300px] ">
                           {link.sublinks.map((sublink) => (
-                            <Link href={sublink.href} legacyBehavior passHref key={sublink.href}>
-                               <ListItem title={t(sublink.labelKey as any)} href={sublink.href}>
+                             <ListItem
+                                key={sublink.href}
+                                href={sublink.href}
+                                title={t(sublink.labelKey as any)}
+                              >
                                 {sublink.description}
-                               </ListItem>
-                            </Link>
+                              </ListItem>
                           ))}
                         </ul>
                       </NavigationMenuContent>
                     </>
                   ) : (
-                    <Link href={link.href!} legacyBehavior passHref>
+                    <Link href={link.href!} passHref>
                       <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), pathname === link.href ? "bg-accent text-accent-foreground" : "")}>
                         {t(link.labelKey as any)}
                       </NavigationMenuLink>
