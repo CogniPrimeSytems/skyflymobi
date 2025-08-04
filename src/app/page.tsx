@@ -115,7 +115,7 @@ const communicationOptions = [
     { id: 'calls', label: 'Calls' },
 ]
 
-const PatronForm = ({setOpen}: {setOpen: (open: boolean) => void}) => {
+const PatronForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void, setPackageOpen: (open: boolean) => void}) => {
   const { toast } = useToast();
   const form = useForm<PatronFormValues>({
     resolver: zodResolver(patronSchema),
@@ -141,11 +141,12 @@ const PatronForm = ({setOpen}: {setOpen: (open: boolean) => void}) => {
   const onSubmit = (data: PatronFormValues) => {
     console.log("Patron Registration:", data);
     toast({
-      title: "Thank you for your support!",
-      description: "Your patron registration has been received.",
+      title: "Registration Step 1 Complete!",
+      description: "Please select a patron package to continue.",
     });
     form.reset();
     setOpen(false);
+    setPackageOpen(true);
   };
 
   return (
@@ -964,7 +965,7 @@ const packageSchema = z.object({
 
 type PackageFormValues = z.infer<typeof packageSchema>;
 
-const PackageForm = ({setOpen}: {setOpen: (open: boolean) => void}) => {
+const PackageForm = ({setOpen, userType}: {setOpen: (open: boolean) => void, userType: 'Patron' | 'Supporter'}) => {
   const { toast } = useToast();
   const form = useForm<PackageFormValues>({
     resolver: zodResolver(packageSchema),
@@ -972,10 +973,10 @@ const PackageForm = ({setOpen}: {setOpen: (open: boolean) => void}) => {
   });
 
   const onSubmit = (data: PackageFormValues) => {
-    console.log("Package Selection:", data);
+    console.log(`${userType} Package Selection:`, data);
     toast({
       title: "Payment Successful!",
-      description: `You are now a ${data.package} supporter. Welcome to the family!`,
+      description: `You are now a ${data.package} ${userType.toLowerCase()}. Welcome to the family!`,
     });
     form.reset();
     setOpen(false);
@@ -989,7 +990,7 @@ const PackageForm = ({setOpen}: {setOpen: (open: boolean) => void}) => {
             name="package"
             render={({ field }) => (
                 <FormItem className="space-y-3">
-                  <FormLabel>Select a Supporter Package</FormLabel>
+                  <FormLabel>Select a {userType} Package</FormLabel>
                   <FormControl>
                       <RadioGroup
                       onValueChange={field.onChange}
@@ -1101,8 +1102,8 @@ const PackageForm = ({setOpen}: {setOpen: (open: boolean) => void}) => {
                     name="otp"
                     render={({ field }) => (
                         <FormItem>
-                            <FormLabel>OTP</FormLabel>
-                            <FormDescription>Enter the One-Time-Pin sent to your number.</FormDescription>
+                            <FormLabel>OTP (One-Time-Pin)</FormLabel>
+                            <FormDescription>Enter the OTP sent to your chosen communication method to activate your account.</FormDescription>
                             <FormControl>
                                 <Input placeholder="******" {...field} />
                             </FormControl>
@@ -1116,7 +1117,7 @@ const PackageForm = ({setOpen}: {setOpen: (open: boolean) => void}) => {
 
 
         <DialogFooter>
-          <Button type="submit">Confirm Payment</Button>
+          <Button type="submit">Confirm Payment & Activate</Button>
         </DialogFooter>
        </form>
     </Form>
@@ -1127,7 +1128,9 @@ export default function Home() {
   const { t } = useLocalization();
   const [isPatronDialogOpen, setPatronDialogOpen] = useState(false);
   const [isSupporterDialogOpen, setSupporterDialogOpen] = useState(false);
-  const [isPackageDialogOpen, setPackageDialogOpen] = useState(false);
+  const [isPatronPackageDialogOpen, setPatronPackageDialogOpen] = useState(false);
+  const [isSupporterPackageDialogOpen, setSupporterPackageDialogOpen] = useState(false);
+
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -1184,7 +1187,7 @@ export default function Home() {
                         Fill out the form below to register your interest in becoming a patron.
                       </DialogDescription>
                     </DialogHeader>
-                    <PatronForm setOpen={setPatronDialogOpen} />
+                    <PatronForm setOpen={setPatronDialogOpen} setPackageOpen={setPatronPackageDialogOpen} />
                   </DialogContent>
                 </Dialog>
 
@@ -1207,7 +1210,7 @@ export default function Home() {
                         Fill out the form below to register as a supporter.
                       </DialogDescription>
                     </DialogHeader>
-                    <SupporterForm setOpen={setSupporterDialogOpen} setPackageOpen={setPackageDialogOpen} />
+                    <SupporterForm setOpen={setSupporterDialogOpen} setPackageOpen={setSupporterPackageDialogOpen} />
                   </DialogContent>
                 </Dialog>
                 
@@ -1227,19 +1230,30 @@ export default function Home() {
         </div>
       </main>
 
-      <Dialog open={isPackageDialogOpen} onOpenChange={setPackageDialogOpen}>
+       <Dialog open={isPatronPackageDialogOpen} onOpenChange={setPatronPackageDialogOpen}>
         <DialogContent className="max-h-[90vh] overflow-y-auto">
             <DialogHeader className="text-center items-center">
-                <DialogTitle>Choose Your Package</DialogTitle>
+                <DialogTitle>Choose Your Patronage Package</DialogTitle>
                 <DialogDescription>
-                    Select a supporter package and complete the payment to join.
+                    Select a subscription and complete the payment to join.
                 </DialogDescription>
             </DialogHeader>
-            <PackageForm setOpen={setPackageDialogOpen} />
+            <PackageForm setOpen={setPatronPackageDialogOpen} userType="Patron" />
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={isSupporterPackageDialogOpen} onOpenChange={setSupporterPackageDialogOpen}>
+        <DialogContent className="max-h-[90vh] overflow-y-auto">
+            <DialogHeader className="text-center items-center">
+                <DialogTitle>Choose Your Supporter Package</DialogTitle>
+                <DialogDescription>
+                    Select a subscription and complete the payment to join.
+                </DialogDescription>
+            </DialogHeader>
+            <PackageForm setOpen={setSupporterPackageDialogOpen} userType="Supporter" />
         </DialogContent>
       </Dialog>
     </div>
   );
 }
 
-    
