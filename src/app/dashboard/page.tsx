@@ -4,7 +4,7 @@
 
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Activity, CreditCard, DollarSign, Users, PlusCircle, BarChart2, TrendingUp, TrendingDown, Minus, MoreVertical, CheckCircle, XCircle, AlertCircle, User, Edit, Star, Shield } from 'lucide-react';
+import { Activity, CreditCard, DollarSign, Users, PlusCircle, BarChart2, TrendingUp, TrendingDown, Minus, MoreVertical, CheckCircle, XCircle, AlertCircle, User, Edit, Star, Shield, BadgeCheck, Calendar, FileText } from 'lucide-react';
 import {
   Table,
   TableBody,
@@ -722,6 +722,13 @@ const AdminDashboard = () => {
 const UserDashboard = () => {
     const { user } = useAuth();
     const [isFlipped, setIsFlipped] = useState(false);
+    const [nickname, setNickname] = useState('');
+
+    const paymentHistory = [
+      {id: 1, date: "2024-05-01", amount: "R100.00", description: "Monthly Subscription", status: "Paid"},
+      {id: 2, date: "2024-04-01", amount: "R100.00", description: "Monthly Subscription", status: "Paid"},
+      {id: 3, date: "2024-03-01", amount: "R100.00", description: "Monthly Subscription", status: "Paid"},
+    ]
 
     return (
         <div>
@@ -735,22 +742,112 @@ const UserDashboard = () => {
                             <CardTitle>My Membership</CardTitle>
                         </CardHeader>
                         <CardContent className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <Button variant="outline" size="lg" className="h-auto py-4 flex flex-col gap-2">
-                                <Edit className="h-6 w-6"/>
-                                <span>Edit Profile</span>
-                            </Button>
-                            <Button variant="outline" size="lg" className="h-auto py-4 flex flex-col gap-2">
-                                <Star className="h-6 w-6"/>
-                                <span>View Benefits</span>
-                            </Button>
-                             <Button variant="outline" size="lg" className="h-auto py-4 flex flex-col gap-2">
-                                <Shield className="h-6 w-6"/>
-                                <span>Membership Details</span>
-                            </Button>
-                            <Button variant="outline" size="lg" className="h-auto py-4 flex flex-col gap-2">
-                                <CreditCard className="h-6 w-6"/>
-                                <span>Payment History</span>
-                            </Button>
+                            <Dialog>
+                                <DialogTrigger asChild>
+                                    <Button variant="outline" size="lg" className="h-auto py-4 flex flex-col gap-2">
+                                        <Edit className="h-6 w-6"/>
+                                        <span>Edit Profile</span>
+                                    </Button>
+                                </DialogTrigger>
+                                <DialogContent>
+                                    <DialogHeader>
+                                        <DialogTitle>Edit Profile</DialogTitle>
+                                        <DialogDescription>
+                                            Update your nickname. Your name cannot be changed.
+                                        </DialogDescription>
+                                    </DialogHeader>
+                                    <div className="grid gap-4 py-4">
+                                        <div className="grid grid-cols-4 items-center gap-4">
+                                            <Label htmlFor="name" className="text-right">Name</Label>
+                                            <Input id="name" defaultValue={user?.displayName || ''} disabled className="col-span-3" />
+                                        </div>
+                                        <div className="grid grid-cols-4 items-center gap-4">
+                                            <Label htmlFor="email" className="text-right">Email</Label>
+                                            <Input id="email" defaultValue={user?.email || ''} disabled className="col-span-3" />
+                                        </div>
+                                         <div className="grid grid-cols-4 items-center gap-4">
+                                            <Label htmlFor="nickname" className="text-right">Nickname</Label>
+                                            <Input id="nickname" value={nickname} onChange={(e) => setNickname(e.target.value)} placeholder="e.g. 'The Bull'" className="col-span-3" />
+                                        </div>
+                                    </div>
+                                    <DialogFooter>
+                                        <Button type="submit">Save changes</Button>
+                                    </DialogFooter>
+                                </DialogContent>
+                            </Dialog>
+                            <Dialog>
+                                <DialogTrigger asChild>
+                                    <Button variant="outline" size="lg" className="h-auto py-4 flex flex-col gap-2">
+                                        <Star className="h-6 w-6"/>
+                                        <span>View Benefits</span>
+                                    </Button>
+                                </DialogTrigger>
+                                <DialogContent>
+                                     <DialogHeader>
+                                        <DialogTitle>Membership Benefits</DialogTitle>
+                                        <DialogDescription>
+                                            Here are the benefits for your Gold Tier membership.
+                                        </DialogDescription>
+                                    </DialogHeader>
+                                     <ul className="space-y-2 text-sm list-disc list-inside py-4">
+                                        <li>✔️ Season Pass for all home games</li>
+                                        <li>✔️ Exclusive signed merchandise</li>
+                                        <li>✔️ Meet & Greet with players</li>
+                                        <li>✔️ 15% Store Discount</li>
+                                        <li>✔️ Monthly newsletter</li>
+                                     </ul>
+                                </DialogContent>
+                            </Dialog>
+                             <Dialog>
+                                <DialogTrigger asChild>
+                                    <Button variant="outline" size="lg" className="h-auto py-4 flex flex-col gap-2">
+                                        <Shield className="h-6 w-6"/>
+                                        <span>Membership Details</span>
+                                    </Button>
+                                </DialogTrigger>
+                                <DialogContent>
+                                     <DialogHeader>
+                                        <DialogTitle>Membership Details</DialogTitle>
+                                    </DialogHeader>
+                                    <div className="space-y-2 py-4">
+                                      <p className="flex justify-between"><strong>Membership ID:</strong> <span>MHL-12345</span></p>
+                                      <p className="flex justify-between"><strong>Member Since:</strong> <span>Jan 1, 2024</span></p>
+                                      <p className="flex justify-between"><strong>Tier:</strong> <Badge>Gold</Badge></p>
+                                      <p className="flex justify-between"><strong>Next Renewal:</strong> <span>Jan 1, 2025</span></p>
+                                    </div>
+                                </DialogContent>
+                            </Dialog>
+                            <Dialog>
+                                <DialogTrigger asChild>
+                                    <Button variant="outline" size="lg" className="h-auto py-4 flex flex-col gap-2">
+                                        <CreditCard className="h-6 w-6"/>
+                                        <span>Payment History</span>
+                                    </Button>
+                                </DialogTrigger>
+                                <DialogContent>
+                                     <DialogHeader>
+                                        <DialogTitle>Payment History</DialogTitle>
+                                    </DialogHeader>
+                                    <Table>
+                                        <TableHeader>
+                                            <TableRow>
+                                                <TableHead>Date</TableHead>
+                                                <TableHead>Description</TableHead>
+                                                <TableHead className="text-right">Amount</TableHead>
+                                            </TableRow>
+                                        </TableHeader>
+                                        <TableBody>
+                                            {paymentHistory.map(payment => (
+                                                <TableRow key={payment.id}>
+                                                    <TableCell>{payment.date}</TableCell>
+                                                    <TableCell>{payment.description}</TableCell>
+                                                    <TableCell className="text-right">{payment.amount}</TableCell>
+                                                </TableRow>
+                                            ))}
+                                        </TableBody>
+                                    </Table>
+                                </DialogContent>
+                            </Dialog>
                         </CardContent>
                     </Card>
                 </div>
@@ -797,6 +894,8 @@ export default function DashboardPage() {
         </div>
     );
 }
+    
+
     
 
     
