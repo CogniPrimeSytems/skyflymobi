@@ -156,6 +156,7 @@ function toast({ ...props }: Toast) {
     type: "ADD_TOAST",
     toast: {
       ...props,
+      duration: Infinity,
       id,
       open: true,
       onOpenChange: (open) => {
