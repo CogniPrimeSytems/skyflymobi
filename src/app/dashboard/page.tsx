@@ -1,10 +1,9 @@
 
-
 'use client';
 
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Activity, CreditCard, DollarSign, Users, PlusCircle, BarChart2, TrendingUp, TrendingDown, Minus, MoreVertical, CheckCircle, XCircle, AlertCircle, User, Edit, Star, Shield, BadgeCheck, Calendar, FileText } from 'lucide-react';
+import { Activity, CreditCard, DollarSign, Users, PlusCircle, BarChart2, TrendingUp, TrendingDown, Minus, MoreVertical, CheckCircle, XCircle, AlertCircle, User, Edit, Star, Shield, BadgeCheck, Calendar, FileText, Eye, EyeOff } from 'lucide-react';
 import {
   Table,
   TableBody,
@@ -723,6 +722,8 @@ const UserDashboard = () => {
     const { user } = useAuth();
     const [isFlipped, setIsFlipped] = useState(false);
     const [nickname, setNickname] = useState('');
+    const [balance, setBalance] = useState(1234.56);
+    const [isBalanceVisible, setIsBalanceVisible] = useState(true);
 
     const paymentHistory = [
       {id: 1, date: "2024-05-01", amount: "R100.00", description: "Monthly Subscription", status: "Paid"},
@@ -733,7 +734,7 @@ const UserDashboard = () => {
     return (
         <div>
             <div className="flex items-center justify-between space-y-2 mb-4">
-                <h2 className="text-3xl font-bold tracking-tight">Welcome, {user?.displayName || 'User'}!</h2>
+                <h2 className="text-3xl font-bold tracking-tight">Welcome, {nickname || user?.displayName || 'User'}!</h2>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <div className="md:col-span-2">
@@ -853,12 +854,24 @@ const UserDashboard = () => {
                 </div>
                  <div className="w-full">
                     <h3 className="text-xl font-bold tracking-tight mb-2">My Digital Card</h3>
-                    <div className="aspect-[85.6/53.98] w-full [perspective:1000px] cursor-pointer" onClick={() => setIsFlipped(!isFlipped)}>
+                    <div className="aspect-[85.6/53.98] w-full [perspective:1000px]" >
                         <div 
                             className={cn("relative h-full w-full rounded-xl shadow-xl transition-all duration-500 [transform-style:preserve-3d]", isFlipped && "[transform:rotateY(180deg)]")}
+                            onClick={() => setIsFlipped(!isFlipped)}
                         >
                             <div className="absolute inset-0">
                                 <Image src="/1.png" alt="Supporter Card Front" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
+                                <div className="absolute bottom-4 right-4 text-white">
+                                    <div className="flex items-center gap-2">
+                                        <span className="text-lg font-bold">
+                                            {isBalanceVisible ? `R ${balance.toFixed(2)}` : 'R ****.**'}
+                                        </span>
+                                        <Button variant="ghost" size="icon" className="h-6 w-6 text-white hover:bg-white/20 hover:text-white" onClick={(e) => { e.stopPropagation(); setIsBalanceVisible(!isBalanceVisible)}}>
+                                            {isBalanceVisible ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                                        </Button>
+                                    </div>
+                                    <p className="text-xs text-right">Card Balance</p>
+                                </div>
                             </div>
                             <div className="absolute inset-0 h-full w-full rounded-xl [transform:rotateY(180deg)] [backface-visibility:hidden]">
                                <Image src="/2.png" alt="Supporter Card Back" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
@@ -894,6 +907,8 @@ export default function DashboardPage() {
         </div>
     );
 }
+    
+
     
 
     
