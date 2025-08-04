@@ -27,7 +27,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage, FormDescription } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
@@ -37,6 +37,7 @@ import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
 import { Calendar } from '@/components/ui/calendar';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Checkbox } from '@/components/ui/checkbox';
 
 
 const patronSchema = z.object({
@@ -48,9 +49,22 @@ const patronSchema = z.object({
   dob: z.date({ required_error: "Date of birth is required" }),
   region: z.string({ required_error: "Please select your region" }),
   message: z.string().optional(),
+  communicationMethods: z.array(z.string()).refine((value) => value.some((item) => item), {
+    message: "You have to select at least one communication method.",
+  }),
+  confirmCreation: z.boolean().refine((val) => val === true, {
+    message: "You must confirm to proceed with the registration.",
+  }),
 });
 
 type PatronFormValues = z.infer<typeof patronSchema>;
+
+const communicationOptions = [
+    { id: 'whatsapp', label: 'WhatsApp' },
+    { id: 'email', label: 'Email' },
+    { id: 'sms', label: 'SMS' },
+    { id: 'calls', label: 'Calls' },
+]
 
 const PatronForm = ({setOpen}: {setOpen: (open: boolean) => void}) => {
   const { toast } = useToast();
@@ -62,6 +76,8 @@ const PatronForm = ({setOpen}: {setOpen: (open: boolean) => void}) => {
       surname: '',
       idNumber: '',
       message: '',
+      communicationMethods: [],
+      confirmCreation: false,
     },
   });
 
@@ -239,6 +255,75 @@ const PatronForm = ({setOpen}: {setOpen: (open: boolean) => void}) => {
             </FormItem>
           )}
         />
+        <FormField
+          control={form.control}
+          name="communicationMethods"
+          render={() => (
+            <FormItem>
+              <div className="mb-4">
+                <FormLabel>Preferred Communication Methods</FormLabel>
+                <FormDescription>
+                  Select all the ways you'd like us to communicate with you.
+                </FormDescription>
+              </div>
+              {communicationOptions.map((item) => (
+                <FormField
+                  key={item.id}
+                  control={form.control}
+                  name="communicationMethods"
+                  render={({ field }) => {
+                    return (
+                      <FormItem
+                        key={item.id}
+                        className="flex flex-row items-start space-x-3 space-y-0"
+                      >
+                        <FormControl>
+                          <Checkbox
+                            checked={field.value?.includes(item.id)}
+                            onCheckedChange={(checked) => {
+                              const currentValue = field.value || [];
+                              return checked
+                                ? field.onChange([...currentValue, item.id])
+                                : field.onChange(
+                                    currentValue?.filter(
+                                      (value) => value !== item.id
+                                    )
+                                  );
+                            }}
+                          />
+                        </FormControl>
+                        <FormLabel className="font-normal">
+                          {item.label}
+                        </FormLabel>
+                      </FormItem>
+                    );
+                  }}
+                />
+              ))}
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+            control={form.control}
+            name="confirmCreation"
+            render={({ field }) => (
+                <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4">
+                <FormControl>
+                    <Checkbox
+                    checked={field.value}
+                    onCheckedChange={field.onChange}
+                    />
+                </FormControl>
+                <div className="space-y-1 leading-none">
+                    <FormLabel>
+                        I confirm that the information provided is correct and wish to proceed.
+                    </FormLabel>
+                    <FormMessage />
+                </div>
+                </FormItem>
+            )}
+        />
         <DialogFooter>
           <Button type="submit">Register as Patron</Button>
         </DialogFooter>
@@ -274,7 +359,7 @@ export default function Home() {
             <p className="mt-4 text-lg md:text-xl max-w-2xl mx-auto text-white">
               {t('heroSlogan')}
             </p>
-            <Link href="/news">
+             <Link href="/news">
               <Button size="lg" className="mt-8">
                 Read More <Newspaper className="ml-2" />
               </Button>
@@ -300,7 +385,7 @@ export default function Home() {
                         </Button>
                       </div>
                   </DialogTrigger>
-                  <DialogContent>
+                  <DialogContent className="max-h-[90vh] overflow-y-auto">
                     <DialogHeader className="text-center items-center">
                        <Icons.logo className="h-24 w-24 mb-4" />
                       <DialogTitle>Become a Patron</DialogTitle>
