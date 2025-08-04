@@ -1003,21 +1003,21 @@ const PackageForm = ({setOpen, userType, setPaymentOpen}: {setOpen: (open: boole
                       >
                       <FormItem>
                           <RadioGroupItem value="monthly" id="monthly" className="sr-only" />
-                          <Label htmlFor="monthly" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent [&:has([data-state=checked])]:border-primary">
+                          <Label htmlFor="monthly" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent [&:has([data-state=checked])]:border-primary [&:has([data-state=checked])]:bg-accent">
                               <h3 className="font-bold">Monthly</h3>
                               <p className="text-sm">R100/pm</p>
                           </Label>
                       </FormItem>
                       <FormItem>
                           <RadioGroupItem value="biannual" id="biannual" className="sr-only" />
-                           <Label htmlFor="biannual" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent [&:has([data-state=checked])]:border-primary">
+                           <Label htmlFor="biannual" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent [&:has([data-state=checked])]:border-primary [&:has([data-state=checked])]:bg-accent">
                               <h3 className="font-bold">6 Months</h3>
                               <p className="text-sm">R600</p>
                           </Label>
                       </FormItem>
                       <FormItem>
                           <RadioGroupItem value="annual" id="annual" className="sr-only" />
-                           <Label htmlFor="annual" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent [&:has([data-state=checked])]:border-primary">
+                           <Label htmlFor="annual" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent [&:has([data-state=checked])]:border-primary [&:has([data-state=checked])]:bg-accent">
                               <h3 className="font-bold">Annual</h3>
                               <p className="text-sm">R1200</p>
                           </Label>
@@ -1169,7 +1169,7 @@ const PaymentOptionsForm = ({setOpen, onSuccess}: {setOpen: (open: boolean) => v
                         <div className="flex items-center">
                             <span className="p-2 bg-muted rounded-l-md border border-r-0">+268</span>
                             <FormControl>
-                                <Input type="tel" placeholder="Enter your mobile number" {...field} className="rounded-l-none" />
+                                <Input type="tel" placeholder="Enter your mobile number" {...field} />
                             </FormControl>
                         </div>
                         <FormDescription>
