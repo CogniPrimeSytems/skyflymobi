@@ -76,7 +76,7 @@ export function Footer() {
           </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           
-          {isMobile ? (
+          {/* {isMobile ? (
              <Accordion type="multiple" className="w-full md:col-span-3">
                  <AccordionItem value="quick-links">
                      <AccordionTrigger className="py-2">
@@ -115,7 +115,7 @@ export function Footer() {
               <Input type="email" placeholder={t('yourEmail')} className="bg-background" />
               <Button type="submit" variant="destructive" className="flex-shrink-0">{t('subscribe')}</Button>
             </form>
-          </div>
+          </div> */}
         </div>
         <div className="mt-8 pt-8 border-t flex flex-col sm:flex-row justify-between items-center">
           <p className="text-sm text-muted-foreground text-center sm:text-left">&copy; {new Date().getFullYear()} Mbabane Highlanders AM FC. {t('allRightsReserved')}</p>
