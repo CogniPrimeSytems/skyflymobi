@@ -10,6 +10,7 @@ import {
   Newspaper,
   Shield,
   Calendar as CalendarIcon,
+  CreditCard,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Icons } from '@/components/icons';
@@ -34,6 +35,7 @@ import { useToast } from '@/hooks/use-toast';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Checkbox } from '@/components/ui/checkbox';
+import { Card, CardContent } from '@/components/ui/card';
 
 
 const currentYear = new Date().getFullYear();
@@ -502,10 +504,71 @@ const PatronForm = ({setOpen}: {setOpen: (open: boolean) => void}) => {
   )
 }
 
-const SupporterForm = ({setOpen}: {setOpen: (open: boolean) => void}) => {
+const supporterSchema = z.object({
+  firstName: z.string().min(2, "First name is required"),
+  middleName: z.string().optional(),
+  surname: z.string().min(2, "Surname is required"),
+  idType: z.enum(['id', 'passport'], { required_error: 'Please select an ID type' }),
+  idNumber: z.string().min(5, "A valid ID or Passport number is required"),
+  country: z.string().optional(),
+  dob_year: z.string({ required_error: "Year is required" }),
+  dob_month: z.string({ required_error: "Month is required" }),
+  dob_day: z.string({ required_error: "Day is required" }),
+  region: z.string({ required_error: "Please select your region" }),
+  message: z.string().optional(),
+  communicationMethods: z.array(z.string()).refine((value) => value.some((item) => item), {
+    message: "You have to select at least one communication method.",
+  }),
+  whatsappNumber: z.string().optional(),
+  email: z.string().optional(),
+  smsNumber: z.string().optional(),
+  callNumber: z.string().optional(),
+  confirmCreation: z.boolean().refine((val) => val === true, {
+    message: "You must confirm to proceed with the registration.",
+  }),
+}).transform(data => ({
+  ...data,
+  dob: new Date(`${data.dob_year}-${data.dob_month}-${data.dob_day}`),
+})).refine(data => {
+    if (data.idType === 'passport') return !!data.country;
+    return true;
+}, {
+    message: "Country is required for passport holders.",
+    path: ['country'],
+}).refine(data => {
+    if (data.communicationMethods.includes('email')) return z.string().email().safeParse(data.email).success;
+    return true;
+}, {
+    message: "A valid email is required.",
+    path: ['email'],
+}).refine(data => {
+    if (data.communicationMethods.includes('whatsapp')) return !!data.whatsappNumber && data.whatsappNumber.length > 5;
+    return true;
+}, {
+    message: "A valid WhatsApp number is required.",
+    path: ['whatsappNumber'],
+}).refine(data => {
+    if (data.communicationMethods.includes('sms')) return !!data.smsNumber && data.smsNumber.length > 5;
+    return true;
+}, {
+    message: "A valid SMS number is required.",
+    path: ['smsNumber'],
+}).refine(data => {
+    if (data.communicationMethods.includes('calls')) return !!data.callNumber && data.callNumber.length > 5;
+    return true;
+}, {
+    message: "A valid number for calls is required.",
+    path: ['callNumber'],
+});
+
+
+type SupporterFormValues = z.infer<typeof supporterSchema>;
+
+
+const SupporterForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void, setPackageOpen: (open: boolean) => void}) => {
   const { toast } = useToast();
-  const form = useForm<PatronFormValues>({
-    resolver: zodResolver(patronSchema),
+  const form = useForm<SupporterFormValues>({
+    resolver: zodResolver(supporterSchema),
     defaultValues: {
       firstName: '',
       middleName: '',
@@ -525,14 +588,15 @@ const SupporterForm = ({setOpen}: {setOpen: (open: boolean) => void}) => {
   const watchedIdType = form.watch('idType');
   const watchedCommunicationMethods = form.watch('communicationMethods');
 
-  const onSubmit = (data: PatronFormValues) => {
+  const onSubmit = (data: SupporterFormValues) => {
     console.log("Supporter Registration:", data);
     toast({
-      title: "Thank you for your support!",
-      description: "Your supporter registration has been received.",
+      title: "Registration Step 1 Complete!",
+      description: "Please select a supporter package to continue.",
     });
     form.reset();
     setOpen(false);
+    setPackageOpen(true);
   };
 
   return (
@@ -889,10 +953,181 @@ const SupporterForm = ({setOpen}: {setOpen: (open: boolean) => void}) => {
   )
 }
 
+const packageSchema = z.object({
+  package: z.enum(['bronze', 'silver', 'gold'], { required_error: 'Please select a package.' }),
+  cardNumber: z.string().refine((val) => /^\d{16}$/.test(val), { message: "Invalid card number" }),
+  cardName: z.string().min(2, "Name on card is required"),
+  expiryDate: z.string().refine((val) => /^(0[1-9]|1[0-2])\/\d{2}$/.test(val), { message: "Invalid expiry date (MM/YY)" }),
+  cvv: z.string().refine((val) => /^\d{3}$/.test(val), { message: "Invalid CVV" }),
+  otp: z.string().min(6, "OTP is required"),
+});
+
+type PackageFormValues = z.infer<typeof packageSchema>;
+
+const PackageForm = ({setOpen}: {setOpen: (open: boolean) => void}) => {
+  const { toast } = useToast();
+  const form = useForm<PackageFormValues>({
+    resolver: zodResolver(packageSchema),
+    defaultValues: { package: 'bronze', cardNumber: '', cardName: '', expiryDate: '', cvv: '', otp: '' },
+  });
+
+  const onSubmit = (data: PackageFormValues) => {
+    console.log("Package Selection:", data);
+    toast({
+      title: "Payment Successful!",
+      description: `You are now a ${data.package} supporter. Welcome to the family!`,
+    });
+    form.reset();
+    setOpen(false);
+  };
+
+  return (
+    <Form {...form}>
+       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+        <FormField
+            control={form.control}
+            name="package"
+            render={({ field }) => (
+                <FormItem className="space-y-3">
+                  <FormLabel>Select a Supporter Package</FormLabel>
+                  <FormControl>
+                      <RadioGroup
+                      onValueChange={field.onChange}
+                      defaultValue={field.value}
+                      className="grid grid-cols-1 md:grid-cols-3 gap-4"
+                      >
+                      <FormItem>
+                          <RadioGroupItem value="bronze" id="bronze" className="sr-only" />
+                          <Label htmlFor="bronze" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground [&:has([data-state=checked])]:border-primary">
+                              <h3 className="font-bold">BRONZE</h3>
+                              <p className="text-sm">R50/month</p>
+                          </Label>
+                      </FormItem>
+                      <FormItem>
+                          <RadioGroupItem value="silver" id="silver" className="sr-only" />
+                           <Label htmlFor="silver" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground [&:has([data-state=checked])]:border-primary">
+                              <h3 className="font-bold">SILVER</h3>
+                              <p className="text-sm">R100/month</p>
+                          </Label>
+                      </FormItem>
+                      <FormItem>
+                          <RadioGroupItem value="gold" id="gold" className="sr-only" />
+                           <Label htmlFor="gold" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground [&:has([data-state=checked])]:border-primary">
+                              <h3 className="font-bold">GOLD</h3>
+                              <p className="text-sm">R150/month</p>
+                          </Label>
+                      </FormItem>
+                      </RadioGroup>
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+            )}
+        />
+        
+        <Card>
+            <CardContent className="p-4 space-y-4">
+                 <div className="relative w-full h-40 bg-gradient-to-br from-primary to-secondary rounded-lg text-primary-foreground p-4 flex flex-col justify-between">
+                    <div>
+                        <div className="flex justify-between">
+                            <span className="text-lg font-bold">Supporter Card</span>
+                            <CreditCard className="w-8 h-8"/>
+                        </div>
+                    </div>
+                    <div>
+                        <p className="text-lg tracking-widest">{form.watch('cardNumber').replace(/(.{4})/g, '$1 ').trim() || '**** **** **** ****'}</p>
+                        <div className="flex justify-between text-sm">
+                            <span>{form.watch('cardName') || 'Your Name Here'}</span>
+                            <span>{form.watch('expiryDate') || 'MM/YY'}</span>
+                        </div>
+                    </div>
+                </div>
+
+                 <FormField
+                    control={form.control}
+                    name="cardNumber"
+                    render={({ field }) => (
+                        <FormItem>
+                            <FormLabel>Card Number</FormLabel>
+                            <FormControl>
+                                <Input placeholder="0000 0000 0000 0000" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                        </FormItem>
+                    )}
+                 />
+                 <FormField
+                    control={form.control}
+                    name="cardName"
+                    render={({ field }) => (
+                        <FormItem>
+                            <FormLabel>Name on Card</FormLabel>
+                            <FormControl>
+                                <Input placeholder="John Doe" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                        </FormItem>
+                    )}
+                 />
+                 <div className="grid grid-cols-2 gap-4">
+                    <FormField
+                        control={form.control}
+                        name="expiryDate"
+                        render={({ field }) => (
+                            <FormItem>
+                                <FormLabel>Expiry (MM/YY)</FormLabel>
+                                <FormControl>
+                                    <Input placeholder="MM/YY" {...field} />
+                                </FormControl>
+                                <FormMessage />
+                            </FormItem>
+                        )}
+                    />
+                     <FormField
+                        control={form.control}
+                        name="cvv"
+                        render={({ field }) => (
+                            <FormItem>
+                                <FormLabel>CVV</FormLabel>
+                                <FormControl>
+                                    <Input placeholder="123" {...field} />
+                                </FormControl>
+                                <FormMessage />
+                            </FormItem>
+                        )}
+                    />
+                 </div>
+                 <FormField
+                    control={form.control}
+                    name="otp"
+                    render={({ field }) => (
+                        <FormItem>
+                            <FormLabel>OTP</FormLabel>
+                            <FormDescription>Enter the One-Time-Pin sent to your number.</FormDescription>
+                            <FormControl>
+                                <Input placeholder="******" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                        </FormItem>
+                    )}
+                 />
+
+            </CardContent>
+        </Card>
+
+
+        <DialogFooter>
+          <Button type="submit">Confirm Payment</Button>
+        </DialogFooter>
+       </form>
+    </Form>
+  )
+}
+
 export default function Home() {
   const { t } = useLocalization();
   const [isPatronDialogOpen, setPatronDialogOpen] = useState(false);
   const [isSupporterDialogOpen, setSupporterDialogOpen] = useState(false);
+  const [isPackageDialogOpen, setPackageDialogOpen] = useState(false);
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -972,7 +1207,7 @@ export default function Home() {
                         Fill out the form below to register as a supporter.
                       </DialogDescription>
                     </DialogHeader>
-                    <SupporterForm setOpen={setSupporterDialogOpen} />
+                    <SupporterForm setOpen={setSupporterDialogOpen} setPackageOpen={setPackageDialogOpen} />
                   </DialogContent>
                 </Dialog>
                 
@@ -991,6 +1226,20 @@ export default function Home() {
 
         </div>
       </main>
+
+      <Dialog open={isPackageDialogOpen} onOpenChange={setPackageDialogOpen}>
+        <DialogContent className="max-h-[90vh] overflow-y-auto">
+            <DialogHeader className="text-center items-center">
+                <DialogTitle>Choose Your Package</DialogTitle>
+                <DialogDescription>
+                    Select a supporter package and complete the payment to join.
+                </DialogDescription>
+            </DialogHeader>
+            <PackageForm setOpen={setPackageDialogOpen} />
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
+
+    
