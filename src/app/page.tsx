@@ -1171,7 +1171,7 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
                     <DialogDescription>Here is your official supporter card. Thank you for your support!</DialogDescription>
                 </DialogHeader>
                 <div className="my-4">
-                    <Image src="/supporter-card.png" alt="Supporter Card" width={400} height={250} className="mx-auto rounded-lg shadow-lg" />
+                    <Image src="/card.png" alt="Supporter Card" width={400} height={250} className="mx-auto rounded-lg shadow-lg" />
                 </div>
                 <DialogFooter>
                     <Button onClick={() => setOpen(false)}>Finish</Button>
