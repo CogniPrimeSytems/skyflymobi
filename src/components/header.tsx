@@ -37,13 +37,17 @@ const navLinks = [
     {
         labelKey: 'aboutUs',
         sublinks: [
-            { href: '/history', labelKey: 'clubHistory' },
+            { href: '/history', labelKey: 'clubHistory', description: 'Explore our rich legacy and milestones.' },
+            { href: '/board-of-directors', labelKey: 'boardOfDirectors', description: 'Meet the leaders guiding our club.' },
+            { href: '/management', labelKey: 'management', description: 'The team behind the team.' },
+            { href: '/ambassadors', labelKey: 'ambassadors', description: 'Our representatives across the globe.' },
+            { href: '/royal-ranch', labelKey: 'royalRanch', description: 'Discover our state-of-the-art facilities.' },
         ]
     },
     {
         labelKey: 'fixturesResults',
         sublinks: [
-            { href: '/matches', labelKey: 'matches' }
+            { href: '/matches', labelKey: 'matches', description: 'Check fixtures, results, and live scores.' }
         ]
     },
     { href: '/team', labelKey: 'team' },
@@ -314,10 +318,12 @@ export function Header() {
                         {t(link.labelKey as any)}
                       </NavigationMenuTrigger>
                       <NavigationMenuContent>
-                        <ul className="grid w-[400px] gap-3 p-4 md:w-[200px] lg:w-[250px] ">
+                        <ul className="grid w-[400px] gap-3 p-4 md:w-[250px] lg:w-[300px] ">
                           {link.sublinks.map((sublink) => (
                             <Link key={sublink.href} href={sublink.href} legacyBehavior passHref>
-                                <ListItem title={t(sublink.labelKey as any)} />
+                                <ListItem title={t(sublink.labelKey as any)}>
+                                    {sublink.description}
+                                </ListItem>
                             </Link>
                           ))}
                         </ul>

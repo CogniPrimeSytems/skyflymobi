@@ -13,7 +13,7 @@
     "logout": "Log out",
     "quickLinks": "Quick Links",
     "more": "More",
-    "clubHistory": "Club History",
+    "clubHistory": "History",
     "membership": "Membership",
     "contactUs": "Contact",
     "privacyPolicy": "Privacy Policy",
@@ -39,7 +39,11 @@
     "fromTheSidelines": "From the Sidelines",
     "home": "Home",
     "aboutUs": "About Us",
-    "fixturesResults": "Fixtures/Results"
+    "fixturesResults": "Fixtures/Results",
+    "boardOfDirectors": "Board of Directors",
+    "management": "Management",
+    "ambassadors": "Ambassadors",
+    "royalRanch": "Royal Ranch"
 }
 
     
