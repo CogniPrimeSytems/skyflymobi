@@ -53,6 +53,7 @@ const patronSchema = z.object({
   surname: z.string().min(2, "Surname is required"),
   idType: z.enum(['id', 'passport'], { required_error: 'Please select an ID type' }),
   idNumber: z.string().min(5, "A valid ID or Passport number is required"),
+  country: z.string().optional(),
   dob_year: z.string({ required_error: "Year is required" }),
   dob_month: z.string({ required_error: "Month is required" }),
   dob_day: z.string({ required_error: "Day is required" }),
@@ -61,13 +62,47 @@ const patronSchema = z.object({
   communicationMethods: z.array(z.string()).refine((value) => value.some((item) => item), {
     message: "You have to select at least one communication method.",
   }),
+  whatsappNumber: z.string().optional(),
+  email: z.string().optional(),
+  smsNumber: z.string().optional(),
+  callNumber: z.string().optional(),
   confirmCreation: z.boolean().refine((val) => val === true, {
     message: "You must confirm to proceed with the registration.",
   }),
 }).transform(data => ({
   ...data,
   dob: new Date(`${data.dob_year}-${data.dob_month}-${data.dob_day}`),
-}));
+})).refine(data => {
+    if (data.idType === 'passport') return !!data.country;
+    return true;
+}, {
+    message: "Country is required for passport holders.",
+    path: ['country'],
+}).refine(data => {
+    if (data.communicationMethods.includes('email')) return z.string().email().safeParse(data.email).success;
+    return true;
+}, {
+    message: "A valid email is required.",
+    path: ['email'],
+}).refine(data => {
+    if (data.communicationMethods.includes('whatsapp')) return !!data.whatsappNumber && data.whatsappNumber.length > 5;
+    return true;
+}, {
+    message: "A valid WhatsApp number is required.",
+    path: ['whatsappNumber'],
+}).refine(data => {
+    if (data.communicationMethods.includes('sms')) return !!data.smsNumber && data.smsNumber.length > 5;
+    return true;
+}, {
+    message: "A valid SMS number is required.",
+    path: ['smsNumber'],
+}).refine(data => {
+    if (data.communicationMethods.includes('calls')) return !!data.callNumber && data.callNumber.length > 5;
+    return true;
+}, {
+    message: "A valid number for calls is required.",
+    path: ['callNumber'],
+});
 
 type PatronFormValues = z.infer<typeof patronSchema>;
 
@@ -87,11 +122,19 @@ const PatronForm = ({setOpen}: {setOpen: (open: boolean) => void}) => {
       middleName: '',
       surname: '',
       idNumber: '',
+      country: '',
       message: '',
       communicationMethods: [],
+      whatsappNumber: '',
+      email: '',
+      smsNumber: '',
+      callNumber: '',
       confirmCreation: false,
     },
   });
+
+  const watchedIdType = form.watch('idType');
+  const watchedCommunicationMethods = form.watch('communicationMethods');
 
   const onSubmit = (data: PatronFormValues) => {
     console.log("Patron Registration:", data);
@@ -180,6 +223,34 @@ const PatronForm = ({setOpen}: {setOpen: (open: boolean) => void}) => {
                 </FormItem>
             )}
         />
+        {watchedIdType === 'passport' && (
+            <FormField
+              control={form.control}
+              name="country"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Country</FormLabel>
+                  <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <FormControl>
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select your country" />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                      <SelectItem value="South Africa">South Africa</SelectItem>
+                      <SelectItem value="Mozambique">Mozambique</SelectItem>
+                      <SelectItem value="Botswana">Botswana</SelectItem>
+                      <SelectItem value="Zimbabwe">Zimbabwe</SelectItem>
+                      <SelectItem value="United Kingdom">United Kingdom</SelectItem>
+                      <SelectItem value="United States">United States</SelectItem>
+                      <SelectItem value="Other">Other</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+        )}
         <FormField
           control={form.control}
           name="idNumber"
@@ -251,7 +322,7 @@ const PatronForm = ({setOpen}: {setOpen: (open: boolean) => void}) => {
               )}
             />
           </div>
-          <FormMessage>{form.formState.errors.dob_day?.message || form.formState.errors.dob_month?.message || form.formState.errors.dob_year?.message}</FormMessage>
+          <FormMessage>{form.formState.errors.dob_day?.message || form.formState.errors.dob_month?.message || form.formState.errors.dob_year?.message || form.formState.errors.dob?.message}</FormMessage>
         </FormItem>
         <FormField
             control={form.control}
@@ -300,44 +371,109 @@ const PatronForm = ({setOpen}: {setOpen: (open: boolean) => void}) => {
                   Select all the ways you'd like us to communicate with you.
                 </FormDescription>
               </div>
-              {communicationOptions.map((item) => (
-                <FormField
-                  key={item.id}
-                  control={form.control}
-                  name="communicationMethods"
-                  render={({ field }) => {
-                    return (
-                      <FormItem
-                        key={item.id}
-                        className="flex flex-row items-start space-x-3 space-y-0"
-                      >
-                        <FormControl>
-                          <Checkbox
-                            checked={field.value?.includes(item.id)}
-                            onCheckedChange={(checked) => {
-                              const currentValue = field.value || [];
-                              return checked
-                                ? field.onChange([...currentValue, item.id])
-                                : field.onChange(
-                                    currentValue?.filter(
-                                      (value) => value !== item.id
-                                    )
-                                  );
-                            }}
-                          />
-                        </FormControl>
-                        <FormLabel className="font-normal">
-                          {item.label}
-                        </FormLabel>
-                      </FormItem>
-                    );
-                  }}
-                />
-              ))}
+              <div className="grid grid-cols-2 gap-4">
+                {communicationOptions.map((item) => (
+                  <FormField
+                    key={item.id}
+                    control={form.control}
+                    name="communicationMethods"
+                    render={({ field }) => {
+                      return (
+                        <FormItem
+                          key={item.id}
+                          className="flex flex-row items-start space-x-3 space-y-0"
+                        >
+                          <FormControl>
+                            <Checkbox
+                              checked={field.value?.includes(item.id)}
+                              onCheckedChange={(checked) => {
+                                const currentValue = field.value || [];
+                                return checked
+                                  ? field.onChange([...currentValue, item.id])
+                                  : field.onChange(
+                                      currentValue?.filter(
+                                        (value) => value !== item.id
+                                      )
+                                    );
+                              }}
+                            />
+                          </FormControl>
+                          <FormLabel className="font-normal">
+                            {item.label}
+                          </FormLabel>
+                        </FormItem>
+                      );
+                    }}
+                  />
+                ))}
+              </div>
               <FormMessage />
             </FormItem>
           )}
         />
+        
+        {watchedCommunicationMethods?.includes('whatsapp') && (
+            <FormField
+              control={form.control}
+              name="whatsappNumber"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>WhatsApp Number</FormLabel>
+                  <FormControl>
+                    <Input placeholder="Enter your WhatsApp number" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+        )}
+        {watchedCommunicationMethods?.includes('email') && (
+            <FormField
+              control={form.control}
+              name="email"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Email Address</FormLabel>
+                  <FormControl>
+                    <Input type="email" placeholder="Enter your email address" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+        )}
+        {watchedCommunicationMethods?.includes('sms') && (
+            <FormField
+              control={form.control}
+              name="smsNumber"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>SMS Number</FormLabel>
+                  <FormControl>
+                    <Input placeholder="Enter number for SMS" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+        )}
+        {watchedCommunicationMethods?.includes('calls') && (
+            <FormField
+              control={form.control}
+              name="callNumber"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Call Number</FormLabel>
+                  <FormControl>
+                    <Input placeholder="Enter number for calls" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+        )}
+
+
         <FormField
             control={form.control}
             name="confirmCreation"
@@ -375,11 +511,19 @@ const SupporterForm = ({setOpen}: {setOpen: (open: boolean) => void}) => {
       middleName: '',
       surname: '',
       idNumber: '',
+      country: '',
       message: '',
       communicationMethods: [],
+      whatsappNumber: '',
+      email: '',
+      smsNumber: '',
+      callNumber: '',
       confirmCreation: false,
     },
   });
+
+  const watchedIdType = form.watch('idType');
+  const watchedCommunicationMethods = form.watch('communicationMethods');
 
   const onSubmit = (data: PatronFormValues) => {
     console.log("Supporter Registration:", data);
@@ -468,6 +612,34 @@ const SupporterForm = ({setOpen}: {setOpen: (open: boolean) => void}) => {
                 </FormItem>
             )}
         />
+         {watchedIdType === 'passport' && (
+            <FormField
+              control={form.control}
+              name="country"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Country</FormLabel>
+                  <Select onValueChange={field.onChange} defaultValue={field.value}>
+                    <FormControl>
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select your country" />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                       <SelectItem value="South Africa">South Africa</SelectItem>
+                      <SelectItem value="Mozambique">Mozambique</SelectItem>
+                      <SelectItem value="Botswana">Botswana</SelectItem>
+                      <SelectItem value="Zimbabwe">Zimbabwe</SelectItem>
+                      <SelectItem value="United Kingdom">United Kingdom</SelectItem>
+                      <SelectItem value="United States">United States</SelectItem>
+                      <SelectItem value="Other">Other</SelectItem>
+                    </SelectContent>
+                  </Select>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+        )}
         <FormField
           control={form.control}
           name="idNumber"
@@ -539,7 +711,7 @@ const SupporterForm = ({setOpen}: {setOpen: (open: boolean) => void}) => {
               )}
             />
           </div>
-          <FormMessage>{form.formState.errors.dob_day?.message || form.formState.errors.dob_month?.message || form.formState.errors.dob_year?.message}</FormMessage>
+          <FormMessage>{form.formState.errors.dob_day?.message || form.formState.errors.dob_month?.message || form.formState.errors.dob_year?.message || form.formState.errors.dob?.message}</FormMessage>
         </FormItem>
         <FormField
             control={form.control}
@@ -577,7 +749,7 @@ const SupporterForm = ({setOpen}: {setOpen: (open: boolean) => void}) => {
             </FormItem>
           )}
         />
-        <FormField
+         <FormField
           control={form.control}
           name="communicationMethods"
           render={() => (
@@ -588,44 +760,107 @@ const SupporterForm = ({setOpen}: {setOpen: (open: boolean) => void}) => {
                   Select all the ways you'd like us to communicate with you.
                 </FormDescription>
               </div>
-              {communicationOptions.map((item) => (
-                <FormField
-                  key={item.id}
-                  control={form.control}
-                  name="communicationMethods"
-                  render={({ field }) => {
-                    return (
-                      <FormItem
-                        key={item.id}
-                        className="flex flex-row items-start space-x-3 space-y-0"
-                      >
-                        <FormControl>
-                          <Checkbox
-                            checked={field.value?.includes(item.id)}
-                            onCheckedChange={(checked) => {
-                              const currentValue = field.value || [];
-                              return checked
-                                ? field.onChange([...currentValue, item.id])
-                                : field.onChange(
-                                    currentValue?.filter(
-                                      (value) => value !== item.id
-                                    )
-                                  );
-                            }}
-                          />
-                        </FormControl>
-                        <FormLabel className="font-normal">
-                          {item.label}
-                        </FormLabel>
-                      </FormItem>
-                    );
-                  }}
-                />
-              ))}
+              <div className="grid grid-cols-2 gap-4">
+                {communicationOptions.map((item) => (
+                  <FormField
+                    key={item.id}
+                    control={form.control}
+                    name="communicationMethods"
+                    render={({ field }) => {
+                      return (
+                        <FormItem
+                          key={item.id}
+                          className="flex flex-row items-start space-x-3 space-y-0"
+                        >
+                          <FormControl>
+                            <Checkbox
+                              checked={field.value?.includes(item.id)}
+                              onCheckedChange={(checked) => {
+                                const currentValue = field.value || [];
+                                return checked
+                                  ? field.onChange([...currentValue, item.id])
+                                  : field.onChange(
+                                      currentValue?.filter(
+                                        (value) => value !== item.id
+                                      )
+                                    );
+                              }}
+                            />
+                          </FormControl>
+                          <FormLabel className="font-normal">
+                            {item.label}
+                          </FormLabel>
+                        </FormItem>
+                      );
+                    }}
+                  />
+                ))}
+              </div>
               <FormMessage />
             </FormItem>
           )}
         />
+        
+        {watchedCommunicationMethods?.includes('whatsapp') && (
+            <FormField
+              control={form.control}
+              name="whatsappNumber"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>WhatsApp Number</FormLabel>
+                  <FormControl>
+                    <Input placeholder="Enter your WhatsApp number" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+        )}
+        {watchedCommunicationMethods?.includes('email') && (
+            <FormField
+              control={form.control}
+              name="email"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Email Address</FormLabel>
+                  <FormControl>
+                    <Input type="email" placeholder="Enter your email address" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+        )}
+        {watchedCommunicationMethods?.includes('sms') && (
+            <FormField
+              control={form.control}
+              name="smsNumber"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>SMS Number</FormLabel>
+                  <FormControl>
+                    <Input placeholder="Enter number for SMS" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+        )}
+        {watchedCommunicationMethods?.includes('calls') && (
+            <FormField
+              control={form.control}
+              name="callNumber"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Call Number</FormLabel>
+                  <FormControl>
+                    <Input placeholder="Enter number for calls" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+        )}
         <FormField
             control={form.control}
             name="confirmCreation"
@@ -665,7 +900,7 @@ export default function Home() {
         {/* Hero Section */}
         <section className="relative h-[50vh] min-h-[350px] w-full flex items-center justify-center text-primary-foreground bg-gray-900">
           <Image
-            src="/heroimage.jpg"
+            src="https://placehold.co/1920x980.png"
             alt="Mbabane Highlanders team"
             data-ai-hint="team photo"
             layout="fill"
@@ -760,5 +995,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
