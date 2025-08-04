@@ -1,3 +1,4 @@
+
 'use server';
 /**
  * @fileOverview An AI agent for a moderated fan chat.
@@ -45,6 +46,9 @@ const fanzoneChatFlow = ai.defineFlow(
   },
   async (input) => {
     const { output } = await chatPrompt(input);
-    return output!;
+    if (output === null) {
+        return "I'm sorry, I can't respond to that. Let's keep the discussion about the team.";
+    }
+    return output;
   }
 );
