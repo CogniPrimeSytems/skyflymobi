@@ -1292,6 +1292,36 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
     )
 }
 
+const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boolean) => void}) => {
+    const [isFlipped, setIsFlipped] = useState(false);
+    return (
+        <Dialog open={open} onOpenChange={setOpen}>
+            <DialogContent className="max-w-md w-full bg-transparent border-none shadow-none p-0">
+                 <DialogHeader>
+                    <DialogTitle className="sr-only">Patron Card</DialogTitle>
+                    <DialogDescription className="sr-only">Your digital patron card. Click to flip.</DialogDescription>
+                </DialogHeader>
+                <div className="aspect-[85.6/53.98] w-full [perspective:1000px] cursor-pointer" onClick={() => setIsFlipped(!isFlipped)}>
+                    <div 
+                        className={cn("relative h-full w-full rounded-xl shadow-xl transition-all duration-500 [transform-style:preserve-3d]", isFlipped && "[transform:rotateY(180deg)]")}
+                    >
+                        <div className="absolute inset-0">
+                            <Image src="/1.png" alt="Patron Card Front" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
+                        </div>
+                        <div className="absolute inset-0 h-full w-full rounded-xl [transform:rotateY(180deg)] [backface-visibility:hidden]">
+                           <Image src="/2.png" alt="Patron Card Back" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
+                        </div>
+                    </div>
+                </div>
+                 <div className="text-center mt-2">
+                    <p className="text-sm text-white/70">Click card to flip</p>
+                    <Button onClick={() => setOpen(false)} className="mt-4">Finish</Button>
+                </div>
+            </DialogContent>
+        </Dialog>
+    )
+}
+
 export default function Home() {
   const { t } = useLocalization();
   const [isPatronDialogOpen, setPatronDialogOpen] = useState(false);
@@ -1301,6 +1331,7 @@ export default function Home() {
   const [isPatronPaymentDialogOpen, setPatronPaymentDialogOpen] = useState(false);
   const [isSupporterPaymentDialogOpen, setSupporterPaymentDialogOpen] = useState(false);
   const [isSupporterCardDialogOpen, setSupporterCardDialogOpen] = useState(false);
+  const [isPatronCardDialogOpen, setPatronCardDialogOpen] = useState(false);
   const { toast } = useToast();
 
 
@@ -1325,7 +1356,7 @@ export default function Home() {
             <p className="mt-4 text-lg md:text-xl max-w-2xl mx-auto text-white">
               {t('heroSlogan')}
             </p>
-             <Button asChild size="lg" className="mt-8">
+            <Button asChild size="lg" className="mt-8">
                 <Link href="/news">
                     Read More <Newspaper className="ml-2" />
                 </Link>
@@ -1421,7 +1452,7 @@ export default function Home() {
                 </DialogDescription>
             </DialogHeader>
             <PaymentOptionsForm setOpen={setPatronPaymentDialogOpen} onSuccess={() => {
-                toast({title: "Registration Complete!", description: "Welcome to the family, Patron!"});
+                setPatronCardDialogOpen(true);
             }} />
         </DialogContent>
       </Dialog>
@@ -1450,6 +1481,7 @@ export default function Home() {
        </DialogContent>
      </Dialog>
       <SupporterCardDialog open={isSupporterCardDialogOpen} setOpen={setSupporterCardDialogOpen} />
+      <PatronCardDialog open={isPatronCardDialogOpen} setOpen={setPatronCardDialogOpen} />
     </div>
   );
 }
