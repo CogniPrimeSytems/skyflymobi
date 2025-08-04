@@ -37,21 +37,23 @@ const navLinks = [
     {
         labelKey: 'aboutUs',
         sublinks: [
-            { href: '/', labelKey: 'clubHistory', description: 'Explore our rich legacy and milestones.' },
-            { href: '/', labelKey: 'boardOfDirectors', description: 'Meet the leaders guiding our club.' },
-            { href: '/', labelKey: 'management', description: 'The team behind the team.' },
-            { href: '/', labelKey: 'ambassadors', description: 'Our representatives across the globe.' },
-            { href: '/', labelKey: 'royalRanch', description: 'Discover our state-of-the-art facilities.' },
+            { href: '/history', labelKey: 'clubHistory', description: 'Explore our rich legacy and milestones.' },
+            { href: '/board-of-directors', labelKey: 'boardOfDirectors', description: 'Meet the leaders guiding our club.' },
+            { href: '/management', labelKey: 'management', description: 'The team behind the team.' },
+            { href: '/ambassadors', labelKey: 'ambassadors', description: 'Our representatives across the globe.' },
+            { href: '/royal-ranch', labelKey: 'royalRanch', description: 'Discover our state-of-the-art facilities.' },
+            { href: '/ram-cares', labelKey: 'ramCares', description: 'Our commitment to the community.' },
         ]
     },
-    { href: '/', labelKey: 'gallery' },
-    { href: '/', labelKey: 'ourTeam' },
-    { href: '/', labelKey: 'fixturesResults' },
-    { href: '/', labelKey: 'fanZone' },
-    { href: '/', labelKey: 'shop' },
-    { href: '/', labelKey: 'news' },
-    { href: '/', labelKey: 'contactUs' },
+    { href: '/gallery', labelKey: 'gallery' },
+    { href: '/team', labelKey: 'ourTeam' },
+    { href: '/matches', labelKey: 'fixturesResults' },
+    { href: '/fan-zone', labelKey: 'fanZone' },
+    { href: '/store', labelKey: 'shop' },
+    { href: '/news', labelKey: 'news' },
+    { href: '/contact', labelKey: 'contactUs' },
 ];
+
 
 const UserProfile = () => {
   const { user, loading, logout } = useAuth();
@@ -169,13 +171,13 @@ const Notifications = () => (
 );
 
 const ListItem = React.forwardRef<
-  React.ElementRef<typeof Link>,
-  React.ComponentPropsWithoutRef<typeof Link> & { title: string }
+  React.ElementRef<"a">,
+  React.ComponentPropsWithoutRef<"a"> & { title: string }
 >(({ className, title, children, ...props }, ref) => {
   return (
     <li>
       <NavigationMenuLink asChild>
-        <Link
+        <a
           ref={ref}
           className={cn(
             'block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground',
@@ -187,7 +189,7 @@ const ListItem = React.forwardRef<
           <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
             {children}
           </p>
-        </Link>
+        </a>
       </NavigationMenuLink>
     </li>
   );
@@ -335,9 +337,9 @@ export function Header() {
                       </NavigationMenuContent>
                     </>
                   ) : (
-                    <Link href={link.href!} passHref asChild>
-                      <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), pathname === link.href ? "bg-accent text-accent-foreground" : "")}>
-                         {t(link.labelKey as any)}
+                    <Link href={link.href!} passHref legacyBehavior>
+                      <NavigationMenuLink asChild className={cn(navigationMenuTriggerStyle(), pathname === link.href ? "bg-accent text-accent-foreground" : "")}>
+                         <a>{t(link.labelKey as any)}</a>
                       </NavigationMenuLink>
                     </Link>
                   )}
