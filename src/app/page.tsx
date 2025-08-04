@@ -1070,6 +1070,12 @@ const PaymentOptionsForm = ({setOpen, onSuccess}: {setOpen: (open: boolean) => v
   const { toast } = useToast();
   const form = useForm<PaymentFormValues>({
     resolver: zodResolver(paymentSchema),
+    defaultValues: {
+      mobileNumber: '',
+      cardNumber: '',
+      cardHolderName: '',
+      cvv: '',
+    }
   });
 
   const watchedPaymentMethod = form.watch("paymentMethod");
@@ -1314,7 +1320,7 @@ export default function Home() {
             <p className="mt-4 text-lg md:text-xl max-w-2xl mx-auto text-white">
               {t('heroSlogan')}
             </p>
-             <Button asChild size="lg" className="mt-8">
+            <Button asChild size="lg" className="mt-8">
                 <Link href="/news">
                     Read More <Newspaper className="ml-2" />
                 </Link>
@@ -1375,16 +1381,18 @@ export default function Home() {
                   </DialogContent>
                 </Dialog>
                 
-                 <div className="bg-black/30 backdrop-blur-md border border-primary/50 shadow-lg shadow-primary/20 hover:border-primary hover:shadow-primary/40 transition-all duration-300 rounded-2xl p-4 flex flex-col items-center text-center cursor-pointer">
-                   <Newspaper className="h-12 w-12 text-primary mb-3" />
-                  <h3 className="font-headline text-xl text-primary mb-2">Latest News &amp; Newsletters</h3>
-                   <p className="text-white/80 flex-grow text-sm">Stay informed with the latest club news, match reports, and transfer updates. Sign up for our newsletter to get it all delivered to your inbox.</p>
-                    <Button asChild className="w-full mt-4" variant="outline" size="sm">
-                        <Link href="/news">
+                <Button asChild className="bg-black/30 backdrop-blur-md border border-primary/50 shadow-lg shadow-primary/20 hover:border-primary hover:shadow-primary/40 transition-all duration-300 rounded-2xl p-4 flex flex-col items-center text-center cursor-pointer h-full">
+                    <Link href="/news" className="flex flex-col items-center text-center w-full h-full justify-between">
+                        <div>
+                            <Newspaper className="h-12 w-12 text-primary mb-3" />
+                            <h3 className="font-headline text-xl text-primary mb-2">Latest News &amp; Newsletters</h3>
+                            <p className="text-white/80 flex-grow text-sm">Stay informed with the latest club news, match reports, and transfer updates. Sign up for our newsletter to get it all delivered to your inbox.</p>
+                        </div>
+                        <span className="w-full mt-4 text-sm font-medium h-9 rounded-md px-3 bg-card text-card-foreground hover:bg-card/90 inline-flex items-center justify-center">
                             Read More
-                        </Link>
-                    </Button>
-                </div>
+                        </span>
+                    </Link>
+                </Button>
             </div>
           </section>
 
