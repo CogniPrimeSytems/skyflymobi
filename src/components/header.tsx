@@ -319,23 +319,23 @@ export function Header() {
                       <NavigationMenuContent>
                         <ul className="grid w-[400px] gap-3 p-4 md:w-[250px] lg:w-[300px] ">
                           {link.sublinks.map((sublink) => (
-                             <Link href={sublink.href} key={sublink.href}>
-                               <ListItem
-                                  title={t(sublink.labelKey as any)}
-                                >
-                                  {sublink.description}
-                                </ListItem>
-                              </Link>
+                            <ListItem
+                              key={sublink.href}
+                              href={sublink.href}
+                              title={t(sublink.labelKey as any)}
+                            >
+                              {sublink.description}
+                            </ListItem>
                           ))}
                         </ul>
                       </NavigationMenuContent>
                     </>
                   ) : (
-                    <NavigationMenuLink asChild className={cn(navigationMenuTriggerStyle(), pathname === link.href ? "bg-accent text-accent-foreground" : "")}>
-                       <Link href={link.href!}>
+                    <Link href={link.href!} legacyBehavior passHref>
+                      <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), pathname === link.href ? "bg-accent text-accent-foreground" : "")}>
                         {t(link.labelKey as any)}
-                      </Link>
-                    </NavigationMenuLink>
+                      </NavigationMenuLink>
+                    </Link>
                   )}
                 </NavigationMenuItem>
               ))}
@@ -367,3 +367,5 @@ export function Header() {
     </header>
   );
 }
+
+    
