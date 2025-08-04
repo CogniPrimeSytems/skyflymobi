@@ -895,9 +895,8 @@ const UserDashboard = () => {
                         >
                             <div className="absolute inset-0">
                                 <Image src="/1.png" alt="Supporter Card Front" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
-                                <div className="absolute bottom-4 left-4 text-white">
-                                    <p className="text-sm">Card Holder</p>
-                                    <p className="font-bold text-lg">{user?.displayName || 'Card Holder'}</p>
+                                <div className="absolute bottom-[10%] right-4 text-white text-left">
+                                    <p className="font-bold text-lg">{(user?.displayName || 'Shaun Mkhize').toUpperCase()}</p>
                                 </div>
                             </div>
                             <div className="absolute inset-0 h-full w-full rounded-xl [transform:rotateY(180deg)] [backface-visibility:hidden]">
@@ -944,3 +943,6 @@ export default function DashboardPage() {
 
 
 
+
+
+    
