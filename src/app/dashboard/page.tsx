@@ -56,6 +56,7 @@ import { useAuth } from '@/hooks/use-auth';
 import { Icons } from '@/components/icons';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Skeleton } from '@/components/ui/skeleton';
+import { fanzoneChat, FanzoneChatInput } from '@/ai/flows/fanzone-chat-flow';
 
 const generateSalesData = () => [
   { name: "Jan", total: Math.floor(Math.random() * 5000) + 1000 },
@@ -895,7 +896,7 @@ const UserDashboard = () => {
                         >
                             <div className="absolute inset-0">
                                 <Image src="/1.png" alt="Supporter Card Front" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
-                                <div className="absolute bottom-[10%] right-4 text-white text-left">
+                                <div className="absolute bottom-[10%] right-4 text-primary text-left">
                                     <p className="font-bold text-lg">{(user?.displayName || 'Shaun Mkhize').toUpperCase()}</p>
                                 </div>
                             </div>
@@ -944,5 +945,7 @@ export default function DashboardPage() {
 
 
 
+
+    
 
     
