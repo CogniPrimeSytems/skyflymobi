@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import Image from 'next/image';
@@ -1002,21 +1003,21 @@ const PackageForm = ({setOpen, userType, setPaymentOpen}: {setOpen: (open: boole
                       >
                       <FormItem>
                           <RadioGroupItem value="monthly" id="monthly" className="sr-only" />
-                          <Label htmlFor="monthly" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground [&:has([data-state=checked])]:border-primary [&:has([data-state=checked])]:bg-accent">
+                          <Label htmlFor="monthly" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent [&:has([data-state=checked])]:border-primary [&:has([data-state=checked])]:bg-accent">
                               <h3 className="font-bold">Monthly</h3>
                               <p className="text-sm">R100/pm</p>
                           </Label>
                       </FormItem>
                       <FormItem>
                           <RadioGroupItem value="biannual" id="biannual" className="sr-only" />
-                           <Label htmlFor="biannual" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground [&:has([data-state=checked])]:border-primary [&:has([data-state=checked])]:bg-accent">
+                           <Label htmlFor="biannual" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent [&:has([data-state=checked])]:border-primary [&:has([data-state=checked])]:bg-accent">
                               <h3 className="font-bold">6 Months</h3>
                               <p className="text-sm">R600</p>
                           </Label>
                       </FormItem>
                       <FormItem>
                           <RadioGroupItem value="annual" id="annual" className="sr-only" />
-                           <Label htmlFor="annual" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground [&:has([data-state=checked])]:border-primary [&:has([data-state=checked])]:bg-accent">
+                           <Label htmlFor="annual" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent [&:has([data-state=checked])]:border-primary [&:has([data-state=checked])]:bg-accent">
                               <h3 className="font-bold">Annual</h3>
                               <p className="text-sm">R1200</p>
                           </Label>
@@ -1265,32 +1266,23 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
     const [isFlipped, setIsFlipped] = useState(false);
     return (
         <Dialog open={open} onOpenChange={setOpen}>
-            <DialogContent>
-                <DialogHeader>
-                    <DialogTitle>Welcome to the Family!</DialogTitle>
-                    <DialogDescription>Here is your official supporter card. Thank you for your support!</DialogDescription>
-                </DialogHeader>
-                <div className="my-4 flex flex-col items-center justify-center">
+            <DialogContent className="max-w-md w-full bg-transparent border-none shadow-none p-0">
+                <div className="aspect-[85.6/53.98] w-full [perspective:1000px] cursor-pointer" onClick={() => setIsFlipped(!isFlipped)}>
                     <div 
-                        className="group h-52 w-80 [perspective:1000px] cursor-pointer"
-                        onClick={() => setIsFlipped(!isFlipped)}
+                        className={cn("relative h-full w-full rounded-xl shadow-xl transition-all duration-500 [transform-style:preserve-3d]", isFlipped && "[transform:rotateY(180deg)]")}
                     >
-                        <div 
-                            className={cn("relative h-full w-full rounded-xl shadow-xl transition-all duration-500 [transform-style:preserve-3d]", isFlipped && "[transform:rotateY(180deg)]")}
-                        >
-                            <div className="absolute inset-0">
-                                <Image src="/1.png" alt="Supporter Card Front" width={320} height={208} className="h-full w-full rounded-xl object-cover shadow-xl" />
-                            </div>
-                            <div className="absolute inset-0 h-full w-full rounded-xl [transform:rotateY(180deg)] [backface-visibility:hidden]">
-                               <Image src="/2.png" alt="Supporter Card Back" width={320} height={208} className="h-full w-full rounded-xl object-cover shadow-xl" />
-                            </div>
+                        <div className="absolute inset-0">
+                            <Image src="/1.png" alt="Supporter Card Front" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
+                        </div>
+                        <div className="absolute inset-0 h-full w-full rounded-xl [transform:rotateY(180deg)] [backface-visibility:hidden]">
+                           <Image src="/2.png" alt="Supporter Card Back" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
                         </div>
                     </div>
-                    <p className="mt-4 text-sm text-muted-foreground">Click card to flip</p>
                 </div>
-                <DialogFooter>
-                    <Button onClick={() => setOpen(false)}>Finish</Button>
-                </DialogFooter>
+                 <div className="text-center mt-2">
+                    <p className="text-sm text-white/70">Click card to flip</p>
+                    <Button onClick={() => setOpen(false)} className="mt-4">Finish</Button>
+                </div>
             </DialogContent>
         </Dialog>
     )
