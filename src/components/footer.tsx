@@ -89,10 +89,10 @@ export function Footer() {
         <div className="mt-8 pt-8 border-t flex flex-col sm:flex-row justify-between items-center">
           <p className="text-sm text-muted-foreground text-center sm:text-left">&copy; {new Date().getFullYear()} Mbabane Highlanders AM FC. {t('allRightsReserved')}</p>
           <div className="flex gap-4 mt-4 sm:mt-0">
-            <Link href="#" aria-label="Twitter"><Twitter className="h-5 w-5 hover:text-primary transition-colors" /></Link>
-            <Link href="#" aria-label="Facebook"><Facebook className="h-5 w-5 hover:text-primary transition-colors" /></Link>
-            <Link href="#" aria-label="Instagram"><Instagram className="h-5 w-5 hover:text-primary transition-colors" /></Link>
-            <Link href="#" aria-label="YouTube"><Youtube className="h-5 w-5 hover:text-primary transition-colors" /></Link>
+            <a href="#" aria-label="Twitter"><Twitter className="h-5 w-5 hover:text-primary transition-colors" /></a>
+            <a href="#" aria-label="Facebook"><Facebook className="h-5 w-5 hover:text-primary transition-colors" /></a>
+            <a href="#" aria-label="Instagram"><Instagram className="h-5 w-5 hover:text-primary transition-colors" /></a>
+            <a href="#" aria-label="YouTube"><Youtube className="h-5 w-5 hover:text-primary transition-colors" /></a>
           </div>
         </div>
       </div>
