@@ -1040,6 +1040,9 @@ const PackageForm = ({setOpen, userType, setPaymentOpen}: {setOpen: (open: boole
 const paymentSchema = z.object({
   paymentMethod: z.enum(['bank', 'momo', 'emali', 'instacash'], { required_error: 'Please select a payment method.' }),
   mobileNumber: z.string().optional(),
+  cardNumber: z.string().optional(),
+  cardHolderName: z.string().optional(),
+  cvv: z.string().optional(),
 }).refine(data => {
     if ((data.paymentMethod === 'momo' || data.paymentMethod === 'emali' || data.paymentMethod === 'instacash')) {
         return z.string().min(6).safeParse(data.mobileNumber).success;
@@ -1048,6 +1051,16 @@ const paymentSchema = z.object({
 }, {
     message: "A valid mobile number is required.",
     path: ["mobileNumber"],
+}).refine(data => {
+    if (data.paymentMethod === 'bank') {
+        return z.string().min(16, 'Card number must be 16 digits').max(16).safeParse(data.cardNumber).success &&
+               z.string().min(2, 'Card holder name is required').safeParse(data.cardHolderName).success &&
+               z.string().min(3, 'CVV must be 3 digits').max(3).safeParse(data.cvv).success;
+    }
+    return true;
+}, {
+    message: "Please fill in all card details.",
+    path: ["cardNumber"], // You can associate the error with one field
 });
 
 
@@ -1092,7 +1105,7 @@ const PaymentOptionsForm = ({setOpen, onSuccess}: {setOpen: (open: boolean) => v
                                 <RadioGroupItem value="bank" id="bank" className="sr-only" />
                                 <Label htmlFor="bank" className="flex flex-col items-center justify-center rounded-md border-2 border-muted p-4 hover:bg-accent [&:has([data-state=checked])]:border-primary h-28">
                                     <Landmark className="h-8 w-8 mb-2" />
-                                    <h3 className="font-bold">Bank</h3>
+                                    <h3 className="font-bold">Bank Card</h3>
                                 </Label>
                             </FormItem>
                             <FormItem>
@@ -1126,15 +1139,49 @@ const PaymentOptionsForm = ({setOpen, onSuccess}: {setOpen: (open: boolean) => v
         {watchedPaymentMethod === 'bank' && (
             <Card>
                 <CardHeader>
-                    <CardTitle>Bank Transfer Details</CardTitle>
-                    <CardDescription>Use the details below to make a payment from your bank.</CardDescription>
+                    <CardTitle>Bank Card Details</CardTitle>
+                    <CardDescription>Enter your card details to make a payment.</CardDescription>
                 </CardHeader>
-                <CardContent className="space-y-2 text-sm">
-                    <div className="flex justify-between"><span>Account Name:</span> <span className="font-mono">Mbabane Highlanders</span></div>
-                    <div className="flex justify-between"><span>Account Number:</span> <span className="font-mono">123456789</span></div>
-                    <div className="flex justify-between"><span>Bank:</span> <span className="font-mono">Standard Bank</span></div>
-                    <div className="flex justify-between"><span>Branch Code:</span> <span className="font-mono">663355</span></div>
-                    <div className="flex justify-between"><span>Reference:</span> <span className="font-mono">YourName123</span></div>
+                <CardContent className="space-y-4">
+                     <FormField
+                        control={form.control}
+                        name="cardHolderName"
+                        render={({ field }) => (
+                            <FormItem>
+                            <FormLabel>Card Holder Name</FormLabel>
+                            <FormControl>
+                                <Input placeholder="John Doe" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                            </FormItem>
+                        )}
+                    />
+                     <FormField
+                        control={form.control}
+                        name="cardNumber"
+                        render={({ field }) => (
+                            <FormItem>
+                            <FormLabel>Card Number</FormLabel>
+                            <FormControl>
+                                <Input placeholder="0000 0000 0000 0000" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                            </FormItem>
+                        )}
+                    />
+                    <FormField
+                        control={form.control}
+                        name="cvv"
+                        render={({ field }) => (
+                            <FormItem>
+                            <FormLabel>CVV</FormLabel>
+                            <FormControl>
+                                <Input placeholder="123" {...field} />
+                            </FormControl>
+                            <FormMessage />
+                            </FormItem>
+                        )}
+                    />
                 </CardContent>
             </Card>
         )}
@@ -1150,7 +1197,7 @@ const PaymentOptionsForm = ({setOpen, onSuccess}: {setOpen: (open: boolean) => v
                         <div className="flex items-center">
                             <span className="p-2 bg-muted rounded-l-md border border-r-0">+268</span>
                             <FormControl>
-                                <Input type="tel" placeholder="Enter your mobile number" {...field} />
+                                <Input type="tel" placeholder="Enter your mobile number" {...field} className="rounded-l-none"/>
                             </FormControl>
                         </div>
                         <FormDescription>
@@ -1165,7 +1212,7 @@ const PaymentOptionsForm = ({setOpen, onSuccess}: {setOpen: (open: boolean) => v
 
         <DialogFooter>
           <Button type="submit" disabled={!watchedPaymentMethod}>
-            {watchedPaymentMethod === 'bank' ? 'Confirm Payment Made' : 'Proceed'}
+            Proceed
           </Button>
         </DialogFooter>
        </form>
@@ -1178,7 +1225,7 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
     return (
         <Dialog open={open} onOpenChange={setOpen}>
             <DialogContent className="max-w-md w-full bg-transparent border-none shadow-none p-0">
-                 <DialogHeader>
+                <DialogHeader>
                     <DialogTitle className="sr-only">Supporter Card</DialogTitle>
                     <DialogDescription className="sr-only">Your digital supporter card. Click to flip.</DialogDescription>
                 </DialogHeader>
@@ -1208,7 +1255,7 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
     return (
         <Dialog open={open} onOpenChange={setOpen}>
             <DialogContent className="max-w-md w-full bg-transparent border-none shadow-none p-0">
-                 <DialogHeader>
+                <DialogHeader>
                     <DialogTitle className="sr-only">Patron Card</DialogTitle>
                     <DialogDescription className="sr-only">Your digital patron card. Click to flip.</DialogDescription>
                 </DialogHeader>
@@ -1267,7 +1314,7 @@ export default function Home() {
             <p className="mt-4 text-lg md:text-xl max-w-2xl mx-auto text-white">
               {t('heroSlogan')}
             </p>
-            <Button asChild size="lg" className="mt-8">
+             <Button asChild size="lg" className="mt-8">
                 <Link href="/news">
                     Read More <Newspaper className="ml-2" />
                 </Link>
