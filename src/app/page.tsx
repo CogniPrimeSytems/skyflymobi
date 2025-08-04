@@ -1002,21 +1002,21 @@ const PackageForm = ({setOpen, userType, setPaymentOpen}: {setOpen: (open: boole
                       >
                       <FormItem>
                           <RadioGroupItem value="monthly" id="monthly" className="sr-only" />
-                          <Label htmlFor="monthly" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent [&:has([data-state=checked])]:border-primary">
+                          <Label htmlFor="monthly" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground [&:has([data-state=checked])]:border-primary [&:has([data-state=checked])]:bg-accent">
                               <h3 className="font-bold">Monthly</h3>
                               <p className="text-sm">R100/pm</p>
                           </Label>
                       </FormItem>
                       <FormItem>
                           <RadioGroupItem value="biannual" id="biannual" className="sr-only" />
-                           <Label htmlFor="biannual" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent [&:has([data-state=checked])]:border-primary">
+                           <Label htmlFor="biannual" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground [&:has([data-state=checked])]:border-primary [&:has([data-state=checked])]:bg-accent">
                               <h3 className="font-bold">6 Months</h3>
                               <p className="text-sm">R600</p>
                           </Label>
                       </FormItem>
                       <FormItem>
                           <RadioGroupItem value="annual" id="annual" className="sr-only" />
-                           <Label htmlFor="annual" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent [&:has([data-state=checked])]:border-primary">
+                           <Label htmlFor="annual" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground [&:has([data-state=checked])]:border-primary [&:has([data-state=checked])]:bg-accent">
                               <h3 className="font-bold">Annual</h3>
                               <p className="text-sm">R1200</p>
                           </Label>
@@ -1108,28 +1108,28 @@ const PaymentOptionsForm = ({setOpen, onSuccess}: {setOpen: (open: boolean) => v
                         >
                             <FormItem>
                                 <RadioGroupItem value="bank" id="bank" className="sr-only" />
-                                <Label htmlFor="bank" className="flex flex-col items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent [&:has([data-state=checked])]:border-primary h-28">
+                                <Label htmlFor="bank" className="flex flex-col items-center justify-center rounded-md border-2 border-muted p-4 hover:bg-accent [&:has([data-state=checked])]:border-primary [&:has([data-state=checked])]:bg-accent h-28">
                                     <Landmark className="h-8 w-8 mb-2" />
                                     <h3 className="font-bold">Bank</h3>
                                 </Label>
                             </FormItem>
                             <FormItem>
                                 <RadioGroupItem value="momo" id="momo" className="sr-only" />
-                                <Label htmlFor="momo" className="flex flex-col items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent [&:has([data-state=checked])]:border-primary h-28">
+                                <Label htmlFor="momo" className="flex flex-col items-center justify-center rounded-md border-2 border-muted p-4 hover:bg-accent [&:has([data-state=checked])]:border-primary [&:has([data-state=checked])]:bg-accent h-28">
                                     <Smartphone className="h-8 w-8 mb-2" />
                                     <h3 className="font-bold">MTN MoMo</h3>
                                 </Label>
                             </FormItem>
                             <FormItem>
                                 <RadioGroupItem value="emali" id="emali" className="sr-only" />
-                                <Label htmlFor="emali" className="flex flex-col items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent [&:has([data-state=checked])]:border-primary h-28">
+                                <Label htmlFor="emali" className="flex flex-col items-center justify-center rounded-md border-2 border-muted p-4 hover:bg-accent [&:has([data-state=checked])]:border-primary [&:has([data-state=checked])]:bg-accent h-28">
                                     <Banknote className="h-8 w-8 mb-2" />
                                     <h3 className="font-bold">E-Mali</h3>
                                 </Label>
                             </FormItem>
                             <FormItem>
                                 <RadioGroupItem value="instacash" id="instacash" className="sr-only" />
-                                <Label htmlFor="instacash" className="flex flex-col items-center justify-center rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent [&:has([data-state=checked])]:border-primary h-28">
+                                <Label htmlFor="instacash" className="flex flex-col items-center justify-center rounded-md border-2 border-muted p-4 hover:bg-accent [&:has([data-state=checked])]:border-primary [&:has([data-state=checked])]:bg-accent h-28">
                                     <CreditCard className="h-8 w-8 mb-2" />
                                     <h3 className="font-bold">Instacash</h3>
                                 </Label>
