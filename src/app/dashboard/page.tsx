@@ -1,9 +1,10 @@
 
+
 'use client';
 
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Activity, CreditCard, DollarSign, Users, PlusCircle, BarChart2, TrendingUp, TrendingDown, Minus, MoreVertical, CheckCircle, XCircle, AlertCircle } from 'lucide-react';
+import { Activity, CreditCard, DollarSign, Users, PlusCircle, BarChart2, TrendingUp, TrendingDown, Minus, MoreVertical, CheckCircle, XCircle, AlertCircle, User, Edit, Star, Shield } from 'lucide-react';
 import {
   Table,
   TableBody,
@@ -52,6 +53,8 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn } from '@/lib/utils';
+import { useAuth } from '@/hooks/use-auth';
+import { Icons } from '@/components/icons';
 
 const generateSalesData = () => [
   { name: "Jan", total: Math.floor(Math.random() * 5000) + 1000 },
@@ -77,7 +80,7 @@ const recentSales = [
 ]
 
 
-export default function DashboardPage() {
+const AdminDashboard = () => {
   const [news, setNews] = useState(initialNews);
   const [matches, setMatches] = useState(initialMatches);
   const [players, setPlayers] = useState(initialPlayers);
@@ -215,9 +218,9 @@ export default function DashboardPage() {
   }
   
   return (
-    <div className="flex-1 space-y-4 p-4 sm:p-8 pt-6">
+    <>
         <div className="flex items-center justify-between space-y-2">
-          <h2 className="text-3xl font-bold tracking-tight">Dashboard</h2>
+          <h2 className="text-3xl font-bold tracking-tight">Admin Dashboard</h2>
         </div>
 
         <Tabs defaultValue="overview" className="space-y-4">
@@ -712,7 +715,88 @@ export default function DashboardPage() {
             </Card>
           </TabsContent>
         </Tabs>
-    </div>
-  );
+    </>
+  )
 }
+
+const UserDashboard = () => {
+    const { user } = useAuth();
+    const [isFlipped, setIsFlipped] = useState(false);
+
+    return (
+        <div>
+            <div className="flex items-center justify-between space-y-2 mb-4">
+                <h2 className="text-3xl font-bold tracking-tight">Welcome, {user?.displayName || 'User'}!</h2>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div className="md:col-span-2">
+                    <Card>
+                        <CardHeader>
+                            <CardTitle>My Membership</CardTitle>
+                        </CardHeader>
+                        <CardContent className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <Button variant="outline" size="lg" className="h-auto py-4 flex flex-col gap-2">
+                                <Edit className="h-6 w-6"/>
+                                <span>Edit Profile</span>
+                            </Button>
+                            <Button variant="outline" size="lg" className="h-auto py-4 flex flex-col gap-2">
+                                <Star className="h-6 w-6"/>
+                                <span>View Benefits</span>
+                            </Button>
+                             <Button variant="outline" size="lg" className="h-auto py-4 flex flex-col gap-2">
+                                <Shield className="h-6 w-6"/>
+                                <span>Membership Details</span>
+                            </Button>
+                            <Button variant="outline" size="lg" className="h-auto py-4 flex flex-col gap-2">
+                                <CreditCard className="h-6 w-6"/>
+                                <span>Payment History</span>
+                            </Button>
+                        </CardContent>
+                    </Card>
+                </div>
+                 <div className="w-full">
+                    <h3 className="text-xl font-bold tracking-tight mb-2">My Digital Card</h3>
+                    <div className="aspect-[85.6/53.98] w-full [perspective:1000px] cursor-pointer" onClick={() => setIsFlipped(!isFlipped)}>
+                        <div 
+                            className={cn("relative h-full w-full rounded-xl shadow-xl transition-all duration-500 [transform-style:preserve-3d]", isFlipped && "[transform:rotateY(180deg)]")}
+                        >
+                            <div className="absolute inset-0">
+                                <Image src="/1.png" alt="Supporter Card Front" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
+                            </div>
+                            <div className="absolute inset-0 h-full w-full rounded-xl [transform:rotateY(180deg)] [backface-visibility:hidden]">
+                               <Image src="/2.png" alt="Supporter Card Back" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
+                            </div>
+                        </div>
+                    </div>
+                     <p className="text-center text-sm text-muted-foreground mt-2">Click card to flip</p>
+                </div>
+            </div>
+        </div>
+    )
+}
+
+export default function DashboardPage() {
+    const { user, loading } = useAuth();
+
+    if (loading) {
+        return (
+            <div className="flex-1 space-y-4 p-4 sm:p-8 pt-6">
+                <div className="flex items-center justify-between space-y-2">
+                    <h2 className="text-3xl font-bold tracking-tight">Dashboard</h2>
+                </div>
+                 <p>Loading...</p>
+            </div>
+        );
+    }
+  
+    const isAdmin = user?.email === 'admin@example.com';
+  
+    return (
+        <div className="flex-1 space-y-4 p-4 sm:p-8 pt-6">
+            {isAdmin ? <AdminDashboard /> : <UserDashboard />}
+        </div>
+    );
+}
+    
+
     
