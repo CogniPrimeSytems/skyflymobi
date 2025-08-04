@@ -19,24 +19,23 @@ import type { User } from "firebase/auth";
 // } from "firebase/auth";
 // import { auth } from "@/lib/firebase";
 
-// Mock user for development
-const mockUser: User = {
-  uid: 'mock-user-id',
-  email: 'admin@example.com',
-  displayName: 'Admin User',
+// Helper to create a mock user
+const createMockUser = (email: string): User => ({
+  uid: `mock-user-id-${email}`,
+  email: email,
+  displayName: email.split('@')[0],
   photoURL: 'https://placehold.co/100x100.png',
   emailVerified: true,
   isAnonymous: false,
   metadata: {},
   providerData: [],
-  // Add other required User properties with mock values
   providerId: 'password',
   tenantId: null,
   refreshToken: 'mock-refresh-token',
   delete: async () => {},
-  getIdToken: async () => 'mock-id-token',
+  getIdToken: async () => `mock-id-token-for-${email}`,
   getIdTokenResult: async () => ({
-    token: 'mock-id-token',
+    token: `mock-id-token-for-${email}`,
     expirationTime: '',
     authTime: '',
     issuedAtTime: '',
@@ -46,7 +45,7 @@ const mockUser: User = {
   }),
   reload: async () => {},
   toJSON: () => ({}),
-};
+});
 
 
 interface AuthContextType {
@@ -84,22 +83,25 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const signUpWithEmail = async (email: string, pass: string) => {
     console.log("Mock sign up with:", email);
-    localStorage.setItem('user', JSON.stringify(mockUser));
-    setUser(mockUser);
+    const newUser = createMockUser(email);
+    localStorage.setItem('user', JSON.stringify(newUser));
+    setUser(newUser);
     return Promise.resolve();
   };
 
   const signInWithEmail = async (email: string, pass: string) => {
      console.log("Mock sign in with:", email);
-    localStorage.setItem('user', JSON.stringify(mockUser));
-    setUser(mockUser);
+    const newUser = createMockUser(email);
+    localStorage.setItem('user', JSON.stringify(newUser));
+    setUser(newUser);
     return Promise.resolve();
   };
   
   const signInWithGoogle = async () => {
     console.log("Mock sign in with Google");
-    localStorage.setItem('user', JSON.stringify(mockUser));
-    setUser(mockUser);
+    const newUser = createMockUser('google.user@example.com');
+    localStorage.setItem('user', JSON.stringify(newUser));
+    setUser(newUser);
     return Promise.resolve();
   };
 
