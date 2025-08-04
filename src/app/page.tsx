@@ -1400,19 +1400,17 @@ export default function Home() {
 
         </div>
       </main>
-
-       <Dialog open={isPatronPackageDialogOpen} onOpenChange={setPatronPackageDialogOpen}>
-        <DialogContent className="max-h-[90vh] overflow-y-auto">
-            <DialogHeader className="text-center items-center">
-                <DialogTitle>Choose Your Patronage Package</DialogTitle>
-                <DialogDescription>
-                    Select a subscription and complete the payment to join.
-                </DialogDescription>
-            </DialogHeader>
-            <PackageForm setOpen={setPatronPackageDialogOpen} userType="Patron" setPaymentOpen={setPatronPaymentDialogOpen} />
-        </DialogContent>
-      </Dialog>
-      
+      <Dialog open={isPatronPackageDialogOpen} onOpenChange={setPatronPackageDialogOpen}>
+       <DialogContent className="max-h-[90vh] overflow-y-auto">
+           <DialogHeader className="text-center items-center">
+               <DialogTitle>Choose Your Patronage Package</DialogTitle>
+               <DialogDescription>
+                   Select a subscription and complete the payment to join.
+               </DialogDescription>
+           </DialogHeader>
+           <PackageForm setOpen={setPatronPackageDialogOpen} userType="Patron" setPaymentOpen={setPatronPaymentDialogOpen} />
+       </DialogContent>
+     </Dialog>
       <Dialog open={isPatronPaymentDialogOpen} onOpenChange={setPatronPaymentDialogOpen}>
         <DialogContent className="max-h-[90vh] overflow-y-auto">
             <DialogHeader className="text-center items-center">
@@ -1426,7 +1424,6 @@ export default function Home() {
             }} />
         </DialogContent>
       </Dialog>
-
       <Dialog open={isSupporterPackageDialogOpen} onOpenChange={setSupporterPackageDialogOpen}>
         <DialogContent className="max-h-[90vh] overflow-y-auto">
             <DialogHeader className="text-center items-center">
@@ -1438,23 +1435,20 @@ export default function Home() {
             <PackageForm setOpen={setSupporterPackageDialogOpen} userType="Supporter" setPaymentOpen={setSupporterPaymentDialogOpen} />
         </DialogContent>
       </Dialog>
-
-       <Dialog open={isSupporterPaymentDialogOpen} onOpenChange={setSupporterPaymentDialogOpen}>
-        <DialogContent className="max-h-[90vh] overflow-y-auto">
-            <DialogHeader className="text-center items-center">
-                <DialogTitle>Select Payment Method</DialogTitle>
-                <DialogDescription>
-                    Choose your preferred payment option to continue.
-                </DialogDescription>
-            </DialogHeader>
-            <PaymentOptionsForm setOpen={setSupporterPaymentDialogOpen} onSuccess={() => {
-                setSupporterCardDialogOpen(true);
-            }} />
-        </DialogContent>
-      </Dialog>
-
+      <Dialog open={isSupporterPaymentDialogOpen} onOpenChange={setSupporterPaymentDialogOpen}>
+       <DialogContent className="max-h-[90vh] overflow-y-auto">
+           <DialogHeader className="text-center items-center">
+               <DialogTitle>Select Payment Method</DialogTitle>
+               <DialogDescription>
+                   Choose your preferred payment option to continue.
+               </DialogDescription>
+           </DialogHeader>
+           <PaymentOptionsForm setOpen={setSupporterPaymentDialogOpen} onSuccess={() => {
+               setSupporterCardDialogOpen(true);
+           }} />
+       </DialogContent>
+     </Dialog>
       <SupporterCardDialog open={isSupporterCardDialogOpen} setOpen={setSupporterCardDialogOpen} />
-
     </div>
   );
 }

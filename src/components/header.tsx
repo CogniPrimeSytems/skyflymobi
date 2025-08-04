@@ -156,7 +156,8 @@ const Notifications = () => (
       <DropdownMenuItem asChild>
         <Link
           href="#"
-          className="flex items-center justify-center text-sm text-primary">
+          className="flex items-center justify-center text-sm text-primary"
+          >
           View all notifications <ArrowRight className="ml-2 h-4 w-4" />
         </Link>
       </DropdownMenuItem>
@@ -165,14 +166,13 @@ const Notifications = () => (
 );
 
 const ListItem = React.forwardRef<
-  React.ElementRef<'a'>,
+  React.ElementRef<typeof Link>,
   React.ComponentPropsWithoutRef<typeof Link> & { title: string }
->(({ className, title, children, href, ...props }, ref) => {
+>(({ className, title, children, ...props }, ref) => {
   return (
     <li>
       <NavigationMenuLink asChild>
         <Link
-          href={href!}
           ref={ref as any}
           className={cn(
             'block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground',
@@ -332,7 +332,7 @@ export function Header() {
                       </NavigationMenuContent>
                     </>
                   ) : (
-                    <Link href={link.href!} legacyBehavior passHref>
+                    <Link href={link.href!} passHref legacyBehavior>
                       <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), pathname === link.href ? "bg-accent text-accent-foreground" : "")}>
                          {t(link.labelKey as any)}
                       </NavigationMenuLink>
