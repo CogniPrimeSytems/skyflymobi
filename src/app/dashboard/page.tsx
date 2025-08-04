@@ -727,9 +727,6 @@ const UserDashboard = () => {
     // User profile state
     const [nickname, setNickname] = useState('');
     const [profilePic, setProfilePic] = useState<string | null>(user?.photoURL || null);
-    
-    const [balance, setBalance] = useState(1234.56);
-    const [isBalanceVisible, setIsBalanceVisible] = useState(true);
 
     const paymentHistory = [
       {id: 1, date: "2024-05-01", amount: "R100.00", description: "Monthly Subscription", status: "Paid"},
@@ -898,16 +895,9 @@ const UserDashboard = () => {
                         >
                             <div className="absolute inset-0">
                                 <Image src="/1.png" alt="Supporter Card Front" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
-                                <div className="absolute bottom-4 right-4 text-white">
-                                    <div className="flex items-center gap-2">
-                                        <span className="text-lg font-bold">
-                                            {isBalanceVisible ? `R ${balance.toFixed(2)}` : 'R ****.**'}
-                                        </span>
-                                        <Button variant="ghost" size="icon" className="h-6 w-6 text-white hover:bg-white/20 hover:text-white" onClick={(e) => { e.stopPropagation(); setIsBalanceVisible(!isBalanceVisible)}}>
-                                            {isBalanceVisible ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                                        </Button>
-                                    </div>
-                                    <p className="text-xs text-right">Card Balance</p>
+                                <div className="absolute bottom-4 left-4 text-white">
+                                    <p className="text-sm">Card Holder</p>
+                                    <p className="font-bold text-lg">{user?.displayName || 'Card Holder'}</p>
                                 </div>
                             </div>
                             <div className="absolute inset-0 h-full w-full rounded-xl [transform:rotateY(180deg)] [backface-visibility:hidden]">
@@ -951,5 +941,6 @@ export default function DashboardPage() {
     
 
     
+
 
 
