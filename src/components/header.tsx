@@ -3,7 +3,7 @@
 
 import Link from 'next/link';
 import React, { useState, useEffect } from 'react';
-import { Menu, Search, X, Globe, Bell, LogOut, LayoutDashboard, ArrowRight, Newspaper, Ticket, Gallery, Team } from 'lucide-react';
+import { Menu, Search, X, Globe, Bell, LogOut, LayoutDashboard, ArrowRight, Newspaper, Ticket, Gallery } from 'lucide-react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Icons } from './icons';
@@ -344,8 +344,8 @@ export function Header() {
                     </>
                   ) : (
                     <Link href={link.href!} passHref>
-                      <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), pathname === link.href ? "bg-accent text-accent-foreground" : "")}>
-                         {t(link.labelKey as any)}
+                      <NavigationMenuLink asChild className={cn(navigationMenuTriggerStyle(), pathname === link.href ? "bg-accent text-accent-foreground" : "")}>
+                         <a>{t(link.labelKey as any)}</a>
                       </NavigationMenuLink>
                     </Link>
                   )}
