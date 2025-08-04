@@ -961,7 +961,7 @@ const packageSchema = z.object({
 
 type PackageFormValues = z.infer<typeof packageSchema>;
 
-const PackageForm = ({setOpen, userType}: {setOpen: (open: boolean) => void, userType: 'Patron' | 'Supporter'}) => {
+const PackageForm = ({setOpen, userType, setCardOpen}: {setOpen: (open: boolean) => void, userType: 'Patron' | 'Supporter', setCardOpen?: (open: boolean) => void}) => {
   const { toast } = useToast();
   const form = useForm<PackageFormValues>({
     resolver: zodResolver(packageSchema),
@@ -976,6 +976,9 @@ const PackageForm = ({setOpen, userType}: {setOpen: (open: boolean) => void, use
     });
     form.reset();
     setOpen(false);
+    if(userType === 'Supporter' && setCardOpen) {
+      setCardOpen(true);
+    }
   };
 
   return (
@@ -1029,12 +1032,32 @@ const PackageForm = ({setOpen, userType}: {setOpen: (open: boolean) => void, use
   )
 }
 
+const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boolean) => void}) => {
+    return (
+        <Dialog open={open} onOpenChange={setOpen}>
+            <DialogContent>
+                <DialogHeader>
+                    <DialogTitle>Welcome to the Family!</DialogTitle>
+                    <DialogDescription>Here is your official supporter card. Thank you for your support!</DialogDescription>
+                </DialogHeader>
+                <div className="my-4">
+                    <Image src="/supporter-card.png" alt="Supporter Card" width={400} height={250} className="mx-auto rounded-lg shadow-lg" />
+                </div>
+                <DialogFooter>
+                    <Button onClick={() => setOpen(false)}>Finish</Button>
+                </DialogFooter>
+            </DialogContent>
+        </Dialog>
+    )
+}
+
 export default function Home() {
   const { t } = useLocalization();
   const [isPatronDialogOpen, setPatronDialogOpen] = useState(false);
   const [isSupporterDialogOpen, setSupporterDialogOpen] = useState(false);
   const [isPatronPackageDialogOpen, setPatronPackageDialogOpen] = useState(false);
   const [isSupporterPackageDialogOpen, setSupporterPackageDialogOpen] = useState(false);
+  const [isSupporterCardDialogOpen, setSupporterCardDialogOpen] = useState(false);
 
 
   return (
@@ -1155,9 +1178,15 @@ export default function Home() {
                     Select a subscription and complete the payment to join.
                 </DialogDescription>
             </DialogHeader>
-            <PackageForm setOpen={setSupporterPackageDialogOpen} userType="Supporter" />
+            <PackageForm setOpen={setSupporterPackageDialogOpen} userType="Supporter" setCardOpen={setSupporterCardDialogOpen} />
         </DialogContent>
       </Dialog>
+
+      <SupporterCardDialog open={isSupporterCardDialogOpen} setOpen={setSupporterCardDialogOpen} />
+
     </div>
   );
 }
+
+
+    
