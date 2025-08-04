@@ -3,7 +3,7 @@
 
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Activity, CreditCard, DollarSign, Users, PlusCircle, BarChart2, TrendingUp, TrendingDown, Minus, MoreVertical, CheckCircle, XCircle, AlertCircle, User, Edit, Star, Shield, BadgeCheck, Calendar, FileText, Eye, EyeOff } from 'lucide-react';
+import { Activity, CreditCard, DollarSign, Users, PlusCircle, BarChart2, TrendingUp, TrendingDown, Minus, MoreVertical, CheckCircle, XCircle, AlertCircle, User, Edit, Star, Shield, BadgeCheck, Calendar, FileText, Eye, EyeOff, Send, Bot, MessageSquare } from 'lucide-react';
 import {
   Table,
   TableBody,
@@ -18,7 +18,7 @@ import { news as initialNews, matches as initialMatches, players as initialPlaye
 import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis, Tooltip } from 'recharts';
 import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, FormEvent } from 'react';
 import {
   Dialog,
   DialogContent,
@@ -54,6 +54,9 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/hooks/use-auth';
 import { Icons } from '@/components/icons';
+import { fanzoneChat, FanzoneChatInput } from '@/ai/flows/fanzone-chat-flow';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Skeleton } from '@/components/ui/skeleton';
 
 const generateSalesData = () => [
   { name: "Jan", total: Math.floor(Math.random() * 5000) + 1000 },
@@ -718,6 +721,100 @@ const AdminDashboard = () => {
   )
 }
 
+interface ChatMessage {
+    role: 'user' | 'assistant';
+    content: string;
+}
+
+const FanzoneChat = () => {
+    const [message, setMessage] = useState('');
+    const [chatHistory, setChatHistory] = useState<ChatMessage[]>([]);
+    const [isLoading, setIsLoading] = useState(false);
+
+    const handleSendMessage = async (e: FormEvent) => {
+        e.preventDefault();
+        if (!message.trim() || isLoading) return;
+
+        const newUserMessage: ChatMessage = { role: 'user', content: message };
+        setChatHistory(prev => [...prev, newUserMessage]);
+        setIsLoading(true);
+        setMessage('');
+
+        try {
+            const input: FanzoneChatInput = { message };
+            const response = await fanzoneChat(input);
+            const newAiMessage: ChatMessage = { role: 'assistant', content: response };
+            setChatHistory(prev => [...prev, newAiMessage]);
+        } catch (error) {
+            console.error('Error in fanzone chat:', error);
+            const errorMessage: ChatMessage = { role: 'assistant', content: "Sorry, I couldn't get a response. Please try again." };
+            setChatHistory(prev => [...prev, errorMessage]);
+        } finally {
+            setIsLoading(false);
+        }
+    };
+    
+    return (
+        <Card>
+            <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                    <MessageSquare />
+                    Fanzone Chat
+                </CardTitle>
+                <CardDescription>Share your constructive feedback on team performance.</CardDescription>
+            </CardHeader>
+            <CardContent>
+                <ScrollArea className="h-64 pr-4">
+                    <div className="space-y-4">
+                         {chatHistory.map((msg, index) => (
+                             <div key={index} className={`flex items-start gap-3 ${msg.role === 'user' ? 'justify-end' : ''}`}>
+                                {msg.role === 'assistant' && (
+                                    <Avatar className="h-8 w-8">
+                                        <AvatarFallback><Bot /></AvatarFallback>
+                                    </Avatar>
+                                )}
+                                <div className={`rounded-lg p-3 text-sm max-w-[80%] ${msg.role === 'user' ? 'bg-primary text-primary-foreground' : 'bg-muted'}`}>
+                                    <p>{msg.content}</p>
+                                </div>
+                                 {msg.role === 'user' && (
+                                    <Avatar className="h-8 w-8">
+                                        <AvatarFallback><User /></AvatarFallback>
+                                    </Avatar>
+                                )}
+                            </div>
+                        ))}
+                        {isLoading && (
+                            <div className="flex items-start gap-3">
+                                <Avatar className="h-8 w-8">
+                                    <AvatarFallback><Bot /></AvatarFallback>
+                                </Avatar>
+                                <div className="rounded-lg p-3 text-sm bg-muted">
+                                    <Skeleton className="h-4 w-24" />
+                                </div>
+                            </div>
+                        )}
+                    </div>
+                </ScrollArea>
+            </CardContent>
+            <CardFooter>
+                 <form onSubmit={handleSendMessage} className="flex w-full items-center space-x-2">
+                    <Input
+                        id="message"
+                        placeholder="e.g., Our defense needs to be tighter on set pieces..."
+                        value={message}
+                        onChange={(e) => setMessage(e.target.value)}
+                        disabled={isLoading}
+                    />
+                    <Button type="submit" disabled={isLoading}>
+                       <Send className="h-4 w-4" />
+                    </Button>
+                </form>
+            </CardFooter>
+        </Card>
+    );
+};
+
+
 const UserDashboard = () => {
     const { user } = useAuth();
     const [isFlipped, setIsFlipped] = useState(false);
@@ -737,7 +834,7 @@ const UserDashboard = () => {
                 <h2 className="text-3xl font-bold tracking-tight">Welcome, {nickname || user?.displayName || 'User'}!</h2>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div className="md:col-span-2">
+                <div className="md:col-span-2 space-y-8">
                     <Card>
                         <CardHeader>
                             <CardTitle>My Membership</CardTitle>
@@ -851,6 +948,7 @@ const UserDashboard = () => {
                             </Dialog>
                         </CardContent>
                     </Card>
+                    <FanzoneChat />
                 </div>
                  <div className="w-full">
                     <h3 className="text-xl font-bold tracking-tight mb-2">My Digital Card</h3>
