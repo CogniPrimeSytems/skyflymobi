@@ -140,28 +140,31 @@ const PatronForm = ({setOpen}: {setOpen: (open: boolean) => void}) => {
             name="idType"
             render={({ field }) => (
                 <FormItem className="space-y-3">
-                <FormLabel>ID Type</FormLabel>
-                <FormControl>
-                    <RadioGroup
-                    onValueChange={field.onChange}
-                    defaultValue={field.value}
-                    className="flex items-center space-x-4"
-                    >
-                    <FormItem className="flex items-center space-x-2 space-y-0">
-                        <FormControl>
-                        <RadioGroupItem value="id" />
-                        </FormControl>
-                        <FormLabel className="font-normal">ID</FormLabel>
-                    </FormItem>
-                    <FormItem className="flex items-center space-x-2 space-y-0">
-                        <FormControl>
-                        <RadioGroupItem value="passport" />
-                        </FormControl>
-                        <FormLabel className="font-normal">Passport</FormLabel>
-                    </FormItem>
-                    </RadioGroup>
-                </FormControl>
-                <FormMessage />
+                  <FormLabel>ID Type</FormLabel>
+                  <FormDescription>
+                    Please select ID if you are a Swazi national, or Passport if you are a non-Swazi patron.
+                  </FormDescription>
+                  <FormControl>
+                      <RadioGroup
+                      onValueChange={field.onChange}
+                      defaultValue={field.value}
+                      className="flex items-center space-x-4"
+                      >
+                      <FormItem className="flex items-center space-x-2 space-y-0">
+                          <FormControl>
+                          <RadioGroupItem value="id" />
+                          </FormControl>
+                          <FormLabel className="font-normal">ID</FormLabel>
+                      </FormItem>
+                      <FormItem className="flex items-center space-x-2 space-y-0">
+                          <FormControl>
+                          <RadioGroupItem value="passport" />
+                          </FormControl>
+                          <FormLabel className="font-normal">Passport</FormLabel>
+                      </FormItem>
+                      </RadioGroup>
+                  </FormControl>
+                  <FormMessage />
                 </FormItem>
             )}
         />
