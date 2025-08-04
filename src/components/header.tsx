@@ -297,9 +297,9 @@ export function Header() {
                       </NavigationMenuContent>
                     </>
                   ) : (
-                    <Link href={link.href!} legacyBehavior passHref>
-                      <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), pathname === link.href ? "bg-accent text-accent-foreground" : "")}>
-                        {t(link.labelKey as any)}
+                    <Link href={link.href!} passHref>
+                      <NavigationMenuLink asChild className={cn(navigationMenuTriggerStyle(), pathname === link.href ? "bg-accent text-accent-foreground" : "")}>
+                         <a>{t(link.labelKey as any)}</a>
                       </NavigationMenuLink>
                     </Link>
                   )}
