@@ -956,12 +956,7 @@ const SupporterForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => v
 }
 
 const packageSchema = z.object({
-  package: z.enum(['bronze', 'silver', 'gold'], { required_error: 'Please select a package.' }),
-  cardNumber: z.string().refine((val) => /^\d{16}$/.test(val), { message: "Invalid card number" }),
-  cardName: z.string().min(2, "Name on card is required"),
-  expiryDate: z.string().refine((val) => /^(0[1-9]|1[0-2])\/\d{2}$/.test(val), { message: "Invalid expiry date (MM/YY)" }),
-  cvv: z.string().refine((val) => /^\d{3}$/.test(val), { message: "Invalid CVV" }),
-  otp: z.string().min(6, "OTP is required"),
+  package: z.enum(['monthly', 'biannual', 'annual'], { required_error: 'Please select a package.' }),
 });
 
 type PackageFormValues = z.infer<typeof packageSchema>;
@@ -970,14 +965,14 @@ const PackageForm = ({setOpen, userType}: {setOpen: (open: boolean) => void, use
   const { toast } = useToast();
   const form = useForm<PackageFormValues>({
     resolver: zodResolver(packageSchema),
-    defaultValues: { package: 'bronze', cardNumber: '', cardName: '', expiryDate: '', cvv: '', otp: '' },
+    defaultValues: { package: 'monthly' },
   });
 
   const onSubmit = (data: PackageFormValues) => {
     console.log(`${userType} Package Selection:`, data);
     toast({
-      title: "Payment Successful!",
-      description: `You are now a ${data.package} ${userType.toLowerCase()}. Welcome to the family!`,
+      title: "Subscription Confirmed!",
+      description: `You have successfully subscribed to the ${data.package} package. Welcome to the family!`,
     });
     form.reset();
     setOpen(false);
@@ -991,7 +986,7 @@ const PackageForm = ({setOpen, userType}: {setOpen: (open: boolean) => void, use
             name="package"
             render={({ field }) => (
                 <FormItem className="space-y-3">
-                  <FormLabel>Select a {userType} Package</FormLabel>
+                  <FormLabel>Select a {userType} Subscription Package</FormLabel>
                   <FormControl>
                       <RadioGroup
                       onValueChange={field.onChange}
@@ -999,24 +994,24 @@ const PackageForm = ({setOpen, userType}: {setOpen: (open: boolean) => void, use
                       className="grid grid-cols-1 md:grid-cols-3 gap-4"
                       >
                       <FormItem>
-                          <RadioGroupItem value="bronze" id="bronze" className="sr-only" />
-                          <Label htmlFor="bronze" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground [&:has([data-state=checked])]:border-primary">
-                              <h3 className="font-bold">BRONZE</h3>
-                              <p className="text-sm">R50/month</p>
+                          <RadioGroupItem value="monthly" id="monthly" className="sr-only" />
+                          <Label htmlFor="monthly" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground [&:has([data-state=checked])]:border-primary">
+                              <h3 className="font-bold">Monthly</h3>
+                              <p className="text-sm">R100/pm</p>
                           </Label>
                       </FormItem>
                       <FormItem>
-                          <RadioGroupItem value="silver" id="silver" className="sr-only" />
-                           <Label htmlFor="silver" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground [&:has([data-state=checked])]:border-primary">
-                              <h3 className="font-bold">SILVER</h3>
-                              <p className="text-sm">R100/month</p>
+                          <RadioGroupItem value="biannual" id="biannual" className="sr-only" />
+                           <Label htmlFor="biannual" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground [&:has([data-state=checked])]:border-primary">
+                              <h3 className="font-bold">6 Months</h3>
+                              <p className="text-sm">R600</p>
                           </Label>
                       </FormItem>
                       <FormItem>
-                          <RadioGroupItem value="gold" id="gold" className="sr-only" />
-                           <Label htmlFor="gold" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground [&:has([data-state=checked])]:border-primary">
-                              <h3 className="font-bold">GOLD</h3>
-                              <p className="text-sm">R150/month</p>
+                          <RadioGroupItem value="annual" id="annual" className="sr-only" />
+                           <Label htmlFor="annual" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent hover:text-accent-foreground [&:has([data-state=checked])]:border-primary">
+                              <h3 className="font-bold">Annual</h3>
+                              <p className="text-sm">R1200</p>
                           </Label>
                       </FormItem>
                       </RadioGroup>
@@ -1026,99 +1021,8 @@ const PackageForm = ({setOpen, userType}: {setOpen: (open: boolean) => void, use
             )}
         />
         
-        <Card>
-            <CardContent className="p-4 space-y-4">
-                 <div className="relative w-full h-40 bg-gradient-to-br from-primary to-secondary rounded-lg text-primary-foreground p-4 flex flex-col justify-between">
-                    <div>
-                        <div className="flex justify-between">
-                            <span className="text-lg font-bold">Supporter Card</span>
-                            <CreditCard className="w-8 h-8"/>
-                        </div>
-                    </div>
-                    <div>
-                        <p className="text-lg tracking-widest">{form.watch('cardNumber').replace(/(.{4})/g, '$1 ').trim() || '**** **** **** ****'}</p>
-                        <div className="flex justify-between text-sm">
-                            <span>{form.watch('cardName') || 'Your Name Here'}</span>
-                            <span>{form.watch('expiryDate') || 'MM/YY'}</span>
-                        </div>
-                    </div>
-                </div>
-
-                 <FormField
-                    control={form.control}
-                    name="cardNumber"
-                    render={({ field }) => (
-                        <FormItem>
-                            <FormLabel>Card Number</FormLabel>
-                            <FormControl>
-                                <Input placeholder="0000 0000 0000 0000" {...field} />
-                            </FormControl>
-                            <FormMessage />
-                        </FormItem>
-                    )}
-                 />
-                 <FormField
-                    control={form.control}
-                    name="cardName"
-                    render={({ field }) => (
-                        <FormItem>
-                            <FormLabel>Name on Card</FormLabel>
-                            <FormControl>
-                                <Input placeholder="John Doe" {...field} />
-                            </FormControl>
-                            <FormMessage />
-                        </FormItem>
-                    )}
-                 />
-                 <div className="grid grid-cols-2 gap-4">
-                    <FormField
-                        control={form.control}
-                        name="expiryDate"
-                        render={({ field }) => (
-                            <FormItem>
-                                <FormLabel>Expiry (MM/YY)</FormLabel>
-                                <FormControl>
-                                    <Input placeholder="MM/YY" {...field} />
-                                </FormControl>
-                                <FormMessage />
-                            </FormItem>
-                        )}
-                    />
-                     <FormField
-                        control={form.control}
-                        name="cvv"
-                        render={({ field }) => (
-                            <FormItem>
-                                <FormLabel>CVV</FormLabel>
-                                <FormControl>
-                                    <Input placeholder="123" {...field} />
-                                </FormControl>
-                                <FormMessage />
-                            </FormItem>
-                        )}
-                    />
-                 </div>
-                 <FormField
-                    control={form.control}
-                    name="otp"
-                    render={({ field }) => (
-                        <FormItem>
-                            <FormLabel>OTP (One-Time-Pin)</FormLabel>
-                            <FormDescription>Enter the OTP sent to your chosen communication method to activate your account.</FormDescription>
-                            <FormControl>
-                                <Input placeholder="******" {...field} />
-                            </FormControl>
-                            <FormMessage />
-                        </FormItem>
-                    )}
-                 />
-
-            </CardContent>
-        </Card>
-
-
         <DialogFooter>
-          <Button type="submit">Confirm Payment & Activate</Button>
+          <Button type="submit">Confirm Subscription</Button>
         </DialogFooter>
        </form>
     </Form>
@@ -1257,4 +1161,3 @@ export default function Home() {
     </div>
   );
 }
-
