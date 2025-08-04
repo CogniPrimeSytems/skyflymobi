@@ -3,7 +3,7 @@
 
 import Link from 'next/link';
 import React, { useState, useEffect } from 'react';
-import { Menu, Search, X, Globe, Bell, LogOut, User as UserIcon, LayoutDashboard, ArrowRight, Ticket, Newspaper, ChevronDown } from 'lucide-react';
+import { Menu, Search, X, Globe, Bell, LogOut, LayoutDashboard, ArrowRight, Ticket, Newspaper, ChevronDown } from 'lucide-react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Icons } from './icons';
@@ -21,7 +21,6 @@ import { usePathname } from 'next/navigation';
 import { useAuth } from '@/hooks/use-auth';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 import { useLocalization } from '@/hooks/use-localization';
-import { useIsMobile } from '@/hooks/use-mobile';
 import { notifications } from '@/lib/placeholder-data';
 import {
   NavigationMenu,
@@ -189,7 +188,7 @@ export function Header() {
     <header className="sticky top-0 z-50 w-full border-b bg-card text-card-foreground shadow-sm">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center">
-          <div className="flex items-center">
+          <div className="flex items-center md:flex-1">
             <Sheet open={isMobileMenuOpen} onOpenChange={setMobileMenuOpen}>
               <SheetTrigger asChild>
                 <Button variant="ghost" size="icon" className="md:hidden" aria-label="Open menu">
@@ -279,7 +278,7 @@ export function Header() {
             </Link>
           </div>
 
-          <NavigationMenu className="hidden md:flex flex-1 justify-center">
+          <NavigationMenu className="hidden md:flex justify-center">
             <NavigationMenuList>
               {navLinks.map((link) => (
                 <NavigationMenuItem key={link.labelKey}>
@@ -298,9 +297,9 @@ export function Header() {
                       </NavigationMenuContent>
                     </>
                   ) : (
-                    <Link href={link.href!} legacyBehavior passHref>
-                      <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), pathname === link.href ? "bg-accent text-accent-foreground" : "")}>
-                        {t(link.labelKey as any)}
+                    <Link href={link.href!} passHref>
+                      <NavigationMenuLink asChild className={cn(navigationMenuTriggerStyle(), pathname === link.href ? "bg-accent text-accent-foreground" : "")}>
+                         <a href={link.href!}>{t(link.labelKey as any)}</a>
                       </NavigationMenuLink>
                     </Link>
                   )}
@@ -309,7 +308,7 @@ export function Header() {
             </NavigationMenuList>
           </NavigationMenu>
 
-          <div className="flex items-center justify-end gap-2 md:gap-4">
+          <div className="flex items-center justify-end gap-2 md:gap-4 md:flex-1">
             <div className="hidden md:flex items-center gap-2 border rounded-md p-1">
               <Input type="search" placeholder={t('search')} className="h-8 border-none focus-visible:ring-0" />
               <Button variant="ghost" size="icon" className="h-7 w-7">
@@ -342,7 +341,8 @@ const ListItem = React.forwardRef<
   return (
     <li>
       <NavigationMenuLink asChild>
-        <a
+        <Link
+          href={props.href!}
           ref={ref}
           className={cn(
             "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground",
@@ -354,7 +354,7 @@ const ListItem = React.forwardRef<
           <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
             {children}
           </p>
-        </a>
+        </Link>
       </NavigationMenuLink>
     </li>
   )
