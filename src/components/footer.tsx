@@ -67,16 +67,17 @@ export function Footer() {
   return (
     <footer className="bg-card text-card-foreground border-t">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          <div className="md:col-span-1 lg:col-span-1">
-            <Link href="/" className="flex items-center gap-2 mb-4">
-              <Icons.logo className="h-12 w-12" />
-              <span className="font-headline text-lg font-bold hidden sm:inline">Mbabane Highlanders</span>
+         <div className="flex flex-col items-center text-center mb-8">
+            <Link href="/" className="flex flex-col items-center gap-2 mb-4">
+              <Icons.logo className="h-16 w-16" />
+              <span className="font-headline text-xl font-bold">Mbabane Highlanders AM FC</span>
             </Link>
-            <p className="text-sm text-muted-foreground">Ezimnyama Ngenkani!</p>
+            <p className="text-lg font-bold text-primary">Gwaza Nkuzi!</p>
           </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          
           {isMobile ? (
-             <Accordion type="multiple" className="w-full md:col-span-2">
+             <Accordion type="multiple" className="w-full md:col-span-3">
                  <AccordionItem value="quick-links">
                      <AccordionTrigger className="py-2">
                          <h4 className="font-headline font-semibold">{t('quickLinks')}</h4>
@@ -96,20 +97,20 @@ export function Footer() {
              </Accordion>
           ) : (
             <>
-              <div>
+              <div className="text-center md:text-left">
                 <h4 className="font-headline font-semibold mb-4">{t('quickLinks')}</h4>
                 {quickLinks}
               </div>
-              <div>
+              <div className="text-center md:text-left">
                 <h4 className="font-headline font-semibold mb-4">{t('more')}</h4>
                 {moreLinks}
               </div>
             </>
           )}
 
-          <div className="md:col-span-2 lg:col-span-1">
-            <h4 className="font-headline font-semibold mb-4">{t('newsletter')}</h4>
-            <p className="text-sm text-muted-foreground mb-2">{t('newsletterSub')}</p>
+          <div className="md:col-span-2 lg:col-span-2">
+            <h4 className="font-headline font-semibold mb-4 text-center md:text-left">{t('newsletter')}</h4>
+            <p className="text-sm text-muted-foreground mb-2 text-center md:text-left">{t('newsletterSub')}</p>
             <form className="flex flex-col sm:flex-row gap-2">
               <Input type="email" placeholder={t('yourEmail')} className="bg-background" />
               <Button type="submit" variant="destructive" className="flex-shrink-0">{t('subscribe')}</Button>
