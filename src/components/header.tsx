@@ -123,6 +123,9 @@ const LanguageSwitcher = () => {
         <DropdownMenuItem onSelect={() => setLocale('en')}>English {locale === 'en' && ' (Active)'}</DropdownMenuItem>
         <DropdownMenuItem onSelect={() => setLocale('ss')}>siSwati {locale === 'ss' && ' (Active)'}</DropdownMenuItem>
         <DropdownMenuItem onSelect={() => setLocale('zu')}>Zulu {locale === 'zu' && ' (Active)'}</DropdownMenuItem>
+        <DropdownMenuItem onSelect={() => setLocale('fr')}>Français {locale === 'fr' && ' (Active)'}</DropdownMenuItem>
+        <DropdownMenuItem onSelect={() => setLocale('es')}>Español {locale === 'es' && ' (Active)'}</DropdownMenuItem>
+        <DropdownMenuItem onSelect={() => setLocale('de')}>Deutsch {locale === 'de' && ' (Active)'}</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );
@@ -166,14 +169,13 @@ const Notifications = () => (
 );
 
 const ListItem = React.forwardRef<
-  React.ElementRef<"a">,
+  React.ElementRef<typeof Link>,
   React.ComponentPropsWithoutRef<typeof Link> & { title: string }
->(({ className, title, children, href, ...props }, ref) => {
+>(({ className, title, children, ...props }, ref) => {
   return (
     <li>
       <NavigationMenuLink asChild>
         <Link
-          href={href}
           ref={ref}
           className={cn(
             'block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground',
@@ -333,7 +335,7 @@ export function Header() {
                       </NavigationMenuContent>
                     </>
                   ) : (
-                    <Link href={link.href!} legacyBehavior passHref>
+                    <Link href={link.href!} passHref asChild>
                       <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), pathname === link.href ? "bg-accent text-accent-foreground" : "")}>
                          {t(link.labelKey as any)}
                       </NavigationMenuLink>

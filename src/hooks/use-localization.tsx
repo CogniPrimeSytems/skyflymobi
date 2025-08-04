@@ -6,10 +6,14 @@ import { useToast } from '@/hooks/use-toast';
 import en from '@/locales/en.json';
 import ss from '@/locales/ss.json';
 import zu from '@/locales/zu.json';
+import fr from '@/locales/fr.json';
+import es from '@/locales/es.json';
+import de from '@/locales/de.json';
 
-type Locale = 'en' | 'ss' | 'zu';
 
-const translations = { en, ss, zu };
+type Locale = 'en' | 'ss' | 'zu' | 'fr' | 'es' | 'de';
+
+const translations = { en, ss, zu, fr, es, de };
 
 type Translations = typeof en;
 
@@ -27,7 +31,7 @@ export const LocalizationProvider = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => {
     const storedLocale = localStorage.getItem('locale') as Locale | null;
-    if (storedLocale && ['en', 'ss', 'zu'].includes(storedLocale)) {
+    if (storedLocale && Object.keys(translations).includes(storedLocale)) {
       setLocale(storedLocale);
     }
   }, []);
@@ -38,6 +42,9 @@ export const LocalizationProvider = ({ children }: { children: ReactNode }) => {
     let languageName = 'English';
     if (newLocale === 'ss') languageName = 'siSwati';
     if (newLocale === 'zu') languageName = 'Zulu';
+    if (newLocale === 'fr') languageName = 'Français';
+    if (newLocale === 'es') languageName = 'Español';
+    if (newLocale === 'de') languageName = 'Deutsch';
     toast({
       title: 'Language Switched',
       description: `The language has been set to ${languageName}.`,
