@@ -116,7 +116,7 @@ export default function Home() {
         {/* Hero Section */}
         <section className="relative h-[60vh] min-h-[400px] w-full flex items-center justify-center text-primary-foreground bg-gray-900">
           <Image
-            src="/players.jpg"
+            src="/heroimage.jpg"
             alt="Mbabane Highlanders team"
             data-ai-hint="team photo"
             layout="fill"
@@ -278,3 +278,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
