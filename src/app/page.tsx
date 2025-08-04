@@ -900,9 +900,8 @@ export default function Home() {
         {/* Hero Section */}
         <section className="relative h-[50vh] min-h-[350px] w-full flex items-center justify-center text-primary-foreground bg-gray-900">
           <Image
-            src="https://placehold.co/1920x980.png"
+            src="/heroimage.jpg"
             alt="Mbabane Highlanders team"
-            data-ai-hint="team photo"
             layout="fill"
             objectFit="cover"
             objectPosition="center"
