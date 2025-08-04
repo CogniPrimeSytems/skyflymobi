@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -14,7 +15,6 @@ export default function StorePage() {
         <h1 className="text-4xl md:text-5xl font-headline font-bold">Official Club Store</h1>
         <p className="mt-4 text-lg text-muted-foreground">Wear the colors with pride. Get your official Mbabane Highlanders gear here.</p>
       </div>
-
       <div className="flex justify-between items-center mb-8 flex-wrap gap-4">
         <h2 className="text-2xl font-headline font-semibold">All Products</h2>
         <div className="flex items-center gap-4">
@@ -32,7 +32,6 @@ export default function StorePage() {
           </Select>
         </div>
       </div>
-
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
         {products.map((product) => (
           <Card key={product.id} className="overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 group">

@@ -1,3 +1,4 @@
+
 import Link from 'next/link';
 import Image from 'next/image';
 import { news } from '@/lib/placeholder-data';
@@ -16,10 +17,13 @@ export default function NewsPage() {
           Stay up to date with the latest stories from Mbabane Highlanders.
         </p>
       </div>
-
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {sortedNews.map((article) => (
-          <Link key={article.id} href={`/news/${article.slug}`} className="group block">
+          <Link
+            key={article.id}
+            href={`/news/${article.slug}`}
+            className="group block"
+            >
             <Card className="overflow-hidden h-full flex flex-col shadow-lg hover:shadow-xl transition-shadow duration-300">
               <div className="relative h-56 w-full">
                 <Image

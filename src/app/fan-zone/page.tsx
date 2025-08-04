@@ -1,3 +1,4 @@
+
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -20,7 +21,6 @@ export default function FanZonePage() {
           This is your space! Connect with fellow supporters, share your moments, and get exclusive content.
         </p>
       </div>
-
       <Card className="mb-12 bg-primary text-primary-foreground shadow-2xl">
         <CardContent className="p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="text-center md:text-left">
@@ -32,14 +32,13 @@ export default function FanZonePage() {
               Unlock exclusive content, get early access to tickets, and receive discounts on merchandise.
             </CardDescription>
           </div>
-          <Button asChild variant="secondary" size="lg" className="flex-shrink-0">
-            <Link href="/membership">
-              Join Now <ArrowRight className="ml-2" />
-            </Link>
-          </Button>
+          <Link href="/membership">
+            <Button asChild variant="secondary" size="lg" className="flex-shrink-0">
+              <a>Join Now <ArrowRight className="ml-2" /></a>
+            </Button>
+          </Link>
         </CardContent>
       </Card>
-
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
         <div>
           <h2 className="text-3xl font-headline font-bold mb-6 flex items-center gap-3">

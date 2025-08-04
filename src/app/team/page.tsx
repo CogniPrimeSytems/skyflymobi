@@ -1,3 +1,4 @@
+
 import Link from 'next/link';
 import Image from 'next/image';
 import { players } from '@/lib/placeholder-data';
@@ -12,10 +13,13 @@ export default function TeamPage() {
           The heart and soul of Mbabane Highlanders. Get to know our players.
         </p>
       </div>
-
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
         {players.map((player) => (
-          <Link key={player.id} href={`/team/${player.id}`} className="group block">
+          <Link
+            key={player.id}
+            href={`/team/${player.id}`}
+            className="group block"
+            >
             <Card className="overflow-hidden shadow-lg hover:shadow-xl transition-shadow duration-300 h-full">
               <div className="relative aspect-square">
                 <Image

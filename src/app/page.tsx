@@ -28,35 +28,38 @@ const NewsCarouselItem = ({ article }: { article: (typeof newsData)[0] }) => {
     }, [article.date]);
 
     return (
-        <CarouselItem className="md:basis-1/2 lg:basis-1/3">
-            <div className="p-1 h-full">
-            <Link href={`/news/${article.slug}`} className="group block h-full">
-                <Card className="overflow-hidden h-full shadow-lg hover:shadow-xl transition-shadow duration-300 bg-card/80 backdrop-blur-sm flex flex-col">
-                <div className="relative h-48 w-full">
-                    <Image
-                    src={article.imageUrl}
-                    alt={article.title}
-                    data-ai-hint={article.imageHint}
-                    layout="fill"
-                    objectFit="cover"
-                    className="group-hover:scale-105 transition-transform duration-300"
-                    />
-                </div>
-                <CardContent className="p-4 flex flex-col flex-grow">
-                    <Badge variant="destructive" className="mb-2 w-fit">{article.category}</Badge>
-                    <h3 className="text-lg font-headline font-semibold group-hover:text-primary transition-colors flex-grow">
-                    {article.title}
-                    </h3>
-                    <p className="text-sm text-muted-foreground mt-2 line-clamp-2">
-                    {article.summary}
-                    </p>
-                    <p className="text-xs text-muted-foreground mt-4">{date || '...'}</p>
-                </CardContent>
-                </Card>
-            </Link>
+      <CarouselItem className="md:basis-1/2 lg:basis-1/3">
+        <div className="p-1 h-full">
+        <Link
+          href={`/news/${article.slug}`}
+          className="group block h-full"
+          >
+            <Card className="overflow-hidden h-full shadow-lg hover:shadow-xl transition-shadow duration-300 bg-card/80 backdrop-blur-sm flex flex-col">
+            <div className="relative h-48 w-full">
+                <Image
+                src={article.imageUrl}
+                alt={article.title}
+                data-ai-hint={article.imageHint}
+                layout="fill"
+                objectFit="cover"
+                className="group-hover:scale-105 transition-transform duration-300"
+                />
             </div>
-        </CarouselItem>
-    )
+            <CardContent className="p-4 flex flex-col flex-grow">
+                <Badge variant="destructive" className="mb-2 w-fit">{article.category}</Badge>
+                <h3 className="text-lg font-headline font-semibold group-hover:text-primary transition-colors flex-grow">
+                {article.title}
+                </h3>
+                <p className="text-sm text-muted-foreground mt-2 line-clamp-2">
+                {article.summary}
+                </p>
+                <p className="text-xs text-muted-foreground mt-4">{date || '...'}</p>
+            </CardContent>
+            </Card>
+        </Link>
+        </div>
+      </CarouselItem>
+    );
 }
 
 const SocialPostCard = ({ post }: { post: (typeof socialPostsData)[0] }) => {
@@ -132,11 +135,11 @@ export default function Home() {
             <p className="mt-4 text-lg md:text-xl max-w-2xl mx-auto text-white">
               {t('heroSlogan')}
             </p>
-            <Button asChild className="mt-8" size="lg">
-              <Link href="/tickets">
+            <Link href="/tickets">
+              <Button className="mt-8" size="lg">
                 {t('getTickets')} <Ticket className="ml-2" />
-              </Link>
-            </Button>
+              </Button>
+            </Link>
           </div>
         </section>
 
@@ -167,9 +170,11 @@ export default function Home() {
                     </p>
                     <p className="text-white">{upcomingMatch.venue}</p>
                   </div>
-                  <Button asChild className="w-full mt-6 bg-primary/10 border-primary/50 border text-white hover:bg-primary/20" variant="outline">
-                    <Link href="/tickets">{t('matchDetails')}</Link>
-                  </Button>
+                  <Link href="/tickets">
+                    <Button asChild className="w-full mt-6 bg-primary/10 border-primary/50 border text-white hover:bg-primary/20" variant="outline">
+                      <a>{t('matchDetails')}</a>
+                    </Button>
+                  </Link>
                 </div>
               )}
               {recentResult && (
@@ -192,9 +197,11 @@ export default function Home() {
                     </p>
                      <p className="text-white">{recentResult.venue}</p>
                   </div>
-                  <Button asChild className="w-full mt-6 bg-primary/10 border-primary/50 border text-white hover:bg-primary/20" variant="outline">
-                    <Link href="/matches">{t('viewHighlights')}</Link>
-                  </Button>
+                  <Link href="/matches">
+                    <Button asChild className="w-full mt-6 bg-primary/10 border-primary/50 border text-white hover:bg-primary/20" variant="outline">
+                      <a>{t('viewHighlights')}</a>
+                    </Button>
+                  </Link>
                 </div>
               )}
             </div>

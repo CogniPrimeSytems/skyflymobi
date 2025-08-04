@@ -3,7 +3,7 @@
 
 import Link from 'next/link';
 import React, { useState, useEffect } from 'react';
-import { Menu, Search, X, Globe, Bell, LogOut, LayoutDashboard, ArrowRight, Newspaper, Ticket, Gallery, Team, RamCares } from 'lucide-react';
+import { Menu, Search, X, Globe, Bell, LogOut, LayoutDashboard, ArrowRight, Newspaper, Ticket, Gallery, Team } from 'lucide-react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Icons } from './icons';
@@ -154,7 +154,9 @@ const Notifications = () => (
       ))}
       <DropdownMenuSeparator />
       <DropdownMenuItem asChild>
-        <Link href="#" className="flex items-center justify-center text-sm text-primary">
+        <Link
+          href="#"
+          className="flex items-center justify-center text-sm text-primary">
           View all notifications <ArrowRight className="ml-2 h-4 w-4" />
         </Link>
       </DropdownMenuItem>
@@ -253,7 +255,7 @@ export function Header() {
                         'px-3 py-2 rounded-md text-base font-medium transition-colors hover:bg-muted',
                         pathname.startsWith('/dashboard') ? 'bg-muted text-primary' : 'text-foreground'
                       )}
-                    >
+                      >
                       {t('dashboard')}
                     </Link>
                   )}
@@ -272,13 +274,13 @@ export function Header() {
                                   'px-3 py-2 rounded-md text-base font-medium transition-colors hover:bg-muted',
                                   pathname.startsWith(sublink.href) ? 'bg-muted text-primary' : 'text-foreground'
                                 )}
-                              >
+                                >
                                 {t(sublink.labelKey as any)}
                               </Link>
                             ))}
                           </div>
                         </div>
-                      )
+                      );
                     }
                     return (
                       <Link
@@ -289,10 +291,10 @@ export function Header() {
                           'px-3 py-2 rounded-md text-base font-medium transition-colors hover:bg-muted',
                           pathname === link.href ? 'bg-muted text-primary' : 'text-foreground'
                         )}
-                      >
+                        >
                         {t(link.labelKey as any)}
                       </Link>
-                    )
+                    );
                   })}
                 </nav>
                 <div className="p-4 border-t mt-auto">

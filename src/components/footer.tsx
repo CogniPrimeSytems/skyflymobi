@@ -16,21 +16,51 @@ export function Footer() {
 
   const quickLinks = (
     <ul className="space-y-2 text-sm">
-      <li><Link href="/news" className="hover:text-primary transition-colors">{t('news')}</Link></li>
-      <li><Link href="/matches" className="hover:text-primary transition-colors">{t('matches')}</Link></li>
-      <li><Link href="/team" className="hover:text-primary transition-colors">{t('team')}</Link></li>
-      <li><Link href="/tickets" className="hover:text-primary transition-colors">{t('tickets')}</Link></li>
+      <li><Link
+        href="/news"
+        className="hover:text-primary transition-colors"
+        >{t('news')}</Link></li>
+      <li><Link
+        href="/matches"
+        className="hover:text-primary transition-colors"
+        >{t('matches')}</Link></li>
+      <li><Link
+        href="/team"
+        className="hover:text-primary transition-colors"
+        >{t('team')}</Link></li>
+      <li><Link
+        href="/tickets"
+        className="hover:text-primary transition-colors"
+        >{t('tickets')}</Link></li>
     </ul>
   );
 
   const moreLinks = (
      <ul className="space-y-2 text-sm">
-        <li><Link href="/history" className="hover:text-primary transition-colors">{t('clubHistory')}</Link></li>
-        <li><Link href="/fan-zone" className="hover:text-primary transition-colors">{t('fanZone')}</Link></li>
-        <li><Link href="/membership" className="hover:text-primary transition-colors">{t('membership')}</Link></li>
-        <li><Link href="/store" className="hover:text-primary transition-colors">{t('store')}</Link></li>
-        <li><Link href="/contact" className="hover:text-primary transition-colors">{t('contactUs')}</Link></li>
-        <li><Link href="/privacy-policy" className="hover:text-primary transition-colors">{t('privacyPolicy')}</Link></li>
+        <li><Link
+          href="/history"
+          className="hover:text-primary transition-colors"
+          >{t('clubHistory')}</Link></li>
+        <li><Link
+          href="/fan-zone"
+          className="hover:text-primary transition-colors"
+          >{t('fanZone')}</Link></li>
+        <li><Link
+          href="/membership"
+          className="hover:text-primary transition-colors"
+          >{t('membership')}</Link></li>
+        <li><Link
+          href="/store"
+          className="hover:text-primary transition-colors"
+          >{t('store')}</Link></li>
+        <li><Link
+          href="/contact"
+          className="hover:text-primary transition-colors"
+          >{t('contactUs')}</Link></li>
+        <li><Link
+          href="/privacy-policy"
+          className="hover:text-primary transition-colors"
+          >{t('privacyPolicy')}</Link></li>
     </ul>
   );
 
