@@ -321,7 +321,7 @@ export function Header() {
                         <ul className="grid w-[400px] gap-3 p-4 md:w-[250px] lg:w-[300px] ">
                           {link.sublinks.map((sublink) => (
                             <Link key={sublink.href} href={sublink.href} passHref legacyBehavior>
-                               <ListItem title={t(sublink.labelKey as any)}>
+                               <ListItem title={t(sublink.labelKey as any)} href={sublink.href}>
                                 {sublink.description}
                                </ListItem>
                             </Link>
@@ -366,4 +366,3 @@ export function Header() {
     </header>
   );
 }
-
