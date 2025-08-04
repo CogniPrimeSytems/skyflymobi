@@ -165,14 +165,15 @@ const Notifications = () => (
 );
 
 const ListItem = React.forwardRef<
-  React.ElementRef<'a'>,
-  React.ComponentPropsWithoutRef<'a'>
->(({ className, title, children, ...props }, ref) => {
+  React.ElementRef<typeof NavigationMenuLink>,
+  React.ComponentPropsWithoutRef<typeof Link> & { title: string }
+>(({ className, title, children, href, ...props }, ref) => {
   return (
     <li>
       <NavigationMenuLink asChild>
-        <a
-          ref={ref}
+        <Link
+          href={href!}
+          ref={ref as any}
           className={cn(
             'block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground',
             className
@@ -183,7 +184,7 @@ const ListItem = React.forwardRef<
           <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
             {children}
           </p>
-        </a>
+        </Link>
       </NavigationMenuLink>
     </li>
   );
@@ -319,21 +320,21 @@ export function Header() {
                       <NavigationMenuContent>
                         <ul className="grid w-[400px] gap-3 p-4 md:w-[250px] lg:w-[300px] ">
                           {link.sublinks.map((sublink) => (
-                            <ListItem
-                              key={sublink.href}
-                              href={sublink.href}
-                              title={t(sublink.labelKey as any)}
-                            >
-                              {sublink.description}
-                            </ListItem>
+                              <ListItem
+                                key={sublink.href}
+                                href={sublink.href}
+                                title={t(sublink.labelKey as any)}
+                              >
+                                {sublink.description}
+                              </ListItem>
                           ))}
                         </ul>
                       </NavigationMenuContent>
                     </>
                   ) : (
-                    <Link href={link.href!} legacyBehavior passHref>
-                      <NavigationMenuLink className={cn(navigationMenuTriggerStyle(), pathname === link.href ? "bg-accent text-accent-foreground" : "")}>
-                        {t(link.labelKey as any)}
+                    <Link href={link.href!} legacyBehavior={false} passHref>
+                      <NavigationMenuLink asChild className={cn(navigationMenuTriggerStyle(), pathname === link.href ? "bg-accent text-accent-foreground" : "")}>
+                         <Link href={link.href!}>{t(link.labelKey as any)}</Link>
                       </NavigationMenuLink>
                     </Link>
                   )}
@@ -367,5 +368,3 @@ export function Header() {
     </header>
   );
 }
-
-    
