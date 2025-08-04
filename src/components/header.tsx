@@ -3,7 +3,7 @@
 
 import Link from 'next/link';
 import React, { useState, useEffect } from 'react';
-import { Menu, Search, X, Globe, Bell, LogOut, LayoutDashboard, ArrowRight, Ticket, Newspaper, ChevronDown } from 'lucide-react';
+import { Menu, Search, X, Globe, Bell, LogOut, LayoutDashboard, ArrowRight, Newspaper } from 'lucide-react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Icons } from './icons';
@@ -31,6 +31,8 @@ import {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
+import { Ticket } from 'lucide-react';
+
 
 const navLinks = [
     { href: '/', labelKey: 'home' },
@@ -297,7 +299,7 @@ export function Header() {
                       </NavigationMenuContent>
                     </>
                   ) : (
-                    <Link href={link.href!} passHref>
+                    <Link href={link.href!} passHref legacyBehavior>
                       <NavigationMenuLink asChild className={cn(navigationMenuTriggerStyle(), pathname === link.href ? "bg-accent text-accent-foreground" : "")}>
                          <a>{t(link.labelKey as any)}</a>
                       </NavigationMenuLink>
