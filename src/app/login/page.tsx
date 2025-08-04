@@ -24,7 +24,7 @@ export default function LoginPage() {
     try {
       const email = role === 'admin' ? 'admin@example.com' : 'user@example.com';
       await signInWithEmail(email, 'password'); // Password can be anything for mock
-      router.push("/");
+      router.push("/dashboard");
        toast({
         title: "Login Successful",
         description: `You are now logged in as ${role}.`,
@@ -41,7 +41,7 @@ export default function LoginPage() {
   const handleGoogleSignIn = async () => {
     try {
       await signInWithGoogle();
-      router.push("/");
+      router.push("/dashboard");
     } catch (error: any) {
       toast({
         variant: "destructive",
