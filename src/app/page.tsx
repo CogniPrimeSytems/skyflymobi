@@ -703,14 +703,14 @@ export default function Home() {
                         <h3 className="font-headline text-2xl text-primary mb-4">Patrons</h3>
                         <p className="text-white/80 flex-grow">Become a patron of the club and enjoy exclusive benefits and recognition for your support.</p>
                         <Button className="w-full mt-6" variant="outline">
-                          Become a Patron
+                          Register as Patron
                         </Button>
                       </div>
                   </DialogTrigger>
                   <DialogContent className="max-h-[90vh] overflow-y-auto">
                     <DialogHeader className="text-center items-center">
                        <Icons.logo className="h-24 w-24 mb-4" />
-                      <DialogTitle>Become a Patron</DialogTitle>
+                      <DialogTitle>Patron Registration</DialogTitle>
                       <DialogDescription>
                         Fill out the form below to register your interest in becoming a patron.
                       </DialogDescription>
