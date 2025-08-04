@@ -1003,21 +1003,21 @@ const PackageForm = ({setOpen, userType, setPaymentOpen}: {setOpen: (open: boole
                       >
                       <FormItem>
                           <RadioGroupItem value="monthly" id="monthly" className="sr-only" />
-                          <Label htmlFor="monthly" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent [&:has([data-state=checked])]:border-primary [&:has([data-state=checked])]:bg-accent">
+                          <Label htmlFor="monthly" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent [&:has([data-state=checked])]:border-primary">
                               <h3 className="font-bold">Monthly</h3>
                               <p className="text-sm">R100/pm</p>
                           </Label>
                       </FormItem>
                       <FormItem>
                           <RadioGroupItem value="biannual" id="biannual" className="sr-only" />
-                           <Label htmlFor="biannual" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent [&:has([data-state=checked])]:border-primary [&:has([data-state=checked])]:bg-accent">
+                           <Label htmlFor="biannual" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent [&:has([data-state=checked])]:border-primary">
                               <h3 className="font-bold">6 Months</h3>
                               <p className="text-sm">R600</p>
                           </Label>
                       </FormItem>
                       <FormItem>
                           <RadioGroupItem value="annual" id="annual" className="sr-only" />
-                           <Label htmlFor="annual" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent [&:has([data-state=checked])]:border-primary [&:has([data-state=checked])]:bg-accent">
+                           <Label htmlFor="annual" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent [&:has([data-state=checked])]:border-primary">
                               <h3 className="font-bold">Annual</h3>
                               <p className="text-sm">R1200</p>
                           </Label>
@@ -1109,28 +1109,28 @@ const PaymentOptionsForm = ({setOpen, onSuccess}: {setOpen: (open: boolean) => v
                         >
                             <FormItem>
                                 <RadioGroupItem value="bank" id="bank" className="sr-only" />
-                                <Label htmlFor="bank" className="flex flex-col items-center justify-center rounded-md border-2 border-muted p-4 hover:bg-accent [&:has([data-state=checked])]:border-primary [&:has([data-state=checked])]:bg-accent h-28">
+                                <Label htmlFor="bank" className="flex flex-col items-center justify-center rounded-md border-2 border-muted p-4 hover:bg-accent [&:has([data-state=checked])]:border-primary h-28">
                                     <Landmark className="h-8 w-8 mb-2" />
                                     <h3 className="font-bold">Bank</h3>
                                 </Label>
                             </FormItem>
                             <FormItem>
                                 <RadioGroupItem value="momo" id="momo" className="sr-only" />
-                                <Label htmlFor="momo" className="flex flex-col items-center justify-center rounded-md border-2 border-muted p-4 hover:bg-accent [&:has([data-state=checked])]:border-primary [&:has([data-state=checked])]:bg-accent h-28">
+                                <Label htmlFor="momo" className="flex flex-col items-center justify-center rounded-md border-2 border-muted p-4 hover:bg-accent [&:has([data-state=checked])]:border-primary h-28">
                                     <Smartphone className="h-8 w-8 mb-2" />
                                     <h3 className="font-bold">MTN MoMo</h3>
                                 </Label>
                             </FormItem>
                             <FormItem>
                                 <RadioGroupItem value="emali" id="emali" className="sr-only" />
-                                <Label htmlFor="emali" className="flex flex-col items-center justify-center rounded-md border-2 border-muted p-4 hover:bg-accent [&:has([data-state=checked])]:border-primary [&:has([data-state=checked])]:bg-accent h-28">
+                                <Label htmlFor="emali" className="flex flex-col items-center justify-center rounded-md border-2 border-muted p-4 hover:bg-accent [&:has([data-state=checked])]:border-primary h-28">
                                     <Banknote className="h-8 w-8 mb-2" />
                                     <h3 className="font-bold">E-Mali</h3>
                                 </Label>
                             </FormItem>
                             <FormItem>
                                 <RadioGroupItem value="instacash" id="instacash" className="sr-only" />
-                                <Label htmlFor="instacash" className="flex flex-col items-center justify-center rounded-md border-2 border-muted p-4 hover:bg-accent [&:has([data-state=checked])]:border-primary [&:has([data-state=checked])]:bg-accent h-28">
+                                <Label htmlFor="instacash" className="flex flex-col items-center justify-center rounded-md border-2 border-muted p-4 hover:bg-accent [&:has([data-state=checked])]:border-primary h-28">
                                     <CreditCard className="h-8 w-8 mb-2" />
                                     <h3 className="font-bold">Instacash</h3>
                                 </Label>
@@ -1301,6 +1301,7 @@ export default function Home() {
   const [isPatronPaymentDialogOpen, setPatronPaymentDialogOpen] = useState(false);
   const [isSupporterPaymentDialogOpen, setSupporterPaymentDialogOpen] = useState(false);
   const [isSupporterCardDialogOpen, setSupporterCardDialogOpen] = useState(false);
+  const { toast } = useToast();
 
 
   return (
@@ -1324,11 +1325,11 @@ export default function Home() {
             <p className="mt-4 text-lg md:text-xl max-w-2xl mx-auto text-white">
               {t('heroSlogan')}
             </p>
-             <Link href="/news">
-              <Button size="lg" className="mt-8">
-                Read More <Newspaper className="ml-2" />
-              </Button>
-            </Link>
+            <Button asChild size="lg" className="mt-8">
+                <Link href="/news">
+                    Read More <Newspaper className="ml-2" />
+                </Link>
+            </Button>
           </div>
         </section>
 
@@ -1385,15 +1386,15 @@ export default function Home() {
                   </DialogContent>
                 </Dialog>
                 
-                 <div className="bg-black/30 backdrop-blur-md border border-primary/50 shadow-lg shadow-primary/20 hover:border-primary hover:shadow-primary/40 transition-all duration-300 rounded-2xl p-4 flex flex-col items-center text-center">
+                <div className="bg-black/30 backdrop-blur-md border border-primary/50 shadow-lg shadow-primary/20 hover:border-primary hover:shadow-primary/40 transition-all duration-300 rounded-2xl p-4 flex flex-col items-center text-center">
                    <Newspaper className="h-12 w-12 text-primary mb-3" />
                   <h3 className="font-headline text-xl text-primary mb-2">Latest News &amp; Newsletters</h3>
                    <p className="text-white/80 flex-grow text-sm">Stay informed with the latest club news, match reports, and transfer updates. Sign up for our newsletter to get it all delivered to your inbox.</p>
-                  <Link href="/news" className='w-full'>
-                    <Button className="w-full mt-4" variant="outline" size="sm">
-                        Read More
+                    <Button asChild className="w-full mt-4" variant="outline" size="sm">
+                        <Link href="/news">
+                            Read More
+                        </Link>
                     </Button>
-                  </Link>
                 </div>
             </div>
           </section>
