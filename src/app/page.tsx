@@ -16,6 +16,8 @@ import {
   Landmark,
   Smartphone,
   Phone,
+  CheckIcon,
+  ChevronsUpDown,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Icons } from '@/components/icons';
@@ -44,6 +46,9 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter }
 import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
 import { cn } from '@/lib/utils';
+import { countries } from '@/lib/countries';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem } from '@/components/ui/command';
 
 
 const currentYear = new Date().getFullYear();
@@ -235,31 +240,66 @@ const PatronForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void
             )}
         />
         {watchedIdType === 'passport' && (
-            <FormField
-              control={form.control}
-              name="country"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Country</FormLabel>
-                  <Select onValueChange={field.onChange} defaultValue={field.value}>
-                    <FormControl>
-                      <SelectTrigger>
-                        <SelectValue placeholder="Select your country" />
-                      </SelectTrigger>
-                    </FormControl>
-                    <SelectContent>
-                      <SelectItem value="South Africa">South Africa</SelectItem>
-                      <SelectItem value="Mozambique">Mozambique</SelectItem>
-                      <SelectItem value="Botswana">Botswana</SelectItem>
-                      <SelectItem value="Zimbabwe">Zimbabwe</SelectItem>
-                      <SelectItem value="United Kingdom">United Kingdom</SelectItem>
-                      <SelectItem value="United States">United States</SelectItem>
-                      <SelectItem value="Other">Other</SelectItem>
-                    </SelectContent>
-                  </Select>
-                  <FormMessage />
-                </FormItem>
-              )}
+             <FormField
+                control={form.control}
+                name="country"
+                render={({ field }) => (
+                  <FormItem className="flex flex-col">
+                    <FormLabel>Country</FormLabel>
+                    <Popover>
+                      <PopoverTrigger asChild>
+                        <FormControl>
+                          <Button
+                            variant="outline"
+                            role="combobox"
+                            className={cn(
+                              "w-full justify-between",
+                              !field.value && "text-muted-foreground"
+                            )}
+                          >
+                            {field.value
+                              ? countries.find(
+                                  (country) => country.value === field.value
+                                )?.label
+                              : "Select country"}
+                            <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+                          </Button>
+                        </FormControl>
+                      </PopoverTrigger>
+                      <PopoverContent className="w-[--radix-popover-trigger-width] max-h-[--radix-popover-content-available-height] p-0">
+                        <Command>
+                          <CommandInput placeholder="Search country..." />
+                          <CommandEmpty>No country found.</CommandEmpty>
+                          <CommandGroup>
+                             <div className="max-h-64 overflow-y-auto">
+                                {countries.map((country) => (
+                                <CommandItem
+                                    value={country.label}
+                                    key={country.value}
+                                    onSelect={() => {
+                                    form.setValue("country", country.value)
+                                    }}
+                                >
+                                    <CheckIcon
+                                    className={cn(
+                                        "mr-2 h-4 w-4",
+                                        country.value === field.value
+                                        ? "opacity-100"
+                                        : "opacity-0"
+                                    )}
+                                    />
+                                     <Image src={`https://flagcdn.com/w20/${country.value.toLowerCase()}.png`} alt={country.label} width={20} height={15} className="mr-2" />
+                                    {country.label}
+                                </CommandItem>
+                                ))}
+                            </div>
+                          </CommandGroup>
+                        </Command>
+                      </PopoverContent>
+                    </Popover>
+                    <FormMessage />
+                  </FormItem>
+                )}
             />
         )}
         <FormField
@@ -686,31 +726,66 @@ const SupporterForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => v
             )}
         />
          {watchedIdType === 'passport' && (
-            <FormField
-              control={form.control}
-              name="country"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Country</FormLabel>
-                  <Select onValueChange={field.onChange} defaultValue={field.value}>
-                    <FormControl>
-                      <SelectTrigger>
-                        <SelectValue placeholder="Select your country" />
-                      </SelectTrigger>
-                    </FormControl>
-                    <SelectContent>
-                       <SelectItem value="South Africa">South Africa</SelectItem>
-                      <SelectItem value="Mozambique">Mozambique</SelectItem>
-                      <SelectItem value="Botswana">Botswana</SelectItem>
-                      <SelectItem value="Zimbabwe">Zimbabwe</SelectItem>
-                      <SelectItem value="United Kingdom">United Kingdom</SelectItem>
-                      <SelectItem value="United States">United States</SelectItem>
-                      <SelectItem value="Other">Other</SelectItem>
-                    </SelectContent>
-                  </Select>
-                  <FormMessage />
-                </FormItem>
-              )}
+             <FormField
+                control={form.control}
+                name="country"
+                render={({ field }) => (
+                  <FormItem className="flex flex-col">
+                    <FormLabel>Country</FormLabel>
+                    <Popover>
+                      <PopoverTrigger asChild>
+                        <FormControl>
+                          <Button
+                            variant="outline"
+                            role="combobox"
+                            className={cn(
+                              "w-full justify-between",
+                              !field.value && "text-muted-foreground"
+                            )}
+                          >
+                            {field.value
+                              ? countries.find(
+                                  (country) => country.value === field.value
+                                )?.label
+                              : "Select country"}
+                            <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+                          </Button>
+                        </FormControl>
+                      </PopoverTrigger>
+                      <PopoverContent className="w-[--radix-popover-trigger-width] max-h-[--radix-popover-content-available-height] p-0">
+                        <Command>
+                          <CommandInput placeholder="Search country..." />
+                          <CommandEmpty>No country found.</CommandEmpty>
+                          <CommandGroup>
+                             <div className="max-h-64 overflow-y-auto">
+                                {countries.map((country) => (
+                                <CommandItem
+                                    value={country.label}
+                                    key={country.value}
+                                    onSelect={() => {
+                                    form.setValue("country", country.value)
+                                    }}
+                                >
+                                    <CheckIcon
+                                    className={cn(
+                                        "mr-2 h-4 w-4",
+                                        country.value === field.value
+                                        ? "opacity-100"
+                                        : "opacity-0"
+                                    )}
+                                    />
+                                     <Image src={`https://flagcdn.com/w20/${country.value.toLowerCase()}.png`} alt={country.label} width={20} height={15} className="mr-2" />
+                                    {country.label}
+                                </CommandItem>
+                                ))}
+                            </div>
+                          </CommandGroup>
+                        </Command>
+                      </PopoverContent>
+                    </Popover>
+                    <FormMessage />
+                  </FormItem>
+                )}
             />
         )}
         <FormField
