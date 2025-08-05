@@ -47,8 +47,6 @@ import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
 import { cn } from '@/lib/utils';
 import { countries } from '@/lib/countries';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
 import { useAuth } from '@/hooks/use-auth';
 
 
@@ -131,7 +129,6 @@ const communicationOptions = [
 
 const PatronForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void, setPackageOpen: (open: boolean) => void}) => {
   const { toast } = useToast();
-  const [countryPopoverOpen, setCountryPopoverOpen] = useState(false);
   const { signUpWithEmail } = useAuth();
 
   const form = useForm<PatronFormValues>({
@@ -260,63 +257,26 @@ const PatronForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void
                 control={form.control}
                 name="country"
                 render={({ field }) => (
-                  <FormItem className="flex flex-col">
+                  <FormItem>
                     <FormLabel>Country</FormLabel>
-                    <Popover open={countryPopoverOpen} onOpenChange={setCountryPopoverOpen}>
-                      <PopoverTrigger asChild>
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
-                          <Button
-                            variant="outline"
-                            role="combobox"
-                            className={cn(
-                              "w-full justify-between",
-                              !field.value && "text-muted-foreground"
-                            )}
-                          >
-                            {field.value
-                              ? countries.find(
-                                  (country) => country.value === field.value
-                                )?.label
-                              : "Select country"}
-                            <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
-                          </Button>
+                          <SelectTrigger>
+                            <SelectValue placeholder="Select a country" />
+                          </SelectTrigger>
                         </FormControl>
-                      </PopoverTrigger>
-                      <PopoverContent className="w-[--radix-popover-trigger-width] max-h-[--radix-popover-content-available-height] p-0">
-                        <Command>
-                          <CommandInput placeholder="Search country..." />
-                          <CommandList>
-                            <CommandEmpty>No country found.</CommandEmpty>
-                            <CommandGroup>
-                                {countries.map((country) => (
-                                <CommandItem
-                                    value={country.label}
-                                    key={country.value}
-                                    onSelect={() => {
-                                      form.setValue("country", country.value);
-                                      setCountryPopoverOpen(false);
-                                    }}
-                                >
-                                    <CheckIcon
-                                    className={cn(
-                                        "mr-2 h-4 w-4",
-                                        country.value === field.value
-                                        ? "opacity-100"
-                                        : "opacity-0"
-                                    )}
-                                    />
-                                    {country.label}
-                                </CommandItem>
-                                ))}
-                            </CommandGroup>
-                          </CommandList>
-                        </Command>
-                      </PopoverContent>
-                    </Popover>
+                        <SelectContent>
+                          {countries.map((country) => (
+                            <SelectItem key={country.value} value={country.value}>
+                              {country.label}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                    </Select>
                     <FormMessage />
                   </FormItem>
                 )}
-            />
+              />
         )}
         <FormField
           control={form.control}
@@ -632,7 +592,6 @@ type SupporterFormValues = z.infer<typeof supporterSchema>;
 
 const SupporterForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void, setPackageOpen: (open: boolean) => void}) => {
   const { toast } = useToast();
-  const [countryPopoverOpen, setCountryPopoverOpen] = useState(false);
   const { signUpWithEmail } = useAuth();
   const form = useForm<SupporterFormValues>({
     resolver: zodResolver(supporterSchema),
@@ -760,63 +719,26 @@ const SupporterForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => v
                 control={form.control}
                 name="country"
                 render={({ field }) => (
-                  <FormItem className="flex flex-col">
+                  <FormItem>
                     <FormLabel>Country</FormLabel>
-                    <Popover open={countryPopoverOpen} onOpenChange={setCountryPopoverOpen}>
-                      <PopoverTrigger asChild>
+                    <Select onValueChange={field.onChange} defaultValue={field.value}>
                         <FormControl>
-                          <Button
-                            variant="outline"
-                            role="combobox"
-                            className={cn(
-                              "w-full justify-between",
-                              !field.value && "text-muted-foreground"
-                            )}
-                          >
-                            {field.value
-                              ? countries.find(
-                                  (country) => country.value === field.value
-                                )?.label
-                              : "Select country"}
-                            <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
-                          </Button>
+                          <SelectTrigger>
+                            <SelectValue placeholder="Select a country" />
+                          </SelectTrigger>
                         </FormControl>
-                      </PopoverTrigger>
-                      <PopoverContent className="w-[--radix-popover-trigger-width] max-h-[--radix-popover-content-available-height] p-0">
-                        <Command>
-                          <CommandInput placeholder="Search country..." />
-                           <CommandList>
-                            <CommandEmpty>No country found.</CommandEmpty>
-                            <CommandGroup>
-                                {countries.map((country) => (
-                                <CommandItem
-                                    value={country.label}
-                                    key={country.value}
-                                    onSelect={() => {
-                                      form.setValue("country", country.value);
-                                      setCountryPopoverOpen(false);
-                                    }}
-                                >
-                                    <CheckIcon
-                                    className={cn(
-                                        "mr-2 h-4 w-4",
-                                        country.value === field.value
-                                        ? "opacity-100"
-                                        : "opacity-0"
-                                    )}
-                                    />
-                                    {country.label}
-                                </CommandItem>
-                                ))}
-                            </CommandGroup>
-                          </CommandList>
-                        </Command>
-                      </PopoverContent>
-                    </Popover>
+                        <SelectContent>
+                          {countries.map((country) => (
+                            <SelectItem key={country.value} value={country.value}>
+                              {country.label}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                    </Select>
                     <FormMessage />
                   </FormItem>
                 )}
-            />
+              />
         )}
         <FormField
           control={form.control}
@@ -1541,12 +1463,12 @@ export default function Home() {
       />
       <Dialog open={isPatronPackageDialogOpen} onOpenChange={setPatronPackageDialogOpen}>
        <DialogContent className="max-h-[90vh] overflow-y-auto">
-           <DialogHeader className="text-center items-center">
-               <DialogTitle>Choose Your Patronage Package</DialogTitle>
-               <DialogDescription>
-                   Select a subscription and complete the payment to join.
-               </DialogDescription>
-           </DialogHeader>
+            <DialogHeader className="text-center items-center">
+                <DialogTitle>Choose Your Patronage Package</DialogTitle>
+                <DialogDescription>
+                    Select a subscription and complete the payment to join.
+                </DialogDescription>
+            </DialogHeader>
            <PackageForm 
             setOpen={setPatronPackageDialogOpen} 
             userType="Patron" 
