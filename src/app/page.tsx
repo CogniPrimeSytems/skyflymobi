@@ -156,18 +156,26 @@ const PatronForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void
   const watchedCommunicationMethods = form.watch('communicationMethods');
 
   const onSubmit = async (data: PatronFormValues) => {
-    console.log("Patron Registration:", data);
-    const fullName = `${data.firstName} ${data.surname}`;
-    const email = data.email || `${data.firstName}.${data.surname}@example.com`.toLowerCase(); // Fallback email
-    await signUpWithEmail(email, 'password123', fullName); // Using a mock password
+    const fullName = `${data.firstName} ${data.surname}`.trim();
+    const email = data.email || `${data.firstName}.${data.surname}@example.com`.toLowerCase().replace(/\s+/g, ''); // Fallback email
     
-    toast({
-      title: "Registration Step 1 Complete!",
-      description: "Please select a patron package to continue.",
-    });
-    form.reset();
-    setOpen(false);
-    setPackageOpen(true);
+    try {
+        await signUpWithEmail(email, 'password123', fullName); // Using a mock password
+        
+        toast({
+          title: "Registration Step 1 Complete!",
+          description: "Please select a patron package to continue.",
+        });
+        form.reset();
+        setOpen(false);
+        setPackageOpen(true);
+    } catch(error: any) {
+        toast({
+            variant: "destructive",
+            title: "Registration Failed",
+            description: error.message || "An unexpected error occurred.",
+        });
+    }
   };
 
   return (
@@ -282,10 +290,10 @@ const PatronForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void
                              <div className="max-h-64 overflow-y-auto">
                                 {countries.map((country) => (
                                 <CommandItem
-                                    value={country.label}
+                                    value={country.value}
                                     key={country.value}
-                                    onSelect={() => {
-                                      form.setValue("country", country.value)
+                                    onSelect={(currentValue) => {
+                                      form.setValue("country", currentValue === field.value ? "" : currentValue)
                                       setCountryPopoverOpen(false)
                                     }}
                                 >
@@ -649,18 +657,26 @@ const SupporterForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => v
   const watchedCommunicationMethods = form.watch('communicationMethods');
 
   const onSubmit = async (data: SupporterFormValues) => {
-    console.log("Supporter Registration:", data);
-    const fullName = `${data.firstName} ${data.surname}`;
-    const email = data.email || `${data.firstName}.${data.surname}@example.com`.toLowerCase(); // Fallback email
-    await signUpWithEmail(email, 'password123', fullName); // Using a mock password
+    const fullName = `${data.firstName} ${data.surname}`.trim();
+    const email = data.email || `${data.firstName}.${data.surname}@example.com`.toLowerCase().replace(/\s+/g, ''); // Fallback email
+    
+    try {
+        await signUpWithEmail(email, 'password123', fullName); // Using a mock password
 
-    toast({
-      title: "Registration Step 1 Complete!",
-      description: "Please select a supporter package to continue.",
-    });
-    form.reset();
-    setOpen(false);
-    setPackageOpen(true);
+        toast({
+          title: "Registration Step 1 Complete!",
+          description: "Please select a supporter package to continue.",
+        });
+        form.reset();
+        setOpen(false);
+        setPackageOpen(true);
+    } catch(error: any) {
+         toast({
+            variant: "destructive",
+            title: "Registration Failed",
+            description: error.message || "An unexpected error occurred.",
+        });
+    }
   };
 
   return (
@@ -775,10 +791,10 @@ const SupporterForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => v
                              <div className="max-h-64 overflow-y-auto">
                                 {countries.map((country) => (
                                 <CommandItem
-                                    value={country.label}
+                                    value={country.value}
                                     key={country.value}
-                                    onSelect={() => {
-                                      form.setValue("country", country.value)
+                                    onSelect={(currentValue) => {
+                                      form.setValue("country", currentValue === field.value ? "" : currentValue)
                                       setCountryPopoverOpen(false)
                                     }}
                                 >
@@ -1528,5 +1544,3 @@ export default function Home() {
     </div>
   );
 }
-
-    

@@ -93,7 +93,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   }, []);
 
   const signUpWithEmail = async (email: string, pass: string, displayName?: string) => {
-    console.log("Mock sign up with:", email);
+    console.log("Mock sign up with:", email, displayName);
     const newUser = createMockUser(email, displayName);
     localStorage.setItem('user', JSON.stringify(newUser));
     setUser(newUser);
@@ -148,5 +148,3 @@ export const useAuth = () => {
   }
   return context;
 };
-
-    
