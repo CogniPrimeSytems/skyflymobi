@@ -35,24 +35,24 @@ import {
 const navLinks = [
     { href: '/', labelKey: 'home' },
     {
-        labelKey: 'aboutUs',
+        labelKey: 'ourClub',
         sublinks: [
-            { href: '/history', labelKey: 'clubHistory', description: 'Explore our rich legacy and milestones.' },
-            { href: '/board-of-directors', labelKey: 'boardOfDirectors', description: 'Meet the leaders guiding our club.' },
-            { href: '/management', labelKey: 'management', description: 'The team behind the team.' },
-            { href: '/ambassadors', labelKey: 'ambassadors', description: 'Our global representatives.' },
-            { href: '/royal-ranch', labelKey: 'royalRanch', description: 'Our state-of-the-art facility.' },
-            { href: '/highlanders-cares', labelKey: 'highlandersCares', description: 'Our commitment to the community.' },
+            { href: '/history', labelKey: 'clubHistory' },
+            { href: '/board-of-directors', labelKey: 'boardOfDirectors' },
+            { href: '/management', labelKey: 'management' },
+            { href: '/ambassadors', labelKey: 'ambassadors' },
+            { href: '/royal-ranch', labelKey: 'royalRanch' },
+            { href: '/highlanders-cares', labelKey: 'highlandersCares' },
         ]
     },
     { href: '/team', labelKey: 'ourTeam' },
     { href: '/matches', labelKey: 'fixturesResults' },
     {
-        labelKey: 'fanZone',
+        labelKey: 'community',
         sublinks: [
-             { href: '/fan-zone', labelKey: 'fanZone', description: 'Connect with fellow supporters.' },
-             { href: '/gallery', labelKey: 'gallery', description: 'View moments from our journey.' },
-             { href: '/news', labelKey: 'news', description: 'Stay up-to-date with the latest stories.' },
+             { href: '/fan-zone', labelKey: 'fanZone' },
+             { href: '/gallery', labelKey: 'gallery' },
+             { href: '/news', labelKey: 'news' },
         ]
     },
     { href: '/store', labelKey: 'shop' },
@@ -197,9 +197,9 @@ const ListItem = React.forwardRef<
           {...props}
         >
           <div className="text-sm font-medium leading-none">{title}</div>
-          <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
+           {children && <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
             {children}
-          </p>
+          </p>}
         </a>
       </NavigationMenuLink>
     </li>
@@ -339,9 +339,7 @@ export function Header() {
                             <Link key={sublink.href} href={sublink.href} passHref>
                               <ListItem
                                 title={t(sublink.labelKey as any)}
-                              >
-                                {t(sublink.description as any)}
-                              </ListItem>
+                              />
                             </Link>
                           ))}
                         </ul>
