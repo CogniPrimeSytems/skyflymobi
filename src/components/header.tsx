@@ -37,12 +37,12 @@ const navLinks = [
     {
         labelKey: 'aboutUs',
         sublinks: [
-            { href: '/history', labelKey: 'clubHistory', description: 'Explore our rich legacy and milestones.' },
-            { href: '/board-of-directors', labelKey: 'boardOfDirectors', description: 'Meet the leaders guiding our club.' },
-            { href: '/management', labelKey: 'management', description: 'The team behind the team.' },
-            { href: '/ambassadors', labelKey: 'ambassadors', description: 'Our representatives across the globe.' },
-            { href: '/royal-ranch', labelKey: 'royalRanch', description: 'Discover our state-of-the-art facilities.' },
-            { href: '/ram-cares', labelKey: 'ramCares', description: 'Our commitment to the community.' },
+            { href: '/history', labelKey: 'clubHistory' },
+            { href: '/board-of-directors', labelKey: 'boardOfDirectors' },
+            { href: '/management', labelKey: 'management' },
+            { href: '/ambassadors', labelKey: 'ambassadors' },
+            { href: '/royal-ranch', labelKey: 'royalRanch' },
+            { href: '/highlanders-cares', labelKey: 'highlandersCares' },
         ]
     },
     { href: '/gallery', labelKey: 'gallery' },
@@ -334,9 +334,7 @@ export function Header() {
                             <Link key={sublink.href} href={sublink.href} passHref>
                               <ListItem
                                 title={t(sublink.labelKey as any)}
-                              >
-                                {sublink.description}
-                              </ListItem>
+                              />
                             </Link>
                           ))}
                         </ul>
