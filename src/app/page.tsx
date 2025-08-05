@@ -293,7 +293,7 @@ const PatronForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void
                                     value={country.value}
                                     key={country.value}
                                     onSelect={(currentValue) => {
-                                      form.setValue("country", currentValue === field.value ? "" : currentValue)
+                                      form.setValue("country", currentValue === field.value ? "" : currentValue.toUpperCase())
                                       setCountryPopoverOpen(false)
                                     }}
                                 >
@@ -794,7 +794,7 @@ const SupporterForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => v
                                     value={country.value}
                                     key={country.value}
                                     onSelect={(currentValue) => {
-                                      form.setValue("country", currentValue === field.value ? "" : currentValue)
+                                      form.setValue("country", currentValue === field.value ? "" : currentValue.toUpperCase())
                                       setCountryPopoverOpen(false)
                                     }}
                                 >
@@ -1070,7 +1070,7 @@ const SupporterForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => v
 }
 
 const packageSchema = z.object({
-  package: z.enum(['monthly', 'biannual', 'annual'], { required_error: 'Please select a package.' }),
+  package: z.enum(['monthly'], { required_error: 'Please select a package.' }),
 });
 
 type PackageFormValues = z.infer<typeof packageSchema>;
@@ -1203,29 +1203,25 @@ const PaymentOptionsForm = ({setOpen, onSuccess}: {setOpen: (open: boolean) => v
                             <FormItem>
                                 <RadioGroupItem value="bank" id="bank" className="sr-only" />
                                 <Label htmlFor="bank" className="flex flex-col items-center justify-center rounded-md border-2 border-muted p-4 hover:bg-accent [&:has([data-state=checked])]:border-primary h-28">
-                                    <Landmark className="h-8 w-8 mb-2" />
-                                    <h3 className="font-bold">Bank Card</h3>
+                                    <Image src="/visa.jpg" alt="Visa" data-ai-hint="visa logo" width={80} height={40} objectFit="contain" />
                                 </Label>
                             </FormItem>
                             <FormItem>
                                 <RadioGroupItem value="momo" id="momo" className="sr-only" />
                                 <Label htmlFor="momo" className="flex flex-col items-center justify-center rounded-md border-2 border-muted p-4 hover:bg-accent [&:has([data-state=checked])]:border-primary h-28">
-                                    <Smartphone className="h-8 w-8 mb-2" />
-                                    <h3 className="font-bold">MTN MoMo</h3>
+                                    <Image src="/momo.jpg" alt="MTN MoMo" data-ai-hint="momo logo" width={80} height={40} objectFit="contain" />
                                 </Label>
                             </FormItem>
                             <FormItem>
                                 <RadioGroupItem value="emali" id="emali" className="sr-only" />
                                 <Label htmlFor="emali" className="flex flex-col items-center justify-center rounded-md border-2 border-muted p-4 hover:bg-accent [&:has([data-state=checked])]:border-primary h-28">
-                                    <Banknote className="h-8 w-8 mb-2" />
-                                    <h3 className="font-bold">E-Mali</h3>
+                                   <Image src="/emali.jpg" alt="E-Mali" data-ai-hint="emali logo" width={80} height={40} objectFit="contain" />
                                 </Label>
                             </FormItem>
                             <FormItem>
                                 <RadioGroupItem value="instacash" id="instacash" className="sr-only" />
                                 <Label htmlFor="instacash" className="flex flex-col items-center justify-center rounded-md border-2 border-muted p-4 hover:bg-accent [&:has([data-state=checked])]:border-primary h-28">
-                                    <CreditCard className="h-8 w-8 mb-2" />
-                                    <h3 className="font-bold">Instacash</h3>
+                                    <Image src="/insta.jpg" alt="Instacash" data-ai-hint="instacash logo" width={80} height={40} objectFit="contain" />
                                 </Label>
                             </FormItem>
                         </RadioGroup>
