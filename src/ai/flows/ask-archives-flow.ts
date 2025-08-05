@@ -1,3 +1,4 @@
+
 'use server';
 /**
  * @fileOverview An AI agent that can answer questions about the club's history.
@@ -59,6 +60,9 @@ const askArchivesFlow = ai.defineFlow(
         timeline: clubHistory.timeline,
         legends: clubHistory.legends,
     });
-    return output!;
+    if (output === null) {
+      return "I'm sorry, I couldn't find an answer to that in the archives. Please try asking another question about the club's history.";
+    }
+    return output;
   }
 );
