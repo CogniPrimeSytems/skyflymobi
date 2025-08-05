@@ -5,6 +5,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import {
+  ArrowLeft,
   ArrowRight,
   Ticket,
   Users,
@@ -1075,7 +1076,7 @@ const packageSchema = z.object({
 
 type PackageFormValues = z.infer<typeof packageSchema>;
 
-const PackageForm = ({setOpen, userType, setPaymentOpen}: {setOpen: (open: boolean) => void, userType: 'Patron' | 'Supporter', setPaymentOpen: (open: boolean) => void}) => {
+const PackageForm = ({setOpen, userType, setPaymentOpen, onBack}: {setOpen: (open: boolean) => void, userType: 'Patron' | 'Supporter', setPaymentOpen: (open: boolean) => void, onBack: () => void}) => {
   const { toast } = useToast();
   const form = useForm<PackageFormValues>({
     resolver: zodResolver(packageSchema),
@@ -1123,6 +1124,9 @@ const PackageForm = ({setOpen, userType, setPaymentOpen}: {setOpen: (open: boole
         />
         
         <DialogFooter>
+          <Button type="button" variant="outline" onClick={onBack}>
+            <ArrowLeft className="mr-2" /> Back
+          </Button>
           <Button type="submit">Confirm Subscription</Button>
         </DialogFooter>
        </form>
@@ -1159,7 +1163,7 @@ const paymentSchema = z.object({
 
 type PaymentFormValues = z.infer<typeof paymentSchema>;
 
-const PaymentOptionsForm = ({setOpen, onSuccess}: {setOpen: (open: boolean) => void, onSuccess: () => void}) => {
+const PaymentOptionsForm = ({setOpen, onSuccess, onBack}: {setOpen: (open: boolean) => void, onSuccess: () => void, onBack: () => void}) => {
   const { toast } = useToast();
   const form = useForm<PaymentFormValues>({
     resolver: zodResolver(paymentSchema),
@@ -1306,6 +1310,9 @@ const PaymentOptionsForm = ({setOpen, onSuccess}: {setOpen: (open: boolean) => v
         )}
 
         <DialogFooter>
+          <Button type="button" variant="outline" onClick={onBack}>
+            <ArrowLeft className="mr-2" /> Back
+          </Button>
           <Button type="submit" disabled={!watchedPaymentMethod}>
             Proceed
           </Button>
@@ -1495,7 +1502,15 @@ export default function Home() {
                    Select a subscription and complete the payment to join.
                </DialogDescription>
            </DialogHeader>
-           <PackageForm setOpen={setPatronPackageDialogOpen} userType="Patron" setPaymentOpen={setPatronPaymentDialogOpen} />
+           <PackageForm 
+            setOpen={setPatronPackageDialogOpen} 
+            userType="Patron" 
+            setPaymentOpen={setPatronPaymentDialogOpen} 
+            onBack={() => {
+              setPatronPackageDialogOpen(false);
+              setPatronDialogOpen(true);
+            }}
+           />
        </DialogContent>
      </Dialog>
       <Dialog open={isPatronPaymentDialogOpen} onOpenChange={setPatronPaymentDialogOpen}>
@@ -1506,9 +1521,16 @@ export default function Home() {
                     Choose your preferred payment option to continue.
                 </DialogDescription>
             </DialogHeader>
-            <PaymentOptionsForm setOpen={setPatronPaymentDialogOpen} onSuccess={() => {
-                setPatronCardDialogOpen(true);
-            }} />
+            <PaymentOptionsForm 
+                setOpen={setPatronPaymentDialogOpen} 
+                onSuccess={() => {
+                    setPatronCardDialogOpen(true);
+                }}
+                onBack={() => {
+                    setPatronPaymentDialogOpen(false);
+                    setPatronPackageDialogOpen(true);
+                }}
+            />
         </DialogContent>
       </Dialog>
       <Dialog open={isSupporterPackageDialogOpen} onOpenChange={setSupporterPackageDialogOpen}>
@@ -1519,7 +1541,15 @@ export default function Home() {
                     Select a subscription and complete the payment to join.
                 </DialogDescription>
             </DialogHeader>
-            <PackageForm setOpen={setSupporterPackageDialogOpen} userType="Supporter" setPaymentOpen={setSupporterPaymentDialogOpen} />
+            <PackageForm 
+                setOpen={setSupporterPackageDialogOpen} 
+                userType="Supporter" 
+                setPaymentOpen={setSupporterPaymentDialogOpen}
+                onBack={() => {
+                    setSupporterPackageDialogOpen(false);
+                    setSupporterDialogOpen(true);
+                }}
+            />
         </DialogContent>
       </Dialog>
       <Dialog open={isSupporterPaymentDialogOpen} onOpenChange={setSupporterPaymentDialogOpen}>
@@ -1530,9 +1560,16 @@ export default function Home() {
                    Choose your preferred payment option to continue.
                </DialogDescription>
            </DialogHeader>
-           <PaymentOptionsForm setOpen={setSupporterPaymentDialogOpen} onSuccess={() => {
+           <PaymentOptionsForm 
+            setOpen={setSupporterPaymentDialogOpen} 
+            onSuccess={() => {
                setSupporterCardDialogOpen(true);
-           }} />
+            }}
+            onBack={() => {
+                setSupporterPaymentDialogOpen(false);
+                setSupporterPackageDialogOpen(true);
+            }}
+           />
        </DialogContent>
      </Dialog>
       <SupporterCardDialog open={isSupporterCardDialogOpen} setOpen={setSupporterCardDialogOpen} />
