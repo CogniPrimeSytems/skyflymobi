@@ -4,12 +4,12 @@ import { Users } from "lucide-react";
 import Image from "next/image";
 
 const managementTeam = [
-  { name: "Vusumuzi 'Vusi' Mavuso", role: "General Manager", image: "https://placehold.co/400x400.png", hint: "man smiling" },
-  { name: "Zodwa Khumalo", role: "Head of Operations", image: "https://placehold.co/400x400.png", hint: "woman professional" },
-  { name: "Mandla Sibeko", role: "Technical Director", image: "https://placehold.co/400x400.png", hint: "male coach" },
+  { name: "Kenneth Dlamini", role: "General Manager", image: "https://placehold.co/400x400.png", hint: "man smiling" },
+  { name: "Celucolo 'Dino' Dlamini", role: "Head of Operations & CEO", image: "https://placehold.co/400x400.png", hint: "woman professional" },
+  { name: "Solomon 'Solly' Luvhengo", role: "Technical Director", image: "https://placehold.co/400x400.png", hint: "male coach" },
   { name: "Fikile Nkosi", role: "Marketing Manager", image: "https://placehold.co/400x400.png", hint: "professional woman" },
   { name: "Sifiso Dlamini", role: "Youth Academy Director", image: "https://placehold.co/400x400.png", hint: "man outside" },
-  { name: "Thandiwe Mkhabela", role: "Communications Officer", image: "https://placehold.co/400x400.png", hint: "woman smiling" },
+  { name: "Paul 'Cruiser' Manual", role: "Logistics Manager", image: "https://placehold.co/400x400.png", hint: "man professional" },
 ];
 
 export default function ManagementPage() {

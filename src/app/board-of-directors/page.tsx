@@ -5,12 +5,12 @@ import { User } from "lucide-react";
 import Image from "next/image";
 
 const boardMembers = [
-    { name: "Sibusiso Mthethwa", title: "Chairman", image: "https://placehold.co/400x400.png", hint: "male executive" },
-    { name: "Nomusa Dlamini", title: "Vice-Chairperson", image: "https://placehold.co/400x400.png", hint: "female executive" },
-    { name: "Thabo Mkhize", title: "Chief Executive Officer", image: "https://placehold.co/400x400.png", hint: "male corporate" },
-    { name: "Lerato Mokoena", title: "Director of Football", image: "https://placehold.co/400x400.png", hint: "female corporate" },
-    { name: "Bongani Shongwe", title: "Treasurer", image: "https://placehold.co/400x400.png", hint: "executive portrait" },
+    { name: "Chief Ally Kgomongwe", title: "Managing Director", image: "https://placehold.co/400x400.png", hint: "male executive" },
+    { name: "Benson Dlamini", title: "Board of Directors Secretary", image: "https://placehold.co/400x400.png", hint: "male corporate" },
+    { name: "Musa Masuku", title: "Board Member", image: "https://placehold.co/400x400.png", hint: "executive portrait" },
+    { name: "Bongani Shongwe", title: "Board Member", image: "https://placehold.co/400x400.png", hint: "male corporate professional" },
     { name: "Nandi Zulu", title: "Board Member", image: "https://placehold.co/400x400.png", hint: "corporate woman" },
+    { name: "Lerato Mokoena", title: "Board Member", image: "https://placehold.co/400x400.png", hint: "female corporate" },
 ];
 
 export default function BoardOfDirectorsPage() {

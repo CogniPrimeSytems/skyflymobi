@@ -7,18 +7,18 @@ import Image from 'next/image';
 const initiatives = [
     {
         icon: Users,
-        title: "Youth Soccer Clinics",
-        description: "Providing free, professional soccer coaching to underprivileged children in communities across Eswatini.",
+        title: "Youth Soccer Development",
+        description: "Providing free, professional soccer coaching and life skills training to underprivileged children in communities across Eswatini.",
     },
     {
         icon: GraduationCap,
-        title: "Educational Scholarships",
-        description: "Funding educational opportunities for promising young students and athletes to help them achieve their dreams.",
+        title: "Educational Support",
+        description: "Funding educational opportunities, from school fees to university scholarships, for promising young students and athletes.",
     },
     {
         icon: HandHelping,
-        title: "Community Outreach",
-        description: "Partnering with local charities to support food drives, health screenings, and infrastructure projects.",
+        title: "Community Upliftment",
+        description: "Partnering with local charities to support food drives, health screenings, and infrastructure projects in vulnerable communities.",
     },
 ];
 
@@ -31,7 +31,7 @@ export default function RamCaresPage() {
           RAM CARES
         </h1>
         <p className="mt-4 text-lg text-muted-foreground max-w-3xl mx-auto">
-          Our commitment to uplifting the communities that support us. RAM CARES is the heart of our social responsibility.
+          Our commitment to uplifting the communities that support us. RAM CARES is the heart of our social responsibility, driven by our MD Chief Ally Kgomongwe.
         </p>
       </div>
 

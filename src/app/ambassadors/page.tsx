@@ -5,25 +5,32 @@ import { Globe } from "lucide-react";
 
 const ambassadors = [
   {
-    name: "Jabulani 'Jabu' Maseko",
-    region: "South Africa",
-    bio: "A former club captain, Jabu now promotes the Highlanders brand and scouts for talent in the Gauteng region.",
+    name: "Jabulani 'JBC' Maseko",
+    region: "South Africa (Gauteng)",
+    bio: "A former club captain and legend, 'JBC' now promotes the Highlanders brand and scouts for talent in the Gauteng region.",
     avatar: "https://placehold.co/100x100.png",
     avatarHint: "man portrait"
   },
   {
     name: "Nandi Dlamini",
-    region: "United Kingdom",
-    bio: "Based in London, Nandi organizes supporter events and forges partnerships with UK-based organizations.",
+    region: "United Kingdom (London)",
+    bio: "Based in London, Nandi organizes supporter events for the diaspora and forges partnerships with UK-based organizations.",
     avatar: "https://placehold.co/100x100.png",
     avatarHint: "woman portrait"
   },
   {
     name: "Sipho 'Skhokho' Gamedze",
-    region: "United States",
-    bio: "A lifelong fan living in Texas, Skhokho manages the official US supporters club and charity events.",
+    region: "United States (Dallas, TX)",
+    bio: "A lifelong fan living in Texas, 'Skhokho' manages the official US supporters club and coordinates charity events.",
     avatar: "https://placehold.co/100x100.png",
     avatarHint: "male portrait"
+  },
+   {
+    name: "Zodwa Mahlangu",
+    region: "Mozambique (Maputo)",
+    bio: "Zodwa connects with our Mozambican fanbase and builds relationships with local football clubs and businesses.",
+    avatar: "https://placehold.co/100x100.png",
+    avatarHint: "professional woman"
   },
 ];
 
