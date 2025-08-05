@@ -336,11 +336,11 @@ export function Header() {
                       <NavigationMenuContent>
                         <ul className="grid w-[400px] gap-3 p-4 md:w-[250px] lg:w-[300px] ">
                           {link.sublinks.map((sublink) => (
-                            <Link key={sublink.href} href={sublink.href} passHref>
-                              <ListItem
-                                title={t(sublink.labelKey as any)}
-                              />
-                            </Link>
+                            <ListItem
+                              key={sublink.href}
+                              href={sublink.href}
+                              title={t(sublink.labelKey as any)}
+                            />
                           ))}
                         </ul>
                       </NavigationMenuContent>
