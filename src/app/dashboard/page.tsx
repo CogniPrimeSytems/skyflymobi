@@ -722,12 +722,14 @@ const AdminDashboard = () => {
 }
 
 const UserDashboard = () => {
-    const { user } = useAuth();
+    const { user, updateUser } = useAuth();
     const [isFlipped, setIsFlipped] = useState(false);
     
     // User profile state
-    const [nickname, setNickname] = useState('');
+    const [nickname, setNickname] = useState(user?.displayName?.startsWith('mock-user-') ? '' : user?.displayName || '');
     const [profilePic, setProfilePic] = useState<string | null>(user?.photoURL || null);
+    const [membershipId, setMembershipId] = useState('');
+
 
     const paymentHistory = [
       {id: 1, date: "2024-05-01", amount: "R100.00", description: "Monthly Subscription", status: "Paid"},
@@ -735,16 +737,37 @@ const UserDashboard = () => {
       {id: 3, date: "2024-03-01", amount: "R100.00", description: "Monthly Subscription", status: "Paid"},
     ]
 
+    useEffect(() => {
+        // Generate a random membership ID when the component mounts
+        const generateId = () => {
+            const randomPart = Math.floor(10000 + Math.random() * 90000);
+            setMembershipId(`MHL-${randomPart}`);
+        };
+        generateId();
+    }, []);
+
     const handleProfilePicChange = (e: ChangeEvent<HTMLInputElement>) => {
         if (e.target.files && e.target.files[0]) {
             const file = e.target.files[0];
             const reader = new FileReader();
             reader.onloadend = () => {
-                setProfilePic(reader.result as string);
+                const newProfilePic = reader.result as string;
+                setProfilePic(newProfilePic);
+                if (user) {
+                    updateUser({ ...user, photoURL: newProfilePic });
+                }
             };
             reader.readAsDataURL(file);
         }
     };
+    
+    const handleNameChange = (e: ChangeEvent<HTMLInputElement>) => {
+        const newNickname = e.target.value;
+        setNickname(newNickname);
+        if (user) {
+            updateUser({ ...user, displayName: newNickname });
+        }
+    }
     
     const fileInputRef = React.useRef<HTMLInputElement>(null);
 
@@ -794,19 +817,17 @@ const UserDashboard = () => {
                                         </div>
                                         <div className="grid grid-cols-4 items-center gap-4">
                                             <Label htmlFor="name" className="text-right">Name</Label>
-                                            <Input id="name" defaultValue={user?.displayName || ''} disabled className="col-span-3" />
+                                            <Input id="name" value={nickname} onChange={handleNameChange} placeholder="Enter your display name" className="col-span-3" />
                                         </div>
                                         <div className="grid grid-cols-4 items-center gap-4">
                                             <Label htmlFor="email" className="text-right">Email</Label>
                                             <Input id="email" defaultValue={user?.email || ''} disabled className="col-span-3" />
                                         </div>
-                                         <div className="grid grid-cols-4 items-center gap-4">
-                                            <Label htmlFor="nickname" className="text-right">Nickname</Label>
-                                            <Input id="nickname" value={nickname} onChange={(e) => setNickname(e.target.value)} placeholder="e.g. 'The Bull'" className="col-span-3" />
-                                        </div>
                                     </div>
                                     <DialogFooter>
-                                        <Button type="submit">Save changes</Button>
+                                        <DialogClose asChild>
+                                            <Button type="submit">Save changes</Button>
+                                        </DialogClose>
                                     </DialogFooter>
                                 </DialogContent>
                             </Dialog>
@@ -845,7 +866,7 @@ const UserDashboard = () => {
                                         <DialogTitle>Membership Details</DialogTitle>
                                     </DialogHeader>
                                     <div className="space-y-2 py-4">
-                                      <p className="flex justify-between"><strong>Membership ID:</strong> <span>MHL-12345</span></p>
+                                      <p className="flex justify-between"><strong>Membership ID:</strong> <span>{membershipId}</span></p>
                                       <p className="flex justify-between"><strong>Member Since:</strong> <span>Jan 1, 2024</span></p>
                                       <p className="flex justify-between"><strong>Tier:</strong> <Badge>Gold</Badge></p>
                                       <p className="flex justify-between"><strong>Next Renewal:</strong> <span>Jan 1, 2025</span></p>
@@ -896,8 +917,11 @@ const UserDashboard = () => {
                         >
                             <div className="absolute inset-0">
                                 <Image src="/1.png" alt="Supporter Card Front" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
-                                <div className="absolute bottom-[10%] right-4 text-primary text-left">
-                                    <p className="font-bold text-lg">{(user?.displayName || 'Shaun Mkhize').toUpperCase()}</p>
+                                <div className="absolute bottom-[10%] left-4 text-primary text-left">
+                                    <p className="font-bold text-lg">{(nickname || user?.displayName || 'CARD HOLDER').toUpperCase()}</p>
+                                </div>
+                                <div className="absolute top-4 right-4 text-white/80 font-mono text-sm">
+                                    <p>{membershipId}</p>
                                 </div>
                             </div>
                             <div className="absolute inset-0 h-full w-full rounded-xl [transform:rotateY(180deg)] [backface-visibility:hidden]">
@@ -945,6 +969,8 @@ export default function DashboardPage() {
 
 
 
+
+    
 
     
 

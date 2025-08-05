@@ -49,6 +49,7 @@ import { cn } from '@/lib/utils';
 import { countries } from '@/lib/countries';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem } from '@/components/ui/command';
+import { useAuth } from '@/hooks/use-auth';
 
 
 const currentYear = new Date().getFullYear();
@@ -131,6 +132,8 @@ const communicationOptions = [
 const PatronForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void, setPackageOpen: (open: boolean) => void}) => {
   const { toast } = useToast();
   const [countryPopoverOpen, setCountryPopoverOpen] = useState(false);
+  const { signUpWithEmail } = useAuth();
+
   const form = useForm<PatronFormValues>({
     resolver: zodResolver(patronSchema),
     defaultValues: {
@@ -152,8 +155,12 @@ const PatronForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void
   const watchedIdType = form.watch('idType');
   const watchedCommunicationMethods = form.watch('communicationMethods');
 
-  const onSubmit = (data: PatronFormValues) => {
+  const onSubmit = async (data: PatronFormValues) => {
     console.log("Patron Registration:", data);
+    const fullName = `${data.firstName} ${data.surname}`;
+    const email = data.email || `${data.firstName}.${data.surname}@example.com`.toLowerCase(); // Fallback email
+    await signUpWithEmail(email, 'password123', fullName); // Using a mock password
+    
     toast({
       title: "Registration Step 1 Complete!",
       description: "Please select a patron package to continue.",
@@ -275,10 +282,10 @@ const PatronForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void
                              <div className="max-h-64 overflow-y-auto">
                                 {countries.map((country) => (
                                 <CommandItem
-                                    value={country.value}
+                                    value={country.label}
                                     key={country.value}
-                                    onSelect={(currentValue) => {
-                                      form.setValue("country", currentValue === field.value ? "" : currentValue)
+                                    onSelect={() => {
+                                      form.setValue("country", country.value)
                                       setCountryPopoverOpen(false)
                                     }}
                                 >
@@ -619,6 +626,7 @@ type SupporterFormValues = z.infer<typeof supporterSchema>;
 const SupporterForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void, setPackageOpen: (open: boolean) => void}) => {
   const { toast } = useToast();
   const [countryPopoverOpen, setCountryPopoverOpen] = useState(false);
+  const { signUpWithEmail } = useAuth();
   const form = useForm<SupporterFormValues>({
     resolver: zodResolver(supporterSchema),
     defaultValues: {
@@ -640,8 +648,12 @@ const SupporterForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => v
   const watchedIdType = form.watch('idType');
   const watchedCommunicationMethods = form.watch('communicationMethods');
 
-  const onSubmit = (data: SupporterFormValues) => {
+  const onSubmit = async (data: SupporterFormValues) => {
     console.log("Supporter Registration:", data);
+    const fullName = `${data.firstName} ${data.surname}`;
+    const email = data.email || `${data.firstName}.${data.surname}@example.com`.toLowerCase(); // Fallback email
+    await signUpWithEmail(email, 'password123', fullName); // Using a mock password
+
     toast({
       title: "Registration Step 1 Complete!",
       description: "Please select a supporter package to continue.",
@@ -763,10 +775,10 @@ const SupporterForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => v
                              <div className="max-h-64 overflow-y-auto">
                                 {countries.map((country) => (
                                 <CommandItem
-                                    value={country.value}
+                                    value={country.label}
                                     key={country.value}
-                                    onSelect={(currentValue) => {
-                                      form.setValue("country", currentValue === field.value ? "" : currentValue)
+                                    onSelect={() => {
+                                      form.setValue("country", country.value)
                                       setCountryPopoverOpen(false)
                                     }}
                                 >
@@ -1516,3 +1528,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
