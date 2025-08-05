@@ -238,60 +238,186 @@ const AdminDashboard = () => {
 
           <TabsContent value="overview" className="space-y-4">
             <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-                <Card>
-                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium">
-                      Total Revenue
-                    </CardTitle>
-                    <DollarSign className="h-4 w-4 text-muted-foreground" />
-                  </CardHeader>
-                  <CardContent>
-                    <div className="text-2xl font-bold">{totalRevenue}</div>
-                    <p className="text-xs text-muted-foreground">
-                      +20.1% from last month
-                    </p>
-                  </CardContent>
-                </Card>
-                <Card>
-                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium">
-                      Memberships
-                    </CardTitle>
-                    <Users className="h-4 w-4 text-muted-foreground" />
-                  </CardHeader>
-                  <CardContent>
-                    <div className="text-2xl font-bold">+2350</div>
-                    <p className="text-xs text-muted-foreground">
-                      +180.1% from last month
-                    </p>
-                  </CardContent>
-                </Card>
-                <Card>
-                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium">Ticket Sales</CardTitle>
-                    <CreditCard className="h-4 w-4 text-muted-foreground" />
-                  </CardHeader>
-                  <CardContent>
-                    <div className="text-2xl font-bold">+12,234</div>
-                    <p className="text-xs text-muted-foreground">
-                      +19% from last month
-                    </p>
-                  </CardContent>
-                </Card>
-                <Card>
-                  <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                    <CardTitle className="text-sm font-medium">
-                      Online Activity
-                    </CardTitle>
-                    <Activity className="h-4 w-4 text-muted-foreground" />
-                  </CardHeader>
-                  <CardContent>
-                    <div className="text-2xl font-bold">+573</div>
-                    <p className="text-xs text-muted-foreground">
-                      +201 since last hour
-                    </p>
-                  </CardContent>
-                </Card>
+               <Dialog>
+                 <DialogTrigger asChild>
+                    <Card className="cursor-pointer hover:shadow-lg hover:border-primary transition-all">
+                      <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                        <CardTitle className="text-sm font-medium">
+                          Total Revenue
+                        </CardTitle>
+                        <DollarSign className="h-4 w-4 text-muted-foreground" />
+                      </CardHeader>
+                      <CardContent>
+                        <div className="text-2xl font-bold">{totalRevenue}</div>
+                        <p className="text-xs text-muted-foreground">
+                          +20.1% from last month
+                        </p>
+                      </CardContent>
+                    </Card>
+                 </DialogTrigger>
+                 <DialogContent>
+                    <DialogHeader>
+                        <DialogTitle>Revenue Breakdown</DialogTitle>
+                        <DialogDescription>Details of revenue sources for the last month.</DialogDescription>
+                    </DialogHeader>
+                    <Table>
+                        <TableHeader>
+                            <TableRow>
+                                <TableHead>Source</TableHead>
+                                <TableHead className="text-right">Amount</TableHead>
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                            <TableRow>
+                                <TableCell>Ticket Sales</TableCell>
+                                <TableCell className="text-right">R 125,430.00</TableCell>
+                            </TableRow>
+                             <TableRow>
+                                <TableCell>Merchandise</TableCell>
+                                <TableCell className="text-right">R 89,210.50</TableCell>
+                            </TableRow>
+                             <TableRow>
+                                <TableCell>Memberships</TableCell>
+                                <TableCell className="text-right">R 210,800.00</TableCell>
+                            </TableRow>
+                             <TableRow>
+                                <TableCell className="font-bold">Total</TableCell>
+                                <TableCell className="text-right font-bold">R 425,440.50</TableCell>
+                            </TableRow>
+                        </TableBody>
+                    </Table>
+                 </DialogContent>
+               </Dialog>
+                <Dialog>
+                  <DialogTrigger asChild>
+                    <Card className="cursor-pointer hover:shadow-lg hover:border-primary transition-all">
+                      <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                        <CardTitle className="text-sm font-medium">
+                          Memberships
+                        </CardTitle>
+                        <Users className="h-4 w-4 text-muted-foreground" />
+                      </CardHeader>
+                      <CardContent>
+                        <div className="text-2xl font-bold">+2350</div>
+                        <p className="text-xs text-muted-foreground">
+                          +180.1% from last month
+                        </p>
+                      </CardContent>
+                    </Card>
+                  </DialogTrigger>
+                  <DialogContent>
+                    <DialogHeader>
+                        <DialogTitle>Membership Details</DialogTitle>
+                        <DialogDescription>New memberships in the last 30 days.</DialogDescription>
+                    </DialogHeader>
+                    <Table>
+                        <TableHeader>
+                            <TableRow>
+                                <TableHead>Tier</TableHead>
+                                <TableHead className="text-right">New Members</TableHead>
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                            <TableRow>
+                                <TableCell>Gold</TableCell>
+                                <TableCell className="text-right">50</TableCell>
+                            </TableRow>
+                            <TableRow>
+                                <TableCell>Silver</TableCell>
+                                <TableCell className="text-right">250</TableCell>
+                            </TableRow>
+                             <TableRow>
+                                <TableCell>Bronze</TableCell>
+                                <TableCell className="text-right">2050</TableCell>
+                            </TableRow>
+                            <TableRow>
+                                <TableCell className="font-bold">Total</TableCell>
+                                <TableCell className="text-right font-bold">2350</TableCell>
+                            </TableRow>
+                        </TableBody>
+                    </Table>
+                  </DialogContent>
+                </Dialog>
+                <Dialog>
+                    <DialogTrigger asChild>
+                        <Card className="cursor-pointer hover:shadow-lg hover:border-primary transition-all">
+                          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                            <CardTitle className="text-sm font-medium">Ticket Sales</CardTitle>
+                            <CreditCard className="h-4 w-4 text-muted-foreground" />
+                          </CardHeader>
+                          <CardContent>
+                            <div className="text-2xl font-bold">+12,234</div>
+                            <p className="text-xs text-muted-foreground">
+                              +19% from last month
+                            </p>
+                          </CardContent>
+                        </Card>
+                    </DialogTrigger>
+                    <DialogContent>
+                        <DialogHeader>
+                            <DialogTitle>Ticket Sales Details</DialogTitle>
+                            <DialogDescription>Ticket sales for recent matches.</DialogDescription>
+                        </DialogHeader>
+                        <Table>
+                            <TableHeader>
+                                <TableRow>
+                                    <TableHead>Match</TableHead>
+                                    <TableHead className="text-right">Tickets Sold</TableHead>
+                                </TableRow>
+                            </TableHeader>
+                             <TableBody>
+                                <TableRow>
+                                    <TableCell>vs Manzini Wanderers</TableCell>
+                                    <TableCell className="text-right">5,432</TableCell>
+                                </TableRow>
+                                 <TableRow>
+                                    <TableCell>vs Green Mamba</TableCell>
+                                    <TableCell className="text-right">3,120</TableCell>
+                                </TableRow>
+                                 <TableRow>
+                                    <TableCell>vs Mbabane Swallows</TableCell>
+                                    <TableCell className="text-right">3,682</TableCell>
+                                </TableRow>
+                                <TableRow>
+                                    <TableCell className="font-bold">Total</TableCell>
+                                    <TableCell className="text-right font-bold">12,234</TableCell>
+                                </TableRow>
+                            </TableBody>
+                        </Table>
+                    </DialogContent>
+                </Dialog>
+                 <Dialog>
+                    <DialogTrigger asChild>
+                        <Card className="cursor-pointer hover:shadow-lg hover:border-primary transition-all">
+                          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                            <CardTitle className="text-sm font-medium">
+                              Online Activity
+                            </CardTitle>
+                            <Activity className="h-4 w-4 text-muted-foreground" />
+                          </CardHeader>
+                          <CardContent>
+                            <div className="text-2xl font-bold">+573</div>
+                            <p className="text-xs text-muted-foreground">
+                              +201 since last hour
+                            </p>
+                          </CardContent>
+                        </Card>
+                    </DialogTrigger>
+                    <DialogContent>
+                        <DialogHeader>
+                            <DialogTitle>Online Activity</DialogTitle>
+                            <DialogDescription>Website traffic and engagement.</DialogDescription>
+                        </DialogHeader>
+                         <ResponsiveContainer width="100%" height={250}>
+                             <BarChart data={[{name: 'Home', visits: 4300}, {name: 'News', visits: 2100}, {name: 'Store', visits: 1800}, {name: 'Team', visits: 3200}]}>
+                                <XAxis dataKey="name" stroke="#888888" fontSize={12} />
+                                <YAxis stroke="#888888" fontSize={12} />
+                                <Tooltip cursor={{ fill: 'hsl(var(--muted))' }} contentStyle={{ backgroundColor: 'hsl(var(--background))' }}/>
+                                <Bar dataKey="visits" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
+                            </BarChart>
+                        </ResponsiveContainer>
+                    </DialogContent>
+                 </Dialog>
             </div>
             <div className="grid gap-4 grid-cols-1 lg:grid-cols-7">
                 <Card className="lg:col-span-4">
@@ -969,6 +1095,8 @@ export default function DashboardPage() {
 
 
 
+
+    
 
     
 
