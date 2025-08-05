@@ -291,11 +291,11 @@ const PatronForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void
                              <div className="max-h-64 overflow-y-auto">
                                 {countries.map((country) => (
                                 <CommandItem
-                                    value={country.label}
+                                    value={country.value}
                                     key={country.value}
-                                    onSelect={() => {
-                                      form.setValue("country", country.value);
-                                      setCountryPopoverOpen(false);
+                                    onSelect={(currentValue) => {
+                                      form.setValue("country", currentValue === field.value ? "" : currentValue)
+                                      setCountryPopoverOpen(false)
                                     }}
                                 >
                                     <CheckIcon
@@ -792,10 +792,10 @@ const SupporterForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => v
                              <div className="max-h-64 overflow-y-auto">
                                 {countries.map((country) => (
                                 <CommandItem
-                                    value={country.label}
+                                    value={country.value}
                                     key={country.value}
-                                    onSelect={() => {
-                                      form.setValue("country", country.value)
+                                    onSelect={(currentValue) => {
+                                      form.setValue("country", currentValue === field.value ? "" : currentValue)
                                       setCountryPopoverOpen(false)
                                     }}
                                 >
@@ -1465,7 +1465,10 @@ export default function Home() {
 
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           {/* Registrations Section */}
-           <section className="py-8 md:py-12">
+           <section 
+              className="py-8 md:py-12 bg-center bg-cover bg-no-repeat rounded-xl my-8" 
+              style={{backgroundImage: "url('/backw.jpg')"}}
+            >
             <h2 className="text-3xl md:text-4xl font-headline font-bold text-center mb-8 text-white">
               {t('registrations')}
             </h2>
