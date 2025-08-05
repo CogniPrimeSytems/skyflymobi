@@ -37,20 +37,25 @@ const navLinks = [
     {
         labelKey: 'aboutUs',
         sublinks: [
-            { href: '/history', labelKey: 'clubHistory' },
-            { href: '/board-of-directors', labelKey: 'boardOfDirectors' },
-            { href: '/management', labelKey: 'management' },
-            { href: '/ambassadors', labelKey: 'ambassadors' },
-            { href: '/royal-ranch', labelKey: 'royalRanch' },
-            { href: '/highlanders-cares', labelKey: 'highlandersCares' },
+            { href: '/history', labelKey: 'clubHistory', description: 'Explore our rich legacy and milestones.' },
+            { href: '/board-of-directors', labelKey: 'boardOfDirectors', description: 'Meet the leaders guiding our club.' },
+            { href: '/management', labelKey: 'management', description: 'The team behind the team.' },
+            { href: '/ambassadors', labelKey: 'ambassadors', description: 'Our global representatives.' },
+            { href: '/royal-ranch', labelKey: 'royalRanch', description: 'Our state-of-the-art facility.' },
+            { href: '/highlanders-cares', labelKey: 'highlandersCares', description: 'Our commitment to the community.' },
         ]
     },
-    { href: '/gallery', labelKey: 'gallery' },
     { href: '/team', labelKey: 'ourTeam' },
     { href: '/matches', labelKey: 'fixturesResults' },
-    { href: '/fan-zone', labelKey: 'fanZone' },
+    {
+        labelKey: 'fanZone',
+        sublinks: [
+             { href: '/fan-zone', labelKey: 'fanZone', description: 'Connect with fellow supporters.' },
+             { href: '/gallery', labelKey: 'gallery', description: 'View moments from our journey.' },
+             { href: '/news', labelKey: 'news', description: 'Stay up-to-date with the latest stories.' },
+        ]
+    },
     { href: '/store', labelKey: 'shop' },
-    { href: '/news', labelKey: 'news' },
     { href: '/contact', labelKey: 'contactUs' },
 ];
 
@@ -283,7 +288,7 @@ export function Header() {
                                 href={sublink.href}
                                 onClick={() => setMobileMenuOpen(false)}
                                 className={cn(
-                                  'px-3 py-2 rounded-md text-base font-medium transition-colors hover:bg-muted',
+                                  'pl-4 pr-3 py-2 rounded-md text-base font-medium transition-colors hover:bg-muted',
                                   pathname.startsWith(sublink.href) && sublink.href !== '/' ? 'bg-muted text-primary' : 'text-foreground'
                                 )}
                                 >
@@ -334,7 +339,9 @@ export function Header() {
                             <Link key={sublink.href} href={sublink.href} passHref>
                               <ListItem
                                 title={t(sublink.labelKey as any)}
-                              />
+                              >
+                                {t(sublink.description as any)}
+                              </ListItem>
                             </Link>
                           ))}
                         </ul>
