@@ -9,10 +9,10 @@ export const Icons = {
     return (
       <div {...props} className={cn("relative", props.className)}>
         <Image 
-          src="/logo.png" 
+          src="/highnewlogo.png" 
           alt="Mbabane Highlanders Logo" 
           layout="fill"
-          className="rounded-full object-cover"
+          className="object-contain"
         />
       </div>
     );
