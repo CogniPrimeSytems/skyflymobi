@@ -291,11 +291,11 @@ const PatronForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void
                              <div className="max-h-64 overflow-y-auto">
                                 {countries.map((country) => (
                                 <CommandItem
-                                    value={country.value}
+                                    value={country.label}
                                     key={country.value}
-                                    onSelect={(currentValue) => {
-                                      form.setValue("country", currentValue === field.value ? "" : currentValue.toUpperCase())
-                                      setCountryPopoverOpen(false)
+                                    onSelect={() => {
+                                      form.setValue("country", country.value);
+                                      setCountryPopoverOpen(false);
                                     }}
                                 >
                                     <CheckIcon
@@ -792,10 +792,10 @@ const SupporterForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => v
                              <div className="max-h-64 overflow-y-auto">
                                 {countries.map((country) => (
                                 <CommandItem
-                                    value={country.value}
+                                    value={country.label}
                                     key={country.value}
-                                    onSelect={(currentValue) => {
-                                      form.setValue("country", currentValue === field.value ? "" : currentValue.toUpperCase())
+                                    onSelect={() => {
+                                      form.setValue("country", country.value)
                                       setCountryPopoverOpen(false)
                                     }}
                                 >
@@ -1087,7 +1087,7 @@ const PackageForm = ({setOpen, userType, setPaymentOpen, onBack}: {setOpen: (ope
     console.log(`${userType} Package Selection:`, data);
     toast({
       title: "Package Selected!",
-      description: `You have selected the ${data.package} package. Please choose a payment method.`,
+      description: `You have selected the monthly package. Please choose a payment method.`,
     });
     form.reset();
     setOpen(false);
@@ -1382,6 +1382,47 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
     )
 }
 
+const MemberTypeDialog = ({open, setOpen, setPatronOpen, setSupporterOpen}: {open: boolean, setOpen: (open: boolean) => void, setPatronOpen: (open: boolean) => void, setSupporterOpen: (open: boolean) => void}) => {
+    return (
+        <Dialog open={open} onOpenChange={setOpen}>
+            <DialogContent>
+                <DialogHeader>
+                    <DialogTitle>Become a Member</DialogTitle>
+                    <DialogDescription>
+                        Choose how you would like to support the club.
+                    </DialogDescription>
+                </DialogHeader>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 py-4">
+                    <Button
+                        variant="outline"
+                        className="h-auto p-6 flex flex-col gap-2"
+                        onClick={() => {
+                            setOpen(false);
+                            setPatronOpen(true);
+                        }}
+                    >
+                        <Shield className="h-8 w-8 text-primary" />
+                        <span className="font-bold">Register as a Patron</span>
+                        <span className="text-xs text-muted-foreground">Exclusive benefits and recognition.</span>
+                    </Button>
+                     <Button
+                        variant="outline"
+                        className="h-auto p-6 flex flex-col gap-2"
+                        onClick={() => {
+                            setOpen(false);
+                            setSupporterOpen(true);
+                        }}
+                    >
+                        <Users className="h-8 w-8 text-primary" />
+                        <span className="font-bold">Register as a Supporter</span>
+                        <span className="text-xs text-muted-foreground">Join the official Highlanders family.</span>
+                    </Button>
+                </div>
+            </DialogContent>
+        </Dialog>
+    )
+}
+
 export default function Home() {
   const { t } = useLocalization();
   const [isPatronDialogOpen, setPatronDialogOpen] = useState(false);
@@ -1392,7 +1433,7 @@ export default function Home() {
   const [isSupporterPaymentDialogOpen, setSupporterPaymentDialogOpen] = useState(false);
   const [isSupporterCardDialogOpen, setSupporterCardDialogOpen] = useState(false);
   const [isPatronCardDialogOpen, setPatronCardDialogOpen] = useState(false);
-  const { toast } = useToast();
+  const [isMemberTypeDialogOpen, setMemberTypeDialogOpen] = useState(false);
 
 
   return (
@@ -1416,10 +1457,8 @@ export default function Home() {
             <p className="mt-4 text-lg md:text-xl max-w-2xl mx-auto text-white">
               {t('heroSlogan')}
             </p>
-            <Button asChild size="lg" className="mt-8">
-                <Link href="/news">
-                    Read More <Newspaper className="ml-2" />
-                </Link>
+            <Button onClick={() => setMemberTypeDialogOpen(true)} size="lg" className="mt-8">
+                Become a Member <Users className="ml-2" />
             </Button>
           </div>
         </section>
@@ -1494,6 +1533,12 @@ export default function Home() {
 
         </div>
       </main>
+      <MemberTypeDialog 
+        open={isMemberTypeDialogOpen}
+        setOpen={setMemberTypeDialogOpen}
+        setPatronOpen={setPatronDialogOpen}
+        setSupporterOpen={setSupporterDialogOpen}
+      />
       <Dialog open={isPatronPackageDialogOpen} onOpenChange={setPatronPackageDialogOpen}>
        <DialogContent className="max-h-[90vh] overflow-y-auto">
            <DialogHeader className="text-center items-center">
