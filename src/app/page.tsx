@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import Image from 'next/image';
@@ -49,7 +48,7 @@ import { Separator } from '@/components/ui/separator';
 import { cn } from '@/lib/utils';
 import { countries } from '@/lib/countries';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem } from '@/components/ui/command';
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
 import { useAuth } from '@/hooks/use-auth';
 
 
@@ -286,16 +285,16 @@ const PatronForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void
                       <PopoverContent className="w-[--radix-popover-trigger-width] max-h-[--radix-popover-content-available-height] p-0">
                         <Command>
                           <CommandInput placeholder="Search country..." />
-                          <CommandEmpty>No country found.</CommandEmpty>
-                          <CommandGroup>
-                             <div className="max-h-64 overflow-y-auto">
+                          <CommandList>
+                            <CommandEmpty>No country found.</CommandEmpty>
+                            <CommandGroup>
                                 {countries.map((country) => (
                                 <CommandItem
-                                    value={country.label}
+                                    value={country.value}
                                     key={country.value}
                                     onSelect={() => {
-                                      form.setValue("country", country.value)
-                                      setCountryPopoverOpen(false)
+                                      form.setValue("country", country.value);
+                                      setCountryPopoverOpen(false);
                                     }}
                                 >
                                     <CheckIcon
@@ -306,12 +305,11 @@ const PatronForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void
                                         : "opacity-0"
                                     )}
                                     />
-                                     <Image src={`https://flagcdn.com/w20/${country.value.toLowerCase()}.png`} alt={country.label} width={20} height={15} className="mr-2" />
                                     {country.label}
                                 </CommandItem>
                                 ))}
-                            </div>
-                          </CommandGroup>
+                            </CommandGroup>
+                          </CommandList>
                         </Command>
                       </PopoverContent>
                     </Popover>
@@ -787,16 +785,16 @@ const SupporterForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => v
                       <PopoverContent className="w-[--radix-popover-trigger-width] max-h-[--radix-popover-content-available-height] p-0">
                         <Command>
                           <CommandInput placeholder="Search country..." />
-                          <CommandEmpty>No country found.</CommandEmpty>
-                          <CommandGroup>
-                             <div className="max-h-64 overflow-y-auto">
+                           <CommandList>
+                            <CommandEmpty>No country found.</CommandEmpty>
+                            <CommandGroup>
                                 {countries.map((country) => (
                                 <CommandItem
-                                    value={country.label}
+                                    value={country.value}
                                     key={country.value}
                                     onSelect={() => {
-                                      form.setValue("country", country.value)
-                                      setCountryPopoverOpen(false)
+                                      form.setValue("country", country.value);
+                                      setCountryPopoverOpen(false);
                                     }}
                                 >
                                     <CheckIcon
@@ -807,12 +805,11 @@ const SupporterForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => v
                                         : "opacity-0"
                                     )}
                                     />
-                                     <Image src={`https://flagcdn.com/w20/${country.value.toLowerCase()}.png`} alt={country.label} width={20} height={15} className="mr-2" />
                                     {country.label}
                                 </CommandItem>
                                 ))}
-                            </div>
-                          </CommandGroup>
+                            </CommandGroup>
+                          </CommandList>
                         </Command>
                       </PopoverContent>
                     </Popover>
@@ -1625,3 +1622,4 @@ export default function Home() {
     </div>
   );
 }
+
