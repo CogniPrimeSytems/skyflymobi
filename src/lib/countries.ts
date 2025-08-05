@@ -1,4 +1,6 @@
 export const countries = [
+  { value: "SZ", label: "Eswatini" },
+  { value: "ZA", label: "South Africa" },
   { value: "AF", label: "Afghanistan" },
   { value: "AX", label: "Åland Islands" },
   { value: "AL", label: "Albania" },
@@ -67,7 +69,6 @@ export const countries = [
   { value: "GQ", label: "Equatorial Guinea" },
   { value: "ER", label: "Eritrea" },
   { value: "EE", label: "Estonia" },
-  { value: "SZ", label: "Eswatini" },
   { value: "ET", label: "Ethiopia" },
   { value: "FK", label: "Falkland Islands (Malvinas)" },
   { value: "FO", label: "Faroe Islands" },
@@ -200,7 +201,6 @@ export const countries = [
   { value: "SI", label: "Slovenia" },
   { value: "SB", label: "Solomon Islands" },
   { value: "SO", label: "Somalia" },
-  { value: "ZA", label: "South Africa" },
   { value: "GS", label: "South Georgia and The South Sandwich Islands" },
   { value: "ES", label: "Spain" },
   { value: "LK", label: "Sri Lanka" },

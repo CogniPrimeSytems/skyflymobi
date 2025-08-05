@@ -290,7 +290,7 @@ const PatronForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void
                             <CommandGroup>
                                 {countries.map((country) => (
                                 <CommandItem
-                                    value={country.value}
+                                    value={country.label}
                                     key={country.value}
                                     onSelect={() => {
                                       form.setValue("country", country.value);
@@ -790,7 +790,7 @@ const SupporterForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => v
                             <CommandGroup>
                                 {countries.map((country) => (
                                 <CommandItem
-                                    value={country.value}
+                                    value={country.label}
                                     key={country.value}
                                     onSelect={() => {
                                       form.setValue("country", country.value);
@@ -1599,13 +1599,13 @@ export default function Home() {
       </Dialog>
       <Dialog open={isSupporterPaymentDialogOpen} onOpenChange={setSupporterPaymentDialogOpen}>
        <DialogContent className="max-h-[90vh] overflow-y-auto">
-           <DialogHeader className="text-center items-center">
+            <DialogHeader className="text-center items-center">
                <DialogTitle>Select Payment Method</DialogTitle>
                <DialogDescription>
                    Choose your preferred payment option to continue.
                </DialogDescription>
-           </DialogHeader>
-           <PaymentOptionsForm 
+            </DialogHeader>
+            <PaymentOptionsForm 
             setOpen={setSupporterPaymentDialogOpen} 
             onSuccess={() => {
                setSupporterCardDialogOpen(true);
@@ -1615,11 +1615,10 @@ export default function Home() {
                 setSupporterPackageDialogOpen(true);
             }}
            />
-       </DialogContent>
+        </DialogContent>
      </Dialog>
       <SupporterCardDialog open={isSupporterCardDialogOpen} setOpen={setSupporterCardDialogOpen} />
       <PatronCardDialog open={isPatronCardDialogOpen} setOpen={setPatronCardDialogOpen} />
     </div>
   );
 }
-
