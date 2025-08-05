@@ -917,11 +917,11 @@ const UserDashboard = () => {
                         >
                             <div className="absolute inset-0">
                                 <Image src="/1.png" alt="Supporter Card Front" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
-                                <div className="absolute bottom-[10%] left-4 text-primary text-left">
-                                    <p className="font-bold text-lg">{(nickname || user?.displayName || 'CARD HOLDER').toUpperCase()}</p>
-                                </div>
-                                <div className="absolute top-4 right-4 text-white/80 font-mono text-sm">
+                                <div className="absolute bottom-4 left-4 text-white/80 font-mono text-sm">
                                     <p>{membershipId}</p>
+                                </div>
+                                <div className="absolute bottom-4 right-4 text-primary text-right">
+                                    <p className="font-bold text-lg">{(nickname || user?.displayName || 'CARD HOLDER').toUpperCase()}</p>
                                 </div>
                             </div>
                             <div className="absolute inset-0 h-full w-full rounded-xl [transform:rotateY(180deg)] [backface-visibility:hidden]">
@@ -969,6 +969,8 @@ export default function DashboardPage() {
 
 
 
+
+    
 
     
 
