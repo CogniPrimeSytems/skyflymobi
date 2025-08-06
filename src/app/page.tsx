@@ -28,7 +28,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Icons } from '@/components/icons';
 import { useLocalization } from '@/hooks/use-localization';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -58,6 +58,7 @@ import { useAuth } from '@/hooks/use-auth';
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { saveRegistrationData, RegistrationData } from '@/services/registration';
+import * as htmlToImage from 'html-to-image';
 
 
 const currentYear = new Date().getFullYear();
@@ -1555,17 +1556,38 @@ const PaymentOptionsForm = ({setOpen, onSuccess, onBack}: {setOpen: (open: boole
 
 const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boolean) => void}) => {
     const { user } = useAuth();
+    const { toast } = useToast();
     const [isFlipped, setIsFlipped] = useState(false);
+    const cardRef = useRef<HTMLDivElement>(null);
 
-    const handleShare = () => {
-        const whatsAppNumber = localStorage.getItem('whatsappNumber');
-        const dashboardUrl = window.location.origin + '/dashboard';
-        const message = encodeURIComponent(`Welcome to the Mbabane Highlanders family! View your new digital membership card here: ${dashboardUrl}`);
-        
-        if (whatsAppNumber) {
-            window.open(`https://wa.me/${whatsAppNumber}?text=${message}`, '_blank');
-        } else {
-            alert("WhatsApp number not found. Please register it to share.");
+    const handleShare = async () => {
+        if (!cardRef.current) return;
+
+        try {
+            const dataUrl = await htmlToImage.toPng(cardRef.current);
+            const blob = await (await fetch(dataUrl)).blob();
+            const file = new File([blob], "highlanders-card.png", { type: "image/png" });
+            
+            if (navigator.share) {
+                await navigator.share({
+                    files: [file],
+                    title: 'My Highlanders Supporter Card',
+                    text: 'Check out my new Mbabane Highlanders digital membership card!',
+                });
+            } else {
+                toast({
+                    variant: 'destructive',
+                    title: 'Sharing Not Supported',
+                    description: 'Your browser does not support sharing files directly.',
+                });
+            }
+        } catch (error) {
+            console.error('Oops, something went wrong!', error);
+             toast({
+                variant: 'destructive',
+                title: 'Error Generating Card',
+                description: 'Could not generate the card image for sharing.',
+            });
         }
     };
 
@@ -1580,27 +1602,29 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
                        </Button>
                     </DialogClose>
                     <DialogHeader>
-                        <DialogTitle className="sr-only">Supporter Card</DialogTitle>
-                        <DialogDescription className="sr-only">Your digital supporter card. Click to flip.</DialogDescription>
+                        <DialogTitle className="text-center mb-2">Registration Complete!</DialogTitle>
+                        <DialogDescription className="text-center">Here is your digital supporter card. Click to flip.</DialogDescription>
                     </DialogHeader>
-                    <div className="aspect-[85.6/53.98] w-full [perspective:1000px] cursor-pointer" onClick={() => setIsFlipped(!isFlipped)}>
-                        <div 
-                            className={cn("relative h-full w-full rounded-xl shadow-xl transition-all duration-500 [transform-style:preserve-3d]", isFlipped && "[transform:rotateY(180deg)]")}
-                        >
-                            <div className="absolute inset-0">
-                                <Image src="/1.png" alt="Supporter Card Front" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
-                                <div className="absolute bottom-4 right-4 text-primary text-right">
-                                        <p className="font-bold text-lg">{(user?.displayName || 'CARD HOLDER').toUpperCase()}</p>
-                                    </div>
-                            </div>
-                            <div className="absolute inset-0 h-full w-full rounded-xl [transform:rotateY(180deg)] [backface-visibility:hidden]">
-                               <Image src="/2.png" alt="Supporter Card Back" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
+                    <div ref={cardRef} className="my-4">
+                        <div className="aspect-[85.6/53.98] w-full [perspective:1000px] cursor-pointer" onClick={() => setIsFlipped(!isFlipped)}>
+                            <div 
+                                className={cn("relative h-full w-full rounded-xl shadow-xl transition-all duration-500 [transform-style:preserve-3d]", isFlipped && "[transform:rotateY(180deg)]")}
+                            >
+                                <div className="absolute inset-0">
+                                    <Image src="/1.png" alt="Supporter Card Front" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
+                                    <div className="absolute bottom-4 right-4 text-primary text-right">
+                                            <p className="font-bold text-lg">{(user?.displayName || 'CARD HOLDER').toUpperCase()}</p>
+                                        </div>
+                                </div>
+                                <div className="absolute inset-0 h-full w-full rounded-xl [transform:rotateY(180deg)] [backface-visibility:hidden]">
+                                   <Image src="/2.png" alt="Supporter Card Back" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
+                                </div>
                             </div>
                         </div>
                     </div>
                      <div className="text-center mt-4 flex justify-center gap-4">
                         <Button onClick={handleShare}>
-                            <Share2 className="mr-2 h-4 w-4" /> Send to WhatsApp
+                            <Share2 className="mr-2 h-4 w-4" /> Share Card
                         </Button>
                         <Button onClick={() => setOpen(false)} variant="secondary">Close</Button>
                     </div>
@@ -1613,17 +1637,38 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
 
 const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boolean) => void}) => {
     const { user } = useAuth();
+    const { toast } = useToast();
     const [isFlipped, setIsFlipped] = useState(false);
+    const cardRef = useRef<HTMLDivElement>(null);
 
-    const handleShare = () => {
-        const whatsAppNumber = localStorage.getItem('whatsappNumber');
-        const dashboardUrl = window.location.origin + '/dashboard';
-        const message = encodeURIComponent(`Welcome, esteemed Patron! Thank you for your support. View your new digital Patron card here: ${dashboardUrl}`);
+    const handleShare = async () => {
+        if (!cardRef.current) return;
 
-        if (whatsAppNumber) {
-            window.open(`https://wa.me/${whatsAppNumber}?text=${message}`, '_blank');
-        } else {
-            alert("WhatsApp number not found. Please register it to share.");
+        try {
+            const dataUrl = await htmlToImage.toPng(cardRef.current);
+            const blob = await (await fetch(dataUrl)).blob();
+            const file = new File([blob], "highlanders-patron-card.png", { type: "image/png" });
+            
+            if (navigator.share) {
+                await navigator.share({
+                    files: [file],
+                    title: 'My Highlanders Patron Card',
+                    text: 'Thank you for your support! Here is my new Mbabane Highlanders digital patron card.',
+                });
+            } else {
+                toast({
+                    variant: 'destructive',
+                    title: 'Sharing Not Supported',
+                    description: 'Your browser does not support sharing files directly.',
+                });
+            }
+        } catch (error) {
+            console.error('Oops, something went wrong!', error);
+             toast({
+                variant: 'destructive',
+                title: 'Error Generating Card',
+                description: 'Could not generate the card image for sharing.',
+            });
         }
     };
 
@@ -1639,27 +1684,29 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
                         </Button>
                     </DialogClose>
                     <DialogHeader>
-                        <DialogTitle className="sr-only">Patron Card</DialogTitle>
-                        <DialogDescription className="sr-only">Your digital patron card. Click to flip.</DialogDescription>
+                        <DialogTitle className="text-center mb-2">Registration Complete!</DialogTitle>
+                        <DialogDescription className="text-center">Thank you for your patronage. Here is your digital card.</DialogDescription>
                     </DialogHeader>
-                    <div className="aspect-[85.6/53.98] w-full [perspective:1000px] cursor-pointer" onClick={() => setIsFlipped(!isFlipped)}>
-                        <div 
-                            className={cn("relative h-full w-full rounded-xl shadow-xl transition-all duration-500 [transform-style:preserve-3d]", isFlipped && "[transform:rotateY(180deg)]")}
-                        >
-                            <div className="absolute inset-0">
-                                <Image src="/1.png" alt="Patron Card Front" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
-                                 <div className="absolute bottom-4 right-4 text-primary text-right">
-                                        <p className="font-bold text-lg">{(user?.displayName || 'CARD HOLDER').toUpperCase()}</p>
-                                    </div>
-                            </div>
-                            <div className="absolute inset-0 h-full w-full rounded-xl [transform:rotateY(180deg)] [backface-visibility:hidden]">
-                               <Image src="/2.png" alt="Patron Card Back" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
+                    <div ref={cardRef} className="my-4">
+                        <div className="aspect-[85.6/53.98] w-full [perspective:1000px] cursor-pointer" onClick={() => setIsFlipped(!isFlipped)}>
+                            <div 
+                                className={cn("relative h-full w-full rounded-xl shadow-xl transition-all duration-500 [transform-style:preserve-3d]", isFlipped && "[transform:rotateY(180deg)]")}
+                            >
+                                <div className="absolute inset-0">
+                                    <Image src="/1.png" alt="Patron Card Front" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
+                                     <div className="absolute bottom-4 right-4 text-primary text-right">
+                                            <p className="font-bold text-lg">{(user?.displayName || 'CARD HOLDER').toUpperCase()}</p>
+                                        </div>
+                                </div>
+                                <div className="absolute inset-0 h-full w-full rounded-xl [transform:rotateY(180deg)] [backface-visibility:hidden]">
+                                   <Image src="/2.png" alt="Patron Card Back" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
+                                </div>
                             </div>
                         </div>
                     </div>
                      <div className="text-center mt-4 flex justify-center gap-4">
                         <Button onClick={handleShare}>
-                            <Share2 className="mr-2 h-4 w-4" /> Send to WhatsApp
+                            <Share2 className="mr-2 h-4 w-4" /> Share Card
                         </Button>
                         <Button onClick={() => setOpen(false)} variant="secondary">Close</Button>
                      </div>
@@ -1994,4 +2041,3 @@ export default function Home() {
   );
 }
 
-    
