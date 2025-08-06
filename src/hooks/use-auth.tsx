@@ -21,6 +21,36 @@ import {
 } from "firebase/auth";
 import { auth } from "@/lib/firebase";
 
+// Mock user for development
+const mockUser: User = {
+  uid: 'mock-user-id',
+  email: 'admin@example.com',
+  displayName: 'Admin User',
+  photoURL: 'https://placehold.co/100x100.png',
+  emailVerified: true,
+  isAnonymous: false,
+  metadata: {},
+  providerData: [],
+  // Add other required User properties with mock values
+  providerId: 'password',
+  tenantId: null,
+  refreshToken: 'mock-refresh-token',
+  delete: async () => {},
+  getIdToken: async () => 'mock-id-token',
+  getIdTokenResult: async () => ({
+    token: 'mock-id-token',
+    expirationTime: '',
+    authTime: '',
+    issuedAtTime: '',
+    signInProvider: null,
+    signInSecondFactor: null,
+    claims: {},
+  }),
+  reload: async () => {},
+  toJSON: () => ({}),
+};
+
+
 interface AuthContextType {
   user: User | null;
   loading: boolean;
@@ -38,44 +68,51 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
-      setUser(user);
-      setLoading(false);
-    });
+    // Use mock user instead of live auth
+    setUser(mockUser);
+    setLoading(false);
 
-    return () => unsubscribe();
+    // const unsubscribe = onAuthStateChanged(auth, (user) => {
+    //   setUser(user);
+    //   setLoading(false);
+    // });
+
+    // return () => unsubscribe();
   }, []);
 
   const signUpWithEmail = async (email: string, pass: string, displayName?: string) => {
-    const userCredential = await createUserWithEmailAndPassword(auth, email, pass);
-    if (userCredential.user && displayName) {
-      await updateProfile(userCredential.user, { displayName });
-      // Manually update the user object to reflect the new profile information immediately
-      setUser({ ...userCredential.user, displayName });
-    }
-    return userCredential;
+    console.log("Mock sign up with:", email, displayName);
+    const newUser = { ...mockUser, email: email, displayName: displayName || '' };
+    setUser(newUser);
+    return Promise.resolve({ user: newUser as User });
   };
 
   const signInWithEmail = async (email: string, pass: string) => {
-     return signInWithEmailAndPassword(auth, email, pass);
+     console.log("Mock sign in with:", email);
+     const loggedInUser = { ...mockUser, email: email };
+     setUser(loggedInUser);
+    return Promise.resolve();
   };
   
   const signInWithGoogle = async () => {
-    const provider = new GoogleAuthProvider();
-    return signInWithPopup(auth, provider);
+    console.log("Mock sign in with Google");
+    setUser(mockUser);
+    return Promise.resolve();
   };
 
   const logout = async () => {
-    return signOut(auth);
+    console.log("Mock logout");
+    setUser(null);
+    return Promise.resolve();
   };
-  
+
   const updateUser = (updatedUser: User) => {
-    // This is primarily for client-side updates after a profile change.
-    // For persistent changes, you'd call updateProfile and then this.
+    console.log("Mock user update:", updatedUser);
     if(user && user.uid === updatedUser.uid) {
         setUser(updatedUser);
     }
   }
+
 
   const value = {
     user,
