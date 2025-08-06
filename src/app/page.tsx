@@ -759,7 +759,7 @@ const supporterSchema = z.object({
 type SupporterFormValues = z.infer<typeof supporterSchema>;
 
 
-const SupporterForm = ({setSupporterDialogOpen, setPackageOpen}: {setSupporterDialogOpen: (open: boolean) => void, setPackageOpen: (open: boolean) => void}) => {
+const SupporterForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void, setPackageOpen: (open: boolean) => void}) => {
   const { toast } = useToast();
   const { signUpWithEmail } = useAuth();
   const [isCountryPopoverOpen, setCountryPopoverOpen] = useState(false);
@@ -820,7 +820,7 @@ const SupporterForm = ({setSupporterDialogOpen, setPackageOpen}: {setSupporterDi
           description: "Please select a supporter package to continue.",
         });
         form.reset();
-        setSupporterDialogOpen(false);
+        setOpen(false);
         setPackageOpen(true);
     } catch(error: any) {
         if (error.code === 'auth/email-already-in-use') {
@@ -1879,7 +1879,7 @@ export default function Home() {
                         Fill out the form below to register as a supporter.
                       </DialogDescription>
                     </DialogHeader>
-                    <SupporterForm setSupporterDialogOpen={setSupporterDialogOpen} setPackageOpen={setSupporterPackageDialogOpen} />
+                    <SupporterForm setOpen={setSupporterDialogOpen} setPackageOpen={setSupporterPackageDialogOpen} />
                   </DialogContent>
                 </Dialog>
                 

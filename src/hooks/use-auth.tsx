@@ -69,45 +69,44 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => {
     // Use mock user instead of live auth
-    setUser(mockUser);
-    setLoading(false);
+    // setUser(mockUser);
+    // setLoading(false);
 
-    // const unsubscribe = onAuthStateChanged(auth, (user) => {
-    //   setUser(user);
-    //   setLoading(false);
-    // });
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      setUser(user);
+      setLoading(false);
+    });
 
-    // return () => unsubscribe();
+    return () => unsubscribe();
   }, []);
 
   const signUpWithEmail = async (email: string, pass: string, displayName?: string) => {
-    console.log("Mock sign up with:", email, displayName);
-    const newUser = { ...mockUser, email: email, displayName: displayName || '' };
-    setUser(newUser);
-    return Promise.resolve({ user: newUser as User });
+    const userCredential = await createUserWithEmailAndPassword(auth, email, pass);
+    if (userCredential.user && displayName) {
+      await updateProfile(userCredential.user, { displayName });
+    }
+    // Manually refetch user to get updated profile
+    if (auth.currentUser) {
+       await auth.currentUser.reload();
+       setUser(auth.currentUser);
+    }
+    return userCredential;
   };
 
   const signInWithEmail = async (email: string, pass: string) => {
-     console.log("Mock sign in with:", email);
-     const loggedInUser = { ...mockUser, email: email };
-     setUser(loggedInUser);
-    return Promise.resolve();
+    return signInWithEmailAndPassword(auth, email, pass);
   };
   
   const signInWithGoogle = async () => {
-    console.log("Mock sign in with Google");
-    setUser(mockUser);
-    return Promise.resolve();
+    const provider = new GoogleAuthProvider();
+    return signInWithPopup(auth, provider);
   };
 
   const logout = async () => {
-    console.log("Mock logout");
-    setUser(null);
-    return Promise.resolve();
+    return signOut(auth);
   };
 
   const updateUser = (updatedUser: User) => {
-    console.log("Mock user update:", updatedUser);
     if(user && user.uid === updatedUser.uid) {
         setUser(updatedUser);
     }
