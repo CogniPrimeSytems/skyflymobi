@@ -6,6 +6,8 @@ export interface RegistrationData {
     firstName: string;
     middleName?: string;
     surname: string;
+    gender: string;
+    occupation: string;
     idType: 'id' | 'passport';
     idNumber: string;
     country: string;

@@ -40,8 +40,8 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-  DialogClose,
   DialogTrigger,
+  DialogClose,
 } from "@/components/ui/dialog";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage, FormDescription } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
@@ -76,6 +76,8 @@ const patronSchema = z.object({
   firstName: z.string().min(2, "First name is required"),
   middleName: z.string().optional(),
   surname: z.string().min(2, "Surname is required"),
+  gender: z.string({ required_error: "Gender is required" }),
+  occupation: z.string().min(2, "Occupation is required"),
   idType: z.enum(['id', 'passport'], { required_error: 'Please select an ID type' }),
   idNumber: z.string().min(5, "A valid ID or Passport number is required"),
   country: z.string().optional(),
@@ -157,6 +159,7 @@ const PatronForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void
       surname: '',
       country: '',
       idNumber: '',
+      occupation: '',
       message: '',
       communicationMethods: [],
       whatsappNumber: '',
@@ -266,6 +269,44 @@ const PatronForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void
             </FormItem>
           )}
         />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <FormField
+              control={form.control}
+              name="gender"
+              render={({ field }) => (
+                  <FormItem>
+                  <FormLabel>Gender</FormLabel>
+                   <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <FormControl>
+                      <SelectTrigger>
+                          <SelectValue placeholder="Select your gender" />
+                      </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                          <SelectItem value="male">Male</SelectItem>
+                          <SelectItem value="female">Female</SelectItem>
+                          <SelectItem value="other">Other</SelectItem>
+                          <SelectItem value="prefer_not_to_say">Prefer not to say</SelectItem>
+                      </SelectContent>
+                  </Select>
+                  <FormMessage />
+                  </FormItem>
+              )}
+          />
+           <FormField
+              control={form.control}
+              name="occupation"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Occupation</FormLabel>
+                  <FormControl>
+                    <Input placeholder="e.g. Teacher, Engineer" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+        </div>
         <FormField
             control={form.control}
             name="idType"
@@ -654,6 +695,8 @@ const supporterSchema = z.object({
   firstName: z.string().min(2, "First name is required"),
   middleName: z.string().optional(),
   surname: z.string().min(2, "Surname is required"),
+  gender: z.string({ required_error: "Gender is required" }),
+  occupation: z.string().min(2, "Occupation is required"),
   idType: z.enum(['id', 'passport'], { required_error: 'Please select an ID type' }),
   idNumber: z.string().min(5, "A valid ID or Passport number is required"),
   country: z.string().optional(),
@@ -730,6 +773,7 @@ const SupporterForm = ({setSupporterDialogOpen, setPackageOpen}: {setSupporterDi
       surname: '',
       idNumber: '',
       country: '',
+      occupation: '',
       message: '',
       communicationMethods: [],
       whatsappNumber: '',
@@ -839,6 +883,44 @@ const SupporterForm = ({setSupporterDialogOpen, setPackageOpen}: {setSupporterDi
             </FormItem>
           )}
         />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <FormField
+              control={form.control}
+              name="gender"
+              render={({ field }) => (
+                  <FormItem>
+                  <FormLabel>Gender</FormLabel>
+                   <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <FormControl>
+                      <SelectTrigger>
+                          <SelectValue placeholder="Select your gender" />
+                      </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                          <SelectItem value="male">Male</SelectItem>
+                          <SelectItem value="female">Female</SelectItem>
+                          <SelectItem value="other">Other</SelectItem>
+                          <SelectItem value="prefer_not_to_say">Prefer not to say</SelectItem>
+                      </SelectContent>
+                  </Select>
+                  <FormMessage />
+                  </FormItem>
+              )}
+          />
+           <FormField
+              control={form.control}
+              name="occupation"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Occupation</FormLabel>
+                  <FormControl>
+                    <Input placeholder="e.g. Teacher, Engineer" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+        </div>
         <FormField
             control={form.control}
             name="idType"
