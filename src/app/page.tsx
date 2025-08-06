@@ -58,7 +58,7 @@ import { countries } from '@/lib/countries';
 import { useAuth } from '@/hooks/use-auth';
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { saveRegistrationData } from '@/services/registration';
+import { saveRegistrationData, RegistrationData } from '@/services/registration';
 
 
 const currentYear = new Date().getFullYear();
@@ -186,13 +186,13 @@ const PatronForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void
     const email = data.email || `${data.firstName}.${data.surname}@example.com`.toLowerCase().replace(/\s+/g, ''); // Fallback email
     
     try {
-        const userCredential = await signUpWithEmail(email, data.password, fullName);
+        const { user: userCredential } = await signUpWithEmail(email, data.password, fullName);
         
         await saveRegistrationData({
             ...data,
             country: data.country || 'SZ',
-            uid: userCredential.user.uid,
-        });
+            uid: userCredential.uid,
+        } as unknown as RegistrationData);
         
         if (data.whatsappNumber) {
             localStorage.setItem('whatsappNumber', data.whatsappNumber);
@@ -759,13 +759,13 @@ const SupporterForm = ({setSupporterDialogOpen, setPackageOpen}: {setSupporterDi
     const email = data.email || `${data.firstName}.${data.surname}@example.com`.toLowerCase().replace(/\s+/g, ''); // Fallback email
     
     try {
-        const userCredential = await signUpWithEmail(email, data.password, fullName);
+        const { user: userCredential } = await signUpWithEmail(email, data.password, fullName);
         
         await saveRegistrationData({
             ...data,
             country: data.country || 'SZ',
-            uid: userCredential.user.uid,
-        });
+            uid: userCredential.uid,
+        } as unknown as RegistrationData);
 
         if (data.whatsappNumber) {
             localStorage.setItem('whatsappNumber', data.whatsappNumber);
