@@ -1561,51 +1561,39 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
     const [isFlipped, setIsFlipped] = useState(false);
     const cardRef = useRef<HTMLDivElement>(null);
     const [whatsappNumber, setWhatsappNumber] = useState('');
-    const [cardImageFile, setCardImageFile] = useState<File | null>(null);
 
     useEffect(() => {
         if(open) {
             const num = localStorage.getItem('whatsappNumber');
             if (num) setWhatsappNumber(num);
-
-            // Pre-generate the card image when the dialog opens
-            const generateImage = async () => {
-                if (!cardRef.current) return;
-                try {
-                    const dataUrl = await htmlToImage.toPng(cardRef.current, {
-                        filter: (node) => (node.tagName !== 'LINK' || !(node as HTMLLinkElement).href.includes('fonts.googleapis.com'))
-                    });
-                    const blob = await (await fetch(dataUrl)).blob();
-                    const file = new File([blob], "highlanders-card.png", { type: "image/png" });
-                    setCardImageFile(file);
-                } catch (error) {
-                    console.error('Error pre-generating card image:', error);
-                }
-            };
-            // Delay generation slightly to ensure card is rendered
-            setTimeout(generateImage, 100);
         }
     }, [open]);
 
     const handleShare = async () => {
-        if (!cardImageFile) {
-             toast({
+        if (!cardRef.current) {
+            toast({
                 variant: 'destructive',
-                title: 'Image not ready',
-                description: 'Please wait a moment for the card image to be generated.',
+                title: 'Error generating card',
+                description: 'Could not find the card element to share.',
             });
             return;
         }
 
         try {
-            if (navigator.share && navigator.canShare({ files: [cardImageFile] })) {
+            const dataUrl = await htmlToImage.toPng(cardRef.current, {
+                filter: (node) => (node.tagName !== 'LINK' || !(node as HTMLLinkElement).href.includes('fonts.googleapis.com'))
+            });
+            const blob = await (await fetch(dataUrl)).blob();
+            const file = new File([blob], "highlanders-card.png", { type: "image/png" });
+            
+            if (navigator.share && await navigator.canShare({ files: [file] })) {
                 await navigator.share({
-                    files: [cardImageFile],
+                    files: [file],
                     title: 'My Highlanders Supporter Card',
                     text: 'Check out my new Mbabane Highlanders digital membership card!',
                 });
             } else {
-                toast({
+                 toast({
                     variant: 'destructive',
                     title: 'Sharing Not Supported',
                     description: 'Your browser does not support sharing files directly.',
@@ -1621,12 +1609,47 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
         }
     };
     
-    const handleSendToWhatsApp = () => {
-        const welcomeMessage = "Welcome to Mbabane Highlanders! Here is your new digital card. You can view it anytime in your dashboard.";
-        const dashboardUrl = window.location.origin + '/dashboard';
-        const encodedMessage = encodeURIComponent(`${welcomeMessage}\n\n${dashboardUrl}`);
-        const whatsappUrl = `https://wa.me/${whatsappNumber.startsWith('+') ? '' : '+268'}${whatsappNumber}?text=${encodedMessage}`;
-        window.open(whatsappUrl, '_blank');
+    const handleSendToWhatsApp = async () => {
+        if (!cardRef.current) {
+            toast({
+                variant: 'destructive',
+                title: 'Error generating card',
+                description: 'Could not find the card element to share.',
+            });
+            return;
+        }
+
+        try {
+            const dataUrl = await htmlToImage.toPng(cardRef.current, {
+                filter: (node) => (node.tagName !== 'LINK' || !(node as HTMLLinkElement).href.includes('fonts.googleapis.com'))
+            });
+            const blob = await (await fetch(dataUrl)).blob();
+            const file = new File([blob], "highlanders-card.png", { type: "image/png" });
+
+            const welcomeMessage = "Welcome to Mbabane Highlanders! Here is your new digital card. You can view it anytime in your dashboard.";
+            const dashboardUrl = window.location.origin + '/dashboard';
+            const shareData = {
+                files: [file],
+                title: 'My Highlanders Supporter Card',
+                text: `${welcomeMessage}\n\n${dashboardUrl}`,
+            };
+            
+            if (navigator.share && await navigator.canShare(shareData)) {
+                await navigator.share(shareData);
+            } else {
+                // Fallback for when files can't be shared but text can
+                const encodedMessage = encodeURIComponent(`${welcomeMessage}\n\n${dashboardUrl}`);
+                const whatsappUrl = `https://wa.me/${whatsappNumber.startsWith('+') ? '' : '+268'}${whatsappNumber}?text=${encodedMessage}`;
+                window.open(whatsappUrl, '_blank');
+            }
+        } catch (error) {
+             console.error('Oops, something went wrong!', error);
+             toast({
+                variant: 'destructive',
+                title: 'Error Sharing Card',
+                description: 'Could not share the card image.',
+            });
+        }
     }
 
     return (
@@ -1650,7 +1673,7 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
                                     className={cn("relative h-full w-full rounded-xl shadow-xl transition-all duration-500 [transform-style:preserve-3d]", isFlipped && "[transform:rotateY(180deg)]")}
                                 >
                                     <div className="absolute inset-0">
-                                        <Image src="/card-front.png" alt="Supporter Card Front" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
+                                        <Image src="/1.png" alt="Supporter Card Front" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
                                         <div className="absolute bottom-4 right-4 text-primary text-right">
                                                 <p className="font-bold text-lg">{(user?.displayName || 'CARD HOLDER').toUpperCase()}</p>
                                             </div>
@@ -1686,49 +1709,39 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
     const [isFlipped, setIsFlipped] = useState(false);
     const cardRef = useRef<HTMLDivElement>(null);
     const [whatsappNumber, setWhatsappNumber] = useState('');
-    const [cardImageFile, setCardImageFile] = useState<File | null>(null);
 
     useEffect(() => {
         if(open) {
             const num = localStorage.getItem('whatsappNumber');
             if (num) setWhatsappNumber(num);
-
-            const generateImage = async () => {
-                if (!cardRef.current) return;
-                try {
-                    const dataUrl = await htmlToImage.toPng(cardRef.current, {
-                        filter: (node) => (node.tagName !== 'LINK' || !(node as HTMLLinkElement).href.includes('fonts.googleapis.com'))
-                    });
-                    const blob = await (await fetch(dataUrl)).blob();
-                    const file = new File([blob], "highlanders-patron-card.png", { type: "image/png" });
-                    setCardImageFile(file);
-                } catch (error) {
-                    console.error('Error pre-generating card image:', error);
-                }
-            };
-            setTimeout(generateImage, 100);
         }
     }, [open]);
 
     const handleShare = async () => {
-        if (!cardImageFile) {
+        if (!cardRef.current) {
             toast({
                 variant: 'destructive',
-                title: 'Image not ready',
-                description: 'Please wait a moment for the card image to be generated.',
+                title: 'Error generating card',
+                description: 'Could not find the card element to share.',
             });
             return;
         }
 
         try {
-            if (navigator.share && navigator.canShare({ files: [cardImageFile] })) {
+            const dataUrl = await htmlToImage.toPng(cardRef.current, {
+                filter: (node) => (node.tagName !== 'LINK' || !(node as HTMLLinkElement).href.includes('fonts.googleapis.com'))
+            });
+            const blob = await (await fetch(dataUrl)).blob();
+            const file = new File([blob], "highlanders-patron-card.png", { type: "image/png" });
+
+            if (navigator.share && await navigator.canShare({ files: [file] })) {
                 await navigator.share({
-                    files: [cardImageFile],
+                    files: [file],
                     title: 'My Highlanders Patron Card',
                     text: 'Thank you for your support! Here is my new Mbabane Highlanders digital patron card.',
                 });
             } else {
-                toast({
+                 toast({
                     variant: 'destructive',
                     title: 'Sharing Not Supported',
                     description: 'Your browser does not support sharing files directly.',
@@ -1744,12 +1757,46 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
         }
     };
     
-    const handleSendToWhatsApp = () => {
-        const welcomeMessage = "Welcome to Mbabane Highlanders! Here is your new digital card. You can view it anytime in your dashboard.";
-        const dashboardUrl = window.location.origin + '/dashboard';
-        const encodedMessage = encodeURIComponent(`${welcomeMessage}\n\n${dashboardUrl}`);
-        const whatsappUrl = `https://wa.me/${whatsappNumber.startsWith('+') ? '' : '+268'}${whatsappNumber}?text=${encodedMessage}`;
-        window.open(whatsappUrl, '_blank');
+    const handleSendToWhatsApp = async () => {
+         if (!cardRef.current) {
+            toast({
+                variant: 'destructive',
+                title: 'Error generating card',
+                description: 'Could not find the card element to share.',
+            });
+            return;
+        }
+        try {
+            const dataUrl = await htmlToImage.toPng(cardRef.current, {
+                filter: (node) => (node.tagName !== 'LINK' || !(node as HTMLLinkElement).href.includes('fonts.googleapis.com'))
+            });
+            const blob = await (await fetch(dataUrl)).blob();
+            const file = new File([blob], "highlanders-patron-card.png", { type: "image/png" });
+
+            const welcomeMessage = "Welcome to Mbabane Highlanders! Here is your new digital card. You can view it anytime in your dashboard.";
+            const dashboardUrl = window.location.origin + '/dashboard';
+            const shareData = {
+                files: [file],
+                title: 'My Highlanders Patron Card',
+                text: `${welcomeMessage}\n\n${dashboardUrl}`,
+            };
+            
+            if (navigator.share && await navigator.canShare(shareData)) {
+                await navigator.share(shareData);
+            } else {
+                // Fallback for when files can't be shared but text can
+                const encodedMessage = encodeURIComponent(`${welcomeMessage}\n\n${dashboardUrl}`);
+                const whatsappUrl = `https://wa.me/${whatsappNumber.startsWith('+') ? '' : '+268'}${whatsappNumber}?text=${encodedMessage}`;
+                window.open(whatsappUrl, '_blank');
+            }
+        } catch (error) {
+             console.error('Oops, something went wrong!', error);
+             toast({
+                variant: 'destructive',
+                title: 'Error Sharing Card',
+                description: 'Could not share the card image.',
+            });
+        }
     }
 
     return (
@@ -1773,7 +1820,7 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
                                     className={cn("relative h-full w-full rounded-xl shadow-xl transition-all duration-500 [transform-style:preserve-3d]", isFlipped && "[transform:rotateY(180deg)]")}
                                 >
                                     <div className="absolute inset-0">
-                                        <Image src="/card-front.png" alt="Patron Card Front" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
+                                        <Image src="/1.png" alt="Patron Card Front" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
                                          <div className="absolute bottom-4 right-4 text-primary text-right">
                                                 <p className="font-bold text-lg">{(user?.displayName || 'CARD HOLDER').toUpperCase()}</p>
                                             </div>
@@ -1907,7 +1954,7 @@ const RegistrationTutorial = ({ open, setOpen, onStart }: { open: boolean, setOp
         </DialogFooter>
       </DialogContent>
     </Dialog>
-  );
+  )
 };
 
 
@@ -2103,7 +2150,7 @@ export default function Home() {
                <DialogDescription>
                    Choose your preferred payment option to continue.
                </DialogDescription>
-            </DialogHeader>
+            </Header>
             <PaymentOptionsForm 
             setOpen={setSupporterPaymentDialogOpen} 
             onSuccess={() => {
@@ -2126,5 +2173,3 @@ export default function Home() {
     </div>
   );
 }
-
-
