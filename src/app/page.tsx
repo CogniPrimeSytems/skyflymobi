@@ -19,6 +19,7 @@ import {
   CheckIcon,
   ChevronsUpDown,
   Share2,
+  HelpCircle,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Icons } from '@/components/icons';
@@ -257,18 +258,18 @@ const PatronForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void
             <FormItem>
               <FormLabel>Country</FormLabel>
               <Select onValueChange={field.onChange} defaultValue={field.value}>
-                  <FormControl>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Select a country" />
-                    </SelectTrigger>
-                  </FormControl>
-                  <SelectContent>
-                    {countries.map((country) => (
-                      <SelectItem key={country.value} value={country.value}>
-                        {country.label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
+                <FormControl>
+                  <SelectTrigger>
+                    <SelectValue placeholder="Select a country" />
+                  </SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                  {countries.map((country) => (
+                    <SelectItem key={country.value} value={country.value}>
+                      {country.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
               </Select>
               <FormMessage />
             </FormItem>
@@ -714,18 +715,18 @@ const SupporterForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => v
             <FormItem>
               <FormLabel>Country</FormLabel>
               <Select onValueChange={field.onChange} defaultValue={field.value}>
-                  <FormControl>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Select a country" />
-                    </SelectTrigger>
-                  </FormControl>
-                  <SelectContent>
-                    {countries.map((country) => (
-                      <SelectItem key={country.value} value={country.value}>
-                        {country.label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
+                <FormControl>
+                  <SelectTrigger>
+                    <SelectValue placeholder="Select a country" />
+                  </SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                  {countries.map((country) => (
+                    <SelectItem key={country.value} value={country.value}>
+                      {country.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
               </Select>
               <FormMessage />
             </FormItem>
@@ -1374,6 +1375,73 @@ const MemberTypeDialog = ({open, setOpen, setPatronOpen, setSupporterOpen}: {ope
     )
 }
 
+
+const RegistrationTutorial = ({ open, setOpen, onStart }: { open: boolean, setOpen: (open: boolean) => void, onStart: () => void }) => {
+  const [step, setStep] = useState(1);
+  const totalSteps = 4;
+
+  const handleNext = () => setStep(prev => Math.min(prev + 1, totalSteps));
+  const handleBack = () => setStep(prev => Math.max(prev - 1, 1));
+  
+  const handleStart = () => {
+    setOpen(false);
+    onStart();
+  };
+
+  return (
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Registration Tutorial (Step {step}/{totalSteps})</DialogTitle>
+        </DialogHeader>
+        <div className="py-4">
+          {step === 1 && (
+            <div className="text-center space-y-4">
+              <HelpCircle className="h-12 w-12 mx-auto text-primary" />
+              <p>Welcome to the Mbabane Highlanders registration! This short tutorial will guide you through the process.</p>
+            </div>
+          )}
+          {step === 2 && (
+            <div className="text-center space-y-4">
+              <div className="flex justify-center gap-8">
+                <div className="flex flex-col items-center gap-2">
+                    <Shield className="h-10 w-10 text-primary"/>
+                    <span className="font-bold">Patron</span>
+                </div>
+                <div className="flex flex-col items-center gap-2">
+                    <Users className="h-10 w-10 text-primary"/>
+                    <span className="font-bold">Supporter</span>
+                </div>
+              </div>
+              <p>First, you'll choose whether to register as a Patron or a Supporter.</p>
+            </div>
+          )}
+          {step === 3 && (
+            <div className="text-center space-y-4">
+              <CreditCard className="h-12 w-12 mx-auto text-primary" />
+              <p>Next, you will choose a subscription package and complete the payment using one of our secure payment methods.</p>
+            </div>
+          )}
+          {step === 4 && (
+             <div className="text-center space-y-4">
+               <div className="aspect-[85.6/53.98] w-full max-w-sm mx-auto">
+                    <Image src="/1.png" alt="Digital Card" width={342} height={215} className="rounded-xl shadow-xl"/>
+               </div>
+              <p>Finally, you'll receive your digital membership card, which you can share on WhatsApp!</p>
+            </div>
+          )}
+        </div>
+        <DialogFooter>
+          {step > 1 && <Button variant="outline" onClick={handleBack}><ArrowLeft className="mr-2"/> Back</Button>}
+          {step < totalSteps && <Button onClick={handleNext}>Next <ArrowRight className="ml-2"/></Button>}
+          {step === totalSteps && <Button onClick={handleStart}>Start Registration</Button>}
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+};
+
+
 export default function Home() {
   const { t } = useLocalization();
   const [isPatronDialogOpen, setPatronDialogOpen] = useState(false);
@@ -1385,6 +1453,7 @@ export default function Home() {
   const [isSupporterCardDialogOpen, setSupporterCardDialogOpen] = useState(false);
   const [isPatronCardDialogOpen, setPatronCardDialogOpen] = useState(false);
   const [isMemberTypeDialogOpen, setMemberTypeDialogOpen] = useState(false);
+  const [isTutorialOpen, setTutorialOpen] = useState(false);
 
 
   return (
@@ -1410,9 +1479,14 @@ export default function Home() {
             <p className="mt-4 text-lg md:text-xl max-w-2xl mx-auto text-white">
               {t('heroSlogan')}
             </p>
-            <Button onClick={() => setMemberTypeDialogOpen(true)} size="lg" className="mt-8">
-                Become a Member <Users className="ml-2" />
-            </Button>
+            <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
+                <Button onClick={() => setMemberTypeDialogOpen(true)} size="lg">
+                    Become a Member <Users className="ml-2" />
+                </Button>
+                <Button onClick={() => setTutorialOpen(true)} size="lg" variant="outline">
+                    Registration Tutorial <HelpCircle className="ml-2" />
+                </Button>
+            </div>
           </div>
         </section>
 
@@ -1575,7 +1649,11 @@ export default function Home() {
      </Dialog>
       <SupporterCardDialog open={isSupporterCardDialogOpen} setOpen={setSupporterCardDialogOpen} />
       <PatronCardDialog open={isPatronCardDialogOpen} setOpen={setPatronCardDialogOpen} />
+      <RegistrationTutorial 
+        open={isTutorialOpen}
+        setOpen={setTutorialOpen}
+        onStart={() => setMemberTypeDialogOpen(true)}
+      />
     </div>
   );
 }
-
