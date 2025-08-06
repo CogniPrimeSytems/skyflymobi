@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import Image from 'next/image';
@@ -263,7 +264,7 @@ const PatronForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void
                     <SelectValue placeholder="Select a country" />
                   </SelectTrigger>
                 </FormControl>
-                <SelectContent className="max-h-[20rem]">
+                <SelectContent className="max-h-60">
                   {countries.map((country) => (
                     <SelectItem key={country.value} value={country.value}>
                       {country.label}
@@ -708,7 +709,7 @@ const SupporterForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => v
                 </FormItem>
             )}
         />
-        <FormField
+       <FormField
           control={form.control}
           name="country"
           render={({ field }) => (
@@ -720,7 +721,7 @@ const SupporterForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => v
                     <SelectValue placeholder="Select a country" />
                   </SelectTrigger>
                 </FormControl>
-                <SelectContent className="max-h-[20rem]">
+                <SelectContent className="max-h-60">
                   {countries.map((country) => (
                     <SelectItem key={country.value} value={country.value}>
                       {country.label}
@@ -1483,7 +1484,7 @@ export default function Home() {
                 <Button onClick={() => setMemberTypeDialogOpen(true)} size="lg">
                     Become a Member <Users className="ml-2" />
                 </Button>
-                <Button onClick={() => setTutorialOpen(true)} size="lg" variant="outline">
+                <Button onClick={() => setTutorialOpen(true)} size="lg" variant="secondary">
                     Registration Tutorial <HelpCircle className="ml-2" />
                 </Button>
             </div>
@@ -1657,3 +1658,4 @@ export default function Home() {
     </div>
   );
 }
+
