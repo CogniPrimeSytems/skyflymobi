@@ -27,7 +27,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Icons } from '@/components/icons';
 import { useLocalization } from '@/hooks/use-localization';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -38,8 +38,8 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
   DialogClose,
+  DialogTrigger,
 } from "@/components/ui/dialog";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage, FormDescription } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
@@ -76,7 +76,7 @@ const patronSchema = z.object({
   surname: z.string().min(2, "Surname is required"),
   idType: z.enum(['id', 'passport'], { required_error: 'Please select an ID type' }),
   idNumber: z.string().min(5, "A valid ID or Passport number is required"),
-  country: z.string().min(2, 'Country is required'),
+  country: z.string(),
   dob_year: z.string({ required_error: "Year is required" }),
   dob_month: z.string({ required_error: "Month is required" }),
   dob_day: z.string({ required_error: "Day is required" }),
@@ -124,6 +124,12 @@ const patronSchema = z.object({
 }).refine(data => data.password === data.confirmPassword, {
   message: "Passwords don't match",
   path: ["confirmPassword"],
+}).refine(data => {
+    if (data.idType === 'passport') return !!data.country;
+    return true;
+}, {
+    message: "Country is required when using a passport.",
+    path: ['country'],
 });
 
 type PatronFormValues = z.infer<typeof patronSchema>;
@@ -138,6 +144,7 @@ const communicationOptions = [
 const PatronForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void, setPackageOpen: (open: boolean) => void}) => {
   const { toast } = useToast();
   const { signUpWithEmail } = useAuth();
+  const [isCountryPopoverOpen, setCountryPopoverOpen] = useState(false);
 
   const form = useForm<PatronFormValues>({
     resolver: zodResolver(patronSchema),
@@ -145,8 +152,8 @@ const PatronForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void
       firstName: '',
       middleName: '',
       surname: '',
-      idNumber: '',
       country: '',
+      idNumber: '',
       message: '',
       communicationMethods: [],
       whatsappNumber: '',
@@ -161,6 +168,15 @@ const PatronForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void
 
   const watchedIdType = form.watch('idType');
   const watchedCommunicationMethods = form.watch('communicationMethods');
+
+  useEffect(() => {
+    if (watchedIdType === 'id') {
+      form.setValue('country', 'SZ');
+    } else {
+      form.setValue('country', '');
+    }
+  }, [watchedIdType, form]);
+
 
   const onSubmit = async (data: PatronFormValues) => {
     const fullName = `${data.firstName} ${data.surname}`.trim();
@@ -280,66 +296,69 @@ const PatronForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void
                 </FormItem>
             )}
         />
-        <FormField
-          control={form.control}
-          name="country"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Country</FormLabel>
-               <Popover>
-                <PopoverTrigger asChild>
-                  <FormControl>
-                    <Button
-                      variant="outline"
-                      role="combobox"
-                      className={cn(
-                        "w-full justify-between",
-                        !field.value && "text-muted-foreground"
-                      )}
-                    >
-                      {field.value
-                        ? countries.find(
-                            (country) => country.value === field.value
-                          )?.label
-                        : "Select a country"}
-                      <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
-                    </Button>
-                  </FormControl>
-                </PopoverTrigger>
-                <PopoverContent className="w-full p-0">
-                  <Command>
-                    <CommandInput placeholder="Search country..." />
-                    <CommandList>
-                      <CommandEmpty>No country found.</CommandEmpty>
-                      <CommandGroup>
-                        {countries.map((country) => (
-                          <CommandItem
-                            value={country.label}
-                            key={country.value}
-                            onSelect={() => {
-                              form.setValue("country", country.value)
-                            }}
-                          >
-                            <CheckIcon
-                              className={cn(
-                                "mr-2 h-4 w-4",
-                                country.value === field.value
-                                  ? "opacity-100"
-                                  : "opacity-0"
-                              )}
-                            />
-                            {country.label}
-                          </CommandItem>
-                        ))}
-                      </CommandGroup>
-                    </CommandList>
-                  </Command>
-                </PopoverContent>
-              </Popover>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+        {watchedIdType === 'passport' && (
+          <FormField
+            control={form.control}
+            name="country"
+            render={({ field }) => (
+              <FormItem className="flex flex-col">
+                <FormLabel>Country</FormLabel>
+                <Popover open={isCountryPopoverOpen} onOpenChange={setCountryPopoverOpen}>
+                  <PopoverTrigger asChild>
+                    <FormControl>
+                      <Button
+                        variant="outline"
+                        role="combobox"
+                        className={cn(
+                          "w-full justify-between",
+                          !field.value && "text-muted-foreground"
+                        )}
+                      >
+                        {field.value
+                          ? countries.find(
+                              (country) => country.value === field.value
+                            )?.label
+                          : "Select a country"}
+                        <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+                      </Button>
+                    </FormControl>
+                  </PopoverTrigger>
+                  <PopoverContent className="w-full p-0">
+                    <Command>
+                      <CommandInput placeholder="Search country..." />
+                      <CommandList>
+                        <CommandEmpty>No country found.</CommandEmpty>
+                        <CommandGroup>
+                          {countries.map((country) => (
+                            <CommandItem
+                              value={country.label}
+                              key={country.value}
+                              onSelect={() => {
+                                form.setValue("country", country.value)
+                                setCountryPopoverOpen(false)
+                              }}
+                            >
+                              <CheckIcon
+                                className={cn(
+                                  "mr-2 h-4 w-4",
+                                  country.value === field.value
+                                    ? "opacity-100"
+                                    : "opacity-0"
+                                )}
+                              />
+                              {country.label}
+                            </CommandItem>
+                          ))}
+                        </CommandGroup>
+                      </CommandList>
+                    </Command>
+                  </PopoverContent>
+                </Popover>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        )}
         <FormField
           control={form.control}
           name="idNumber"
@@ -624,7 +643,7 @@ const supporterSchema = z.object({
   surname: z.string().min(2, "Surname is required"),
   idType: z.enum(['id', 'passport'], { required_error: 'Please select an ID type' }),
   idNumber: z.string().min(5, "A valid ID or Passport number is required"),
-  country: z.string().min(2, 'Country is required'),
+  country: z.string(),
   dob_year: z.string({ required_error: "Year is required" }),
   dob_month: z.string({ required_error: "Month is required" }),
   dob_day: z.string({ required_error: "Day is required" }),
@@ -672,6 +691,12 @@ const supporterSchema = z.object({
 }).refine(data => data.password === data.confirmPassword, {
   message: "Passwords don't match",
   path: ["confirmPassword"],
+}).refine(data => {
+    if (data.idType === 'passport') return !!data.country;
+    return true;
+}, {
+    message: "Country is required when using a passport.",
+    path: ['country'],
 });
 
 
@@ -681,6 +706,7 @@ type SupporterFormValues = z.infer<typeof supporterSchema>;
 const SupporterForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void, setPackageOpen: (open: boolean) => void}) => {
   const { toast } = useToast();
   const { signUpWithEmail } = useAuth();
+  const [isCountryPopoverOpen, setCountryPopoverOpen] = useState(false);
   
   const form = useForm<SupporterFormValues>({
     resolver: zodResolver(supporterSchema),
@@ -704,6 +730,15 @@ const SupporterForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => v
 
   const watchedIdType = form.watch('idType');
   const watchedCommunicationMethods = form.watch('communicationMethods');
+
+  useEffect(() => {
+    if (watchedIdType === 'id') {
+      form.setValue('country', 'SZ');
+    } else {
+      form.setValue('country', '');
+    }
+  }, [watchedIdType, form]);
+
 
   const onSubmit = async (data: SupporterFormValues) => {
     const fullName = `${data.firstName} ${data.surname}`.trim();
@@ -823,66 +858,69 @@ const SupporterForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => v
                 </FormItem>
             )}
         />
-       <FormField
-          control={form.control}
-          name="country"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Country</FormLabel>
-              <Popover>
-                <PopoverTrigger asChild>
-                  <FormControl>
-                    <Button
-                      variant="outline"
-                      role="combobox"
-                      className={cn(
-                        "w-full justify-between",
-                        !field.value && "text-muted-foreground"
-                      )}
-                    >
-                      {field.value
-                        ? countries.find(
-                            (country) => country.value === field.value
-                          )?.label
-                        : "Select a country"}
-                      <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
-                    </Button>
-                  </FormControl>
-                </PopoverTrigger>
-                <PopoverContent className="w-full p-0">
-                  <Command>
-                    <CommandInput placeholder="Search country..." />
-                    <CommandList>
-                      <CommandEmpty>No country found.</CommandEmpty>
-                      <CommandGroup>
-                        {countries.map((country) => (
-                          <CommandItem
-                            value={country.label}
-                            key={country.value}
-                            onSelect={() => {
-                              form.setValue("country", country.value)
-                            }}
-                          >
-                            <CheckIcon
-                              className={cn(
-                                "mr-2 h-4 w-4",
-                                country.value === field.value
-                                  ? "opacity-100"
-                                  : "opacity-0"
-                              )}
-                            />
-                            {country.label}
-                          </CommandItem>
-                        ))}
-                      </CommandGroup>
-                    </CommandList>
-                  </Command>
-                </PopoverContent>
-              </Popover>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+       {watchedIdType === 'passport' && (
+          <FormField
+            control={form.control}
+            name="country"
+            render={({ field }) => (
+              <FormItem className="flex flex-col">
+                <FormLabel>Country</FormLabel>
+                <Popover open={isCountryPopoverOpen} onOpenChange={setCountryPopoverOpen}>
+                  <PopoverTrigger asChild>
+                    <FormControl>
+                      <Button
+                        variant="outline"
+                        role="combobox"
+                        className={cn(
+                          "w-full justify-between",
+                          !field.value && "text-muted-foreground"
+                        )}
+                      >
+                        {field.value
+                          ? countries.find(
+                              (country) => country.value === field.value
+                            )?.label
+                          : "Select a country"}
+                        <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+                      </Button>
+                    </FormControl>
+                  </PopoverTrigger>
+                  <PopoverContent className="w-full p-0">
+                    <Command>
+                      <CommandInput placeholder="Search country..." />
+                      <CommandList>
+                        <CommandEmpty>No country found.</CommandEmpty>
+                        <CommandGroup>
+                          {countries.map((country) => (
+                            <CommandItem
+                              value={country.label}
+                              key={country.value}
+                              onSelect={() => {
+                                form.setValue("country", country.value)
+                                setCountryPopoverOpen(false)
+                              }}
+                            >
+                              <CheckIcon
+                                className={cn(
+                                  "mr-2 h-4 w-4",
+                                  country.value === field.value
+                                    ? "opacity-100"
+                                    : "opacity-0"
+                                )}
+                              />
+                              {country.label}
+                            </CommandItem>
+                          ))}
+                        </CommandGroup>
+                      </CommandList>
+                    </Command>
+                  </PopoverContent>
+                </Popover>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        )}
         <FormField
           control={form.control}
           name="idNumber"
@@ -1430,9 +1468,11 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
         <Dialog open={open} onOpenChange={setOpen}>
             <DialogContent className="max-w-md w-full bg-transparent border-none shadow-none p-0">
                 <div className="bg-card rounded-lg p-4 relative">
-                    <DialogClose className="absolute right-2 top-2 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground">
-                        <X className="h-4 w-4" />
-                        <span className="sr-only">Close</span>
+                    <DialogClose asChild>
+                       <Button variant="ghost" size="icon" className="absolute right-2 top-2 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground z-10">
+                           <X className="h-4 w-4" />
+                           <span className="sr-only">Close</span>
+                       </Button>
                     </DialogClose>
                     <DialogHeader>
                         <DialogTitle className="sr-only">Supporter Card</DialogTitle>
@@ -1487,9 +1527,11 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
         <Dialog open={open} onOpenChange={setOpen}>
             <DialogContent className="max-w-md w-full bg-transparent border-none shadow-none p-0">
                  <div className="bg-card rounded-lg p-4 relative">
-                    <DialogClose className="absolute right-2 top-2 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground">
-                        <X className="h-4 w-4" />
-                        <span className="sr-only">Close</span>
+                    <DialogClose asChild>
+                        <Button variant="ghost" size="icon" className="absolute right-2 top-2 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground z-10">
+                            <X className="h-4 w-4" />
+                            <span className="sr-only">Close</span>
+                        </Button>
                     </DialogClose>
                     <DialogHeader>
                         <DialogTitle className="sr-only">Patron Card</DialogTitle>
