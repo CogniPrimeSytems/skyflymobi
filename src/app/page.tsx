@@ -18,6 +18,7 @@ import {
   Phone,
   CheckIcon,
   ChevronsUpDown,
+  Share2,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Icons } from '@/components/icons';
@@ -67,7 +68,7 @@ const patronSchema = z.object({
   surname: z.string().min(2, "Surname is required"),
   idType: z.enum(['id', 'passport'], { required_error: 'Please select an ID type' }),
   idNumber: z.string().min(5, "A valid ID or Passport number is required"),
-  country: z.string().optional(),
+  country: z.string().min(2, 'Country is required'),
   dob_year: z.string({ required_error: "Year is required" }),
   dob_month: z.string({ required_error: "Month is required" }),
   dob_day: z.string({ required_error: "Day is required" }),
@@ -87,12 +88,6 @@ const patronSchema = z.object({
   ...data,
   dob: new Date(`${data.dob_year}-${data.dob_month}-${data.dob_day}`),
 })).refine(data => {
-    if (data.idType === 'passport') return !!data.country;
-    return true;
-}, {
-    message: "Country is required for passport holders.",
-    path: ['country'],
-}).refine(data => {
     if (data.communicationMethods.includes('email')) return z.string().email().safeParse(data.email).success;
     return true;
 }, {
@@ -157,7 +152,10 @@ const PatronForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void
     const email = data.email || `${data.firstName}.${data.surname}@example.com`.toLowerCase().replace(/\s+/g, ''); // Fallback email
     
     try {
-        await signUpWithEmail(email, 'password123', fullName); // Using a mock password
+        await signUpWithEmail(email, 'password123', fullName);
+        if (data.whatsappNumber) {
+            localStorage.setItem('whatsappNumber', data.whatsappNumber);
+        }
         
         toast({
           title: "Registration Step 1 Complete!",
@@ -252,32 +250,30 @@ const PatronForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void
                 </FormItem>
             )}
         />
-        {watchedIdType === 'passport' && (
-             <FormField
-                control={form.control}
-                name="country"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Country</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
-                        <FormControl>
-                          <SelectTrigger>
-                            <SelectValue placeholder="Select a country" />
-                          </SelectTrigger>
-                        </FormControl>
-                        <SelectContent>
-                          {countries.map((country) => (
-                            <SelectItem key={country.value} value={country.value}>
-                              {country.label}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                    </Select>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-        )}
+        <FormField
+          control={form.control}
+          name="country"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Country</FormLabel>
+              <Select onValueChange={field.onChange} defaultValue={field.value}>
+                  <FormControl>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select a country" />
+                    </SelectTrigger>
+                  </FormControl>
+                  <SelectContent>
+                    {countries.map((country) => (
+                      <SelectItem key={country.value} value={country.value}>
+                        {country.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+              </Select>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
         <FormField
           control={form.control}
           name="idNumber"
@@ -535,7 +531,7 @@ const supporterSchema = z.object({
   surname: z.string().min(2, "Surname is required"),
   idType: z.enum(['id', 'passport'], { required_error: 'Please select an ID type' }),
   idNumber: z.string().min(5, "A valid ID or Passport number is required"),
-  country: z.string().optional(),
+  country: z.string().min(2, 'Country is required'),
   dob_year: z.string({ required_error: "Year is required" }),
   dob_month: z.string({ required_error: "Month is required" }),
   dob_day: z.string({ required_error: "Day is required" }),
@@ -555,12 +551,6 @@ const supporterSchema = z.object({
   ...data,
   dob: new Date(`${data.dob_year}-${data.dob_month}-${data.dob_day}`),
 })).refine(data => {
-    if (data.idType === 'passport') return !!data.country;
-    return true;
-}, {
-    message: "Country is required for passport holders.",
-    path: ['country'],
-}).refine(data => {
     if (data.communicationMethods.includes('email')) return z.string().email().safeParse(data.email).success;
     return true;
 }, {
@@ -619,7 +609,10 @@ const SupporterForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => v
     const email = data.email || `${data.firstName}.${data.surname}@example.com`.toLowerCase().replace(/\s+/g, ''); // Fallback email
     
     try {
-        await signUpWithEmail(email, 'password123', fullName); // Using a mock password
+        await signUpWithEmail(email, 'password123', fullName);
+        if (data.whatsappNumber) {
+            localStorage.setItem('whatsappNumber', data.whatsappNumber);
+        }
 
         toast({
           title: "Registration Step 1 Complete!",
@@ -714,32 +707,30 @@ const SupporterForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => v
                 </FormItem>
             )}
         />
-         {watchedIdType === 'passport' && (
-             <FormField
-                control={form.control}
-                name="country"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Country</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
-                        <FormControl>
-                          <SelectTrigger>
-                            <SelectValue placeholder="Select a country" />
-                          </SelectTrigger>
-                        </FormControl>
-                        <SelectContent>
-                          {countries.map((country) => (
-                            <SelectItem key={country.value} value={country.value}>
-                              {country.label}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                    </Select>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-        )}
+        <FormField
+          control={form.control}
+          name="country"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Country</FormLabel>
+              <Select onValueChange={field.onChange} defaultValue={field.value}>
+                  <FormControl>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select a country" />
+                    </SelectTrigger>
+                  </FormControl>
+                  <SelectContent>
+                    {countries.map((country) => (
+                      <SelectItem key={country.value} value={country.value}>
+                        {country.label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+              </Select>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
         <FormField
           control={form.control}
           name="idNumber"
@@ -1244,6 +1235,19 @@ const PaymentOptionsForm = ({setOpen, onSuccess, onBack}: {setOpen: (open: boole
 const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boolean) => void}) => {
     const { user } = useAuth();
     const [isFlipped, setIsFlipped] = useState(false);
+
+    const handleShare = () => {
+        const whatsAppNumber = localStorage.getItem('whatsappNumber');
+        const dashboardUrl = window.location.origin + '/dashboard';
+        const message = encodeURIComponent(`Welcome to the Mbabane Highlanders family! View your new digital membership card here: ${dashboardUrl}`);
+        
+        if (whatsAppNumber) {
+            window.open(`https://wa.me/${whatsAppNumber}?text=${message}`, '_blank');
+        } else {
+            alert("WhatsApp number not found. Please register it to share.");
+        }
+    };
+
     return (
         <Dialog open={open} onOpenChange={setOpen}>
             <DialogContent className="max-w-md w-full bg-transparent border-none shadow-none p-0">
@@ -1266,10 +1270,13 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
                         </div>
                     </div>
                 </div>
-                 <div className="text-center mt-2">
-                    <p className="text-sm text-white/70">Click card to flip</p>
-                    <Button onClick={() => setOpen(false)} className="mt-4">Finish</Button>
+                 <div className="text-center mt-2 flex justify-center gap-4">
+                    <Button onClick={handleShare}>
+                        <Share2 className="mr-2 h-4 w-4" /> Share to WhatsApp
+                    </Button>
+                    <Button onClick={() => setOpen(false)} variant="secondary">Finish</Button>
                 </div>
+                <p className="text-center text-sm text-white/70 mt-2">Click card to flip</p>
             </DialogContent>
         </Dialog>
     )
@@ -1278,6 +1285,20 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
 const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boolean) => void}) => {
     const { user } = useAuth();
     const [isFlipped, setIsFlipped] = useState(false);
+
+    const handleShare = () => {
+        const whatsAppNumber = localStorage.getItem('whatsappNumber');
+        const dashboardUrl = window.location.origin + '/dashboard';
+        const message = encodeURIComponent(`Welcome, esteemed Patron! Thank you for your support. View your new digital Patron card here: ${dashboardUrl}`);
+
+        if (whatsAppNumber) {
+            window.open(`https://wa.me/${whatsAppNumber}?text=${message}`, '_blank');
+        } else {
+            alert("WhatsApp number not found. Please register it to share.");
+        }
+    };
+
+
     return (
         <Dialog open={open} onOpenChange={setOpen}>
             <DialogContent className="max-w-md w-full bg-transparent border-none shadow-none p-0">
@@ -1300,10 +1321,13 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
                         </div>
                     </div>
                 </div>
-                 <div className="text-center mt-2">
-                    <p className="text-sm text-white/70">Click card to flip</p>
-                    <Button onClick={() => setOpen(false)} className="mt-4">Finish</Button>
-                </div>
+                 <div className="text-center mt-2 flex justify-center gap-4">
+                    <Button onClick={handleShare}>
+                        <Share2 className="mr-2 h-4 w-4" /> Share to WhatsApp
+                    </Button>
+                    <Button onClick={() => setOpen(false)} variant="secondary">Finish</Button>
+                 </div>
+                 <p className="text-center text-sm text-white/70 mt-2">Click card to flip</p>
             </DialogContent>
         </Dialog>
     )
