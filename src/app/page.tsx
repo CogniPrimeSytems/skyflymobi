@@ -1242,6 +1242,7 @@ const PaymentOptionsForm = ({setOpen, onSuccess, onBack}: {setOpen: (open: boole
 }
 
 const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boolean) => void}) => {
+    const { user } = useAuth();
     const [isFlipped, setIsFlipped] = useState(false);
     return (
         <Dialog open={open} onOpenChange={setOpen}>
@@ -1256,6 +1257,9 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
                     >
                         <div className="absolute inset-0">
                             <Image src="/1.png" alt="Supporter Card Front" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
+                             <div className="absolute bottom-4 right-4 text-primary text-right">
+                                    <p className="font-bold text-lg">{(user?.displayName || 'CARD HOLDER').toUpperCase()}</p>
+                                </div>
                         </div>
                         <div className="absolute inset-0 h-full w-full rounded-xl [transform:rotateY(180deg)] [backface-visibility:hidden]">
                            <Image src="/2.png" alt="Supporter Card Back" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
@@ -1272,6 +1276,7 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
 }
 
 const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boolean) => void}) => {
+    const { user } = useAuth();
     const [isFlipped, setIsFlipped] = useState(false);
     return (
         <Dialog open={open} onOpenChange={setOpen}>
@@ -1286,6 +1291,9 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
                     >
                         <div className="absolute inset-0">
                             <Image src="/1.png" alt="Patron Card Front" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
+                             <div className="absolute bottom-4 right-4 text-primary text-right">
+                                    <p className="font-bold text-lg">{(user?.displayName || 'CARD HOLDER').toUpperCase()}</p>
+                                </div>
                         </div>
                         <div className="absolute inset-0 h-full w-full rounded-xl [transform:rotateY(180deg)] [backface-visibility:hidden]">
                            <Image src="/2.png" alt="Patron Card Back" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
