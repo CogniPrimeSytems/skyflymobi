@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import Image from 'next/image';
@@ -1559,12 +1560,22 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
     const { toast } = useToast();
     const [isFlipped, setIsFlipped] = useState(false);
     const cardRef = useRef<HTMLDivElement>(null);
+    const [whatsappNumber, setWhatsappNumber] = useState('');
+
+    useEffect(() => {
+        if(open) {
+            const num = localStorage.getItem('whatsappNumber');
+            if (num) setWhatsappNumber(num);
+        }
+    }, [open]);
 
     const handleShare = async () => {
         if (!cardRef.current) return;
 
         try {
-            const dataUrl = await htmlToImage.toPng(cardRef.current);
+            const dataUrl = await htmlToImage.toPng(cardRef.current, {
+                filter: (node) => (node.tagName !== 'LINK' || !(node as HTMLLinkElement).href.includes('fonts.googleapis.com'))
+            });
             const blob = await (await fetch(dataUrl)).blob();
             const file = new File([blob], "highlanders-card.png", { type: "image/png" });
             
@@ -1590,6 +1601,14 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
             });
         }
     };
+    
+    const handleSendToWhatsApp = () => {
+        const welcomeMessage = "Welcome to Mbabane Highlanders! Here is your new digital card. You can view it anytime in your dashboard.";
+        const dashboardUrl = window.location.origin + '/dashboard';
+        const encodedMessage = encodeURIComponent(`${welcomeMessage}\n\n${dashboardUrl}`);
+        const whatsappUrl = `https://wa.me/${whatsappNumber.startsWith('+') ? '' : '+268'}${whatsappNumber}?text=${encodedMessage}`;
+        window.open(whatsappUrl, '_blank');
+    }
 
     return (
         <Dialog open={open} onOpenChange={setOpen}>
@@ -1622,10 +1641,15 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
                             </div>
                         </div>
                     </div>
-                     <div className="text-center mt-4 flex justify-center gap-4">
+                     <div className="text-center mt-4 flex flex-col sm:flex-row justify-center gap-4">
                         <Button onClick={handleShare}>
                             <Share2 className="mr-2 h-4 w-4" /> Share Card
                         </Button>
+                        {whatsappNumber && (
+                           <Button onClick={handleSendToWhatsApp}>
+                                <Send className="mr-2 h-4 w-4" /> Send to WhatsApp
+                           </Button>
+                        )}
                         <Button onClick={() => setOpen(false)} variant="secondary">Close</Button>
                     </div>
                     <p className="text-center text-sm text-muted-foreground mt-2">Click card to flip</p>
@@ -1640,12 +1664,22 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
     const { toast } = useToast();
     const [isFlipped, setIsFlipped] = useState(false);
     const cardRef = useRef<HTMLDivElement>(null);
+    const [whatsappNumber, setWhatsappNumber] = useState('');
+
+    useEffect(() => {
+        if(open) {
+            const num = localStorage.getItem('whatsappNumber');
+            if (num) setWhatsappNumber(num);
+        }
+    }, [open]);
 
     const handleShare = async () => {
         if (!cardRef.current) return;
 
         try {
-            const dataUrl = await htmlToImage.toPng(cardRef.current);
+            const dataUrl = await htmlToImage.toPng(cardRef.current, {
+                filter: (node) => (node.tagName !== 'LINK' || !(node as HTMLLinkElement).href.includes('fonts.googleapis.com'))
+            });
             const blob = await (await fetch(dataUrl)).blob();
             const file = new File([blob], "highlanders-patron-card.png", { type: "image/png" });
             
@@ -1671,7 +1705,14 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
             });
         }
     };
-
+    
+    const handleSendToWhatsApp = () => {
+        const welcomeMessage = "Welcome to Mbabane Highlanders! Here is your new digital card. You can view it anytime in your dashboard.";
+        const dashboardUrl = window.location.origin + '/dashboard';
+        const encodedMessage = encodeURIComponent(`${welcomeMessage}\n\n${dashboardUrl}`);
+        const whatsappUrl = `https://wa.me/${whatsappNumber.startsWith('+') ? '' : '+268'}${whatsappNumber}?text=${encodedMessage}`;
+        window.open(whatsappUrl, '_blank');
+    }
 
     return (
         <Dialog open={open} onOpenChange={setOpen}>
@@ -1704,10 +1745,15 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
                             </div>
                         </div>
                     </div>
-                     <div className="text-center mt-4 flex justify-center gap-4">
+                     <div className="text-center mt-4 flex flex-col sm:flex-row justify-center gap-4">
                         <Button onClick={handleShare}>
                             <Share2 className="mr-2 h-4 w-4" /> Share Card
                         </Button>
+                         {whatsappNumber && (
+                           <Button onClick={handleSendToWhatsApp}>
+                                <Send className="mr-2 h-4 w-4" /> Send to WhatsApp
+                           </Button>
+                        )}
                         <Button onClick={() => setOpen(false)} variant="secondary">Close</Button>
                      </div>
                      <p className="text-center text-sm text-muted-foreground mt-2">Click card to flip</p>
