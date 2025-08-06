@@ -263,7 +263,7 @@ const PatronForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void
                     <SelectValue placeholder="Select a country" />
                   </SelectTrigger>
                 </FormControl>
-                <SelectContent>
+                <SelectContent className="max-h-[20rem]">
                   {countries.map((country) => (
                     <SelectItem key={country.value} value={country.value}>
                       {country.label}
@@ -720,7 +720,7 @@ const SupporterForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => v
                     <SelectValue placeholder="Select a country" />
                   </SelectTrigger>
                 </FormControl>
-                <SelectContent>
+                <SelectContent className="max-h-[20rem]">
                   {countries.map((country) => (
                     <SelectItem key={country.value} value={country.value}>
                       {country.label}
@@ -1390,7 +1390,7 @@ const RegistrationTutorial = ({ open, setOpen, onStart }: { open: boolean, setOp
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogContent>
+      <DialogContent className="bg-card">
         <DialogHeader>
           <DialogTitle>Registration Tutorial (Step {step}/{totalSteps})</DialogTitle>
         </DialogHeader>
