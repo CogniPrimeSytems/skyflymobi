@@ -18,6 +18,9 @@ export interface RegistrationData {
     smsNumber?: string;
     callNumber?: string;
     userType: 'Patron' | 'Supporter';
+    package: 'monthly';
+    paymentMethod: 'bank' | 'momo' | 'emali' | 'instacash';
+    amountPaid: number;
     createdAt: any;
 }
 
