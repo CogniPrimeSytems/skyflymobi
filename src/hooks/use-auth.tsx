@@ -50,6 +50,12 @@ const mockUser: User = {
   toJSON: () => ({}),
 };
 
+const mockUserCredential = {
+    user: mockUser,
+    providerId: 'password',
+    operationType: 'signIn',
+} as const;
+
 
 interface AuthContextType {
   user: User | null;
@@ -68,42 +74,42 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Use mock user instead of live auth
-    // setUser(mockUser);
-    // setLoading(false);
+    // Use mock user instead of live auth for testing
+    setUser(mockUser);
+    setLoading(false);
 
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
-      setUser(user);
-      setLoading(false);
-    });
+    // const unsubscribe = onAuthStateChanged(auth, (user) => {
+    //   setUser(user);
+    //   setLoading(false);
+    // });
 
-    return () => unsubscribe();
+    // return () => unsubscribe();
   }, []);
 
   const signUpWithEmail = async (email: string, pass: string, displayName?: string) => {
-    const userCredential = await createUserWithEmailAndPassword(auth, email, pass);
-    if (userCredential.user && displayName) {
-      await updateProfile(userCredential.user, { displayName });
-    }
-    // Manually refetch user to get updated profile
-    if (auth.currentUser) {
-       await auth.currentUser.reload();
-       setUser(auth.currentUser);
-    }
-    return userCredential;
+    console.log("Mock sign up with:", email, displayName);
+    const updatedMockUser = { ...mockUser, email, displayName: displayName || 'Test User' };
+    setUser(updatedMockUser);
+    return Promise.resolve({ user: updatedMockUser });
   };
 
   const signInWithEmail = async (email: string, pass: string) => {
-    return signInWithEmailAndPassword(auth, email, pass);
+     console.log("Mock sign in with:", email);
+     const loggedInUser = { ...mockUser, email };
+     setUser(loggedInUser);
+    return Promise.resolve({user: loggedInUser});
   };
   
   const signInWithGoogle = async () => {
-    const provider = new GoogleAuthProvider();
-    return signInWithPopup(auth, provider);
+    console.log("Mock sign in with Google");
+    setUser(mockUser);
+    return Promise.resolve({user: mockUser});
   };
 
   const logout = async () => {
-    return signOut(auth);
+    console.log("Mock logout");
+    setUser(null);
+    return Promise.resolve();
   };
 
   const updateUser = (updatedUser: User) => {

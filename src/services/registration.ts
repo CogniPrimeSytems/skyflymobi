@@ -23,6 +23,12 @@ export interface RegistrationData {
 }
 
 export const saveRegistrationData = async (data: RegistrationData) => {
+    // Mock implementation for testing
+    console.log('Mock saving registration data for:', data.uid, data);
+    return Promise.resolve();
+
+    /*
+    // Original implementation
     try {
         const docRef = doc(db, 'users', data.uid);
         await setDoc(docRef, {
@@ -34,4 +40,5 @@ export const saveRegistrationData = async (data: RegistrationData) => {
         console.error('Error adding document: ', e);
         throw new Error('Could not save registration data.');
     }
+    */
 };
