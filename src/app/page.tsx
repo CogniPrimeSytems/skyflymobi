@@ -21,6 +21,7 @@ import {
   ChevronsUpDown,
   Share2,
   HelpCircle,
+  Send,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Icons } from '@/components/icons';
@@ -1274,7 +1275,7 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
                 </div>
                  <div className="text-center mt-2 flex justify-center gap-4">
                     <Button onClick={handleShare}>
-                        <Share2 className="mr-2 h-4 w-4" /> Share to WhatsApp
+                        <Share2 className="mr-2 h-4 w-4" /> Send to WhatsApp
                     </Button>
                     <Button onClick={() => setOpen(false)} variant="secondary">Finish</Button>
                 </div>
@@ -1325,7 +1326,7 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
                 </div>
                  <div className="text-center mt-2 flex justify-center gap-4">
                     <Button onClick={handleShare}>
-                        <Share2 className="mr-2 h-4 w-4" /> Share to WhatsApp
+                        <Share2 className="mr-2 h-4 w-4" /> Send to WhatsApp
                     </Button>
                     <Button onClick={() => setOpen(false)} variant="secondary">Finish</Button>
                  </div>
@@ -1658,4 +1659,3 @@ export default function Home() {
     </div>
   );
 }
-
