@@ -23,6 +23,8 @@ import {
   HelpCircle,
   Send,
   X,
+  Eye,
+  EyeOff,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Icons } from '@/components/icons';
@@ -145,6 +147,7 @@ const PatronForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void
   const { toast } = useToast();
   const { signUpWithEmail } = useAuth();
   const [isCountryPopoverOpen, setCountryPopoverOpen] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   const form = useForm<PatronFormValues>({
     resolver: zodResolver(patronSchema),
@@ -589,7 +592,12 @@ const PatronForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void
             <FormItem>
               <FormLabel>Password</FormLabel>
               <FormControl>
-                <Input type="password" placeholder="Create a password" {...field} />
+                <div className="relative">
+                  <Input type={showPassword ? 'text' : 'password'} placeholder="Create a password" {...field} />
+                  <Button type="button" variant="ghost" size="icon" className="absolute right-1 top-1/2 -translate-y-1/2 h-7 w-7" onClick={() => setShowPassword(!showPassword)}>
+                    {showPassword ? <EyeOff /> : <Eye />}
+                  </Button>
+                </div>
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -602,7 +610,12 @@ const PatronForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void
             <FormItem>
               <FormLabel>Confirm Password</FormLabel>
               <FormControl>
-                <Input type="password" placeholder="Confirm your password" {...field} />
+                <div className="relative">
+                  <Input type={showPassword ? 'text' : 'password'} placeholder="Confirm your password" {...field} />
+                   <Button type="button" variant="ghost" size="icon" className="absolute right-1 top-1/2 -translate-y-1/2 h-7 w-7" onClick={() => setShowPassword(!showPassword)}>
+                    {showPassword ? <EyeOff /> : <Eye />}
+                  </Button>
+                </div>
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -708,6 +721,7 @@ const SupporterForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => v
   const { toast } = useToast();
   const { signUpWithEmail } = useAuth();
   const [isCountryPopoverOpen, setCountryPopoverOpen] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   
   const form = useForm<SupporterFormValues>({
     resolver: zodResolver(supporterSchema),
@@ -1151,7 +1165,12 @@ const SupporterForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => v
             <FormItem>
               <FormLabel>Password</FormLabel>
               <FormControl>
-                <Input type="password" placeholder="Create a password" {...field} />
+                <div className="relative">
+                  <Input type={showPassword ? 'text' : 'password'} placeholder="Create a password" {...field} />
+                  <Button type="button" variant="ghost" size="icon" className="absolute right-1 top-1/2 -translate-y-1/2 h-7 w-7" onClick={() => setShowPassword(!showPassword)}>
+                    {showPassword ? <EyeOff /> : <Eye />}
+                  </Button>
+                </div>
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -1164,7 +1183,12 @@ const SupporterForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => v
             <FormItem>
               <FormLabel>Confirm Password</FormLabel>
               <FormControl>
-                <Input type="password" placeholder="Confirm your password" {...field} />
+                <div className="relative">
+                  <Input type={showPassword ? 'text' : 'password'} placeholder="Confirm your password" {...field} />
+                  <Button type="button" variant="ghost" size="icon" className="absolute right-1 top-1/2 -translate-y-1/2 h-7 w-7" onClick={() => setShowPassword(!showPassword)}>
+                    {showPassword ? <EyeOff /> : <Eye />}
+                  </Button>
+                </div>
               </FormControl>
               <FormMessage />
             </FormItem>
