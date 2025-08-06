@@ -76,7 +76,7 @@ const patronSchema = z.object({
   surname: z.string().min(2, "Surname is required"),
   idType: z.enum(['id', 'passport'], { required_error: 'Please select an ID type' }),
   idNumber: z.string().min(5, "A valid ID or Passport number is required"),
-  country: z.string(),
+  country: z.string().optional(),
   dob_year: z.string({ required_error: "Year is required" }),
   dob_month: z.string({ required_error: "Month is required" }),
   dob_day: z.string({ required_error: "Day is required" }),
@@ -187,6 +187,7 @@ const PatronForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void
         
         await saveRegistrationData({
             ...data,
+            country: data.country || 'SZ',
             uid: userCredential.user.uid,
             userType: 'Patron',
         });
@@ -323,7 +324,7 @@ const PatronForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void
                       </Button>
                     </FormControl>
                   </PopoverTrigger>
-                  <PopoverContent className="w-full p-0">
+                  <PopoverContent className="w-[var(--radix-popover-trigger-width)] max-h-[--radix-popover-content-available-height)] p-0">
                     <Command>
                       <CommandInput placeholder="Search country..." />
                       <CommandList>
@@ -643,7 +644,7 @@ const supporterSchema = z.object({
   surname: z.string().min(2, "Surname is required"),
   idType: z.enum(['id', 'passport'], { required_error: 'Please select an ID type' }),
   idNumber: z.string().min(5, "A valid ID or Passport number is required"),
-  country: z.string(),
+  country: z.string().optional(),
   dob_year: z.string({ required_error: "Year is required" }),
   dob_month: z.string({ required_error: "Month is required" }),
   dob_day: z.string({ required_error: "Day is required" }),
@@ -749,6 +750,7 @@ const SupporterForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => v
         
         await saveRegistrationData({
             ...data,
+            country: data.country || 'SZ',
             uid: userCredential.user.uid,
             userType: 'Supporter',
         });
@@ -885,7 +887,7 @@ const SupporterForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => v
                       </Button>
                     </FormControl>
                   </PopoverTrigger>
-                  <PopoverContent className="w-full p-0">
+                  <PopoverContent className="w-[var(--radix-popover-trigger-width)] max-h-[--radix-popover-content-available-height)] p-0">
                     <Command>
                       <CommandInput placeholder="Search country..." />
                       <CommandList>
