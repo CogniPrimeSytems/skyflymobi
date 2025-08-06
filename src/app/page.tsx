@@ -22,6 +22,7 @@ import {
   Share2,
   HelpCircle,
   Send,
+  X,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Icons } from '@/components/icons';
@@ -38,6 +39,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
+  DialogClose,
 } from "@/components/ui/dialog";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage, FormDescription } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
@@ -52,6 +54,8 @@ import { Separator } from '@/components/ui/separator';
 import { cn } from '@/lib/utils';
 import { countries } from '@/lib/countries';
 import { useAuth } from '@/hooks/use-auth';
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 
 
 const currentYear = new Date().getFullYear();
@@ -128,6 +132,7 @@ const communicationOptions = [
 const PatronForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void, setPackageOpen: (open: boolean) => void}) => {
   const { toast } = useToast();
   const { signUpWithEmail } = useAuth();
+  const [countryOpen, setCountryOpen] = useState(false);
 
   const form = useForm<PatronFormValues>({
     resolver: zodResolver(patronSchema),
@@ -586,6 +591,7 @@ type SupporterFormValues = z.infer<typeof supporterSchema>;
 const SupporterForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void, setPackageOpen: (open: boolean) => void}) => {
   const { toast } = useToast();
   const { signUpWithEmail } = useAuth();
+  const [countryOpen, setCountryOpen] = useState(false);
   const form = useForm<SupporterFormValues>({
     resolver: zodResolver(supporterSchema),
     defaultValues: {
@@ -1254,32 +1260,38 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
     return (
         <Dialog open={open} onOpenChange={setOpen}>
             <DialogContent className="max-w-md w-full bg-transparent border-none shadow-none p-0">
-                <DialogHeader>
-                    <DialogTitle className="sr-only">Supporter Card</DialogTitle>
-                    <DialogDescription className="sr-only">Your digital supporter card. Click to flip.</DialogDescription>
-                </DialogHeader>
-                <div className="aspect-[85.6/53.98] w-full [perspective:1000px] cursor-pointer" onClick={() => setIsFlipped(!isFlipped)}>
-                    <div 
-                        className={cn("relative h-full w-full rounded-xl shadow-xl transition-all duration-500 [transform-style:preserve-3d]", isFlipped && "[transform:rotateY(180deg)]")}
-                    >
-                        <div className="absolute inset-0">
-                            <Image src="/1.png" alt="Supporter Card Front" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
-                             <div className="absolute bottom-4 right-4 text-primary text-right">
-                                    <p className="font-bold text-lg">{(user?.displayName || 'CARD HOLDER').toUpperCase()}</p>
-                                </div>
-                        </div>
-                        <div className="absolute inset-0 h-full w-full rounded-xl [transform:rotateY(180deg)] [backface-visibility:hidden]">
-                           <Image src="/2.png" alt="Supporter Card Back" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
+                <div className="bg-card rounded-lg p-4 relative">
+                    <DialogClose className="absolute right-2 top-2 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground">
+                        <X className="h-4 w-4" />
+                        <span className="sr-only">Close</span>
+                    </DialogClose>
+                    <DialogHeader>
+                        <DialogTitle className="sr-only">Supporter Card</DialogTitle>
+                        <DialogDescription className="sr-only">Your digital supporter card. Click to flip.</DialogDescription>
+                    </DialogHeader>
+                    <div className="aspect-[85.6/53.98] w-full [perspective:1000px] cursor-pointer" onClick={() => setIsFlipped(!isFlipped)}>
+                        <div 
+                            className={cn("relative h-full w-full rounded-xl shadow-xl transition-all duration-500 [transform-style:preserve-3d]", isFlipped && "[transform:rotateY(180deg)]")}
+                        >
+                            <div className="absolute inset-0">
+                                <Image src="/1.png" alt="Supporter Card Front" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
+                                <div className="absolute bottom-4 right-4 text-primary text-right">
+                                        <p className="font-bold text-lg">{(user?.displayName || 'CARD HOLDER').toUpperCase()}</p>
+                                    </div>
+                            </div>
+                            <div className="absolute inset-0 h-full w-full rounded-xl [transform:rotateY(180deg)] [backface-visibility:hidden]">
+                               <Image src="/2.png" alt="Supporter Card Back" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
+                            </div>
                         </div>
                     </div>
+                     <div className="text-center mt-4 flex justify-center gap-4">
+                        <Button onClick={handleShare}>
+                            <Share2 className="mr-2 h-4 w-4" /> Send to WhatsApp
+                        </Button>
+                        <Button onClick={() => setOpen(false)} variant="secondary">Close</Button>
+                    </div>
+                    <p className="text-center text-sm text-muted-foreground mt-2">Click card to flip</p>
                 </div>
-                 <div className="text-center mt-2 flex justify-center gap-4">
-                    <Button onClick={handleShare}>
-                        <Share2 className="mr-2 h-4 w-4" /> Send to WhatsApp
-                    </Button>
-                    <Button onClick={() => setOpen(false)} variant="secondary">Finish</Button>
-                </div>
-                <p className="text-center text-sm text-white/70 mt-2">Click card to flip</p>
             </DialogContent>
         </Dialog>
     )
@@ -1305,32 +1317,38 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
     return (
         <Dialog open={open} onOpenChange={setOpen}>
             <DialogContent className="max-w-md w-full bg-transparent border-none shadow-none p-0">
-                <DialogHeader>
-                    <DialogTitle className="sr-only">Patron Card</DialogTitle>
-                    <DialogDescription className="sr-only">Your digital patron card. Click to flip.</DialogDescription>
-                </DialogHeader>
-                <div className="aspect-[85.6/53.98] w-full [perspective:1000px] cursor-pointer" onClick={() => setIsFlipped(!isFlipped)}>
-                    <div 
-                        className={cn("relative h-full w-full rounded-xl shadow-xl transition-all duration-500 [transform-style:preserve-3d]", isFlipped && "[transform:rotateY(180deg)]")}
-                    >
-                        <div className="absolute inset-0">
-                            <Image src="/1.png" alt="Patron Card Front" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
-                             <div className="absolute bottom-4 right-4 text-primary text-right">
-                                    <p className="font-bold text-lg">{(user?.displayName || 'CARD HOLDER').toUpperCase()}</p>
-                                </div>
-                        </div>
-                        <div className="absolute inset-0 h-full w-full rounded-xl [transform:rotateY(180deg)] [backface-visibility:hidden]">
-                           <Image src="/2.png" alt="Patron Card Back" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
+                 <div className="bg-card rounded-lg p-4 relative">
+                    <DialogClose className="absolute right-2 top-2 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground">
+                        <X className="h-4 w-4" />
+                        <span className="sr-only">Close</span>
+                    </DialogClose>
+                    <DialogHeader>
+                        <DialogTitle className="sr-only">Patron Card</DialogTitle>
+                        <DialogDescription className="sr-only">Your digital patron card. Click to flip.</DialogDescription>
+                    </DialogHeader>
+                    <div className="aspect-[85.6/53.98] w-full [perspective:1000px] cursor-pointer" onClick={() => setIsFlipped(!isFlipped)}>
+                        <div 
+                            className={cn("relative h-full w-full rounded-xl shadow-xl transition-all duration-500 [transform-style:preserve-3d]", isFlipped && "[transform:rotateY(180deg)]")}
+                        >
+                            <div className="absolute inset-0">
+                                <Image src="/1.png" alt="Patron Card Front" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
+                                 <div className="absolute bottom-4 right-4 text-primary text-right">
+                                        <p className="font-bold text-lg">{(user?.displayName || 'CARD HOLDER').toUpperCase()}</p>
+                                    </div>
+                            </div>
+                            <div className="absolute inset-0 h-full w-full rounded-xl [transform:rotateY(180deg)] [backface-visibility:hidden]">
+                               <Image src="/2.png" alt="Patron Card Back" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
+                            </div>
                         </div>
                     </div>
+                     <div className="text-center mt-4 flex justify-center gap-4">
+                        <Button onClick={handleShare}>
+                            <Share2 className="mr-2 h-4 w-4" /> Send to WhatsApp
+                        </Button>
+                        <Button onClick={() => setOpen(false)} variant="secondary">Close</Button>
+                     </div>
+                     <p className="text-center text-sm text-muted-foreground mt-2">Click card to flip</p>
                 </div>
-                 <div className="text-center mt-2 flex justify-center gap-4">
-                    <Button onClick={handleShare}>
-                        <Share2 className="mr-2 h-4 w-4" /> Send to WhatsApp
-                    </Button>
-                    <Button onClick={() => setOpen(false)} variant="secondary">Finish</Button>
-                 </div>
-                 <p className="text-center text-sm text-white/70 mt-2">Click card to flip</p>
             </DialogContent>
         </Dialog>
     )
