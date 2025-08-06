@@ -84,7 +84,10 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     if (userCredential.user && displayName) {
       await updateProfile(userCredential.user, { displayName });
       // Manually update the user object to reflect the new display name immediately
-      setUser({ ...userCredential.user, displayName });
+      const updatedUser = { ...userCredential.user, displayName };
+      setUser(updatedUser);
+      // Also update the auth object to have the latest user info
+      await userCredential.user.reload();
     }
     return userCredential;
   };
