@@ -56,6 +56,7 @@ import { countries } from '@/lib/countries';
 import { useAuth } from '@/hooks/use-auth';
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
+import { saveRegistrationData } from '@/services/registration';
 
 
 const currentYear = new Date().getFullYear();
@@ -132,7 +133,6 @@ const communicationOptions = [
 const PatronForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void, setPackageOpen: (open: boolean) => void}) => {
   const { toast } = useToast();
   const { signUpWithEmail } = useAuth();
-  const [countryOpen, setCountryOpen] = useState(false);
 
   const form = useForm<PatronFormValues>({
     resolver: zodResolver(patronSchema),
@@ -160,7 +160,14 @@ const PatronForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void
     const email = data.email || `${data.firstName}.${data.surname}@example.com`.toLowerCase().replace(/\s+/g, ''); // Fallback email
     
     try {
-        await signUpWithEmail(email, 'password123', fullName);
+        const userCredential = await signUpWithEmail(email, 'password123', fullName);
+        
+        await saveRegistrationData({
+            ...data,
+            uid: userCredential.user.uid,
+            userType: 'Patron',
+        });
+        
         if (data.whatsappNumber) {
             localStorage.setItem('whatsappNumber', data.whatsappNumber);
         }
@@ -591,7 +598,7 @@ type SupporterFormValues = z.infer<typeof supporterSchema>;
 const SupporterForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void, setPackageOpen: (open: boolean) => void}) => {
   const { toast } = useToast();
   const { signUpWithEmail } = useAuth();
-  const [countryOpen, setCountryOpen] = useState(false);
+  
   const form = useForm<SupporterFormValues>({
     resolver: zodResolver(supporterSchema),
     defaultValues: {
@@ -618,7 +625,14 @@ const SupporterForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => v
     const email = data.email || `${data.firstName}.${data.surname}@example.com`.toLowerCase().replace(/\s+/g, ''); // Fallback email
     
     try {
-        await signUpWithEmail(email, 'password123', fullName);
+        const userCredential = await signUpWithEmail(email, 'password123', fullName);
+        
+        await saveRegistrationData({
+            ...data,
+            uid: userCredential.user.uid,
+            userType: 'Supporter',
+        });
+
         if (data.whatsappNumber) {
             localStorage.setItem('whatsappNumber', data.whatsappNumber);
         }
