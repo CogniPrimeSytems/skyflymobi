@@ -17,14 +17,10 @@ export interface RegistrationData {
     email?: string;
     smsNumber?: string;
     callNumber?: string;
-    userType: 'Patron' | 'Supporter';
-    package: 'monthly';
-    paymentMethod: 'bank' | 'momo' | 'emali' | 'instacash';
-    amountPaid: number;
-    createdAt: any;
+    createdAt?: any;
 }
 
-export const saveRegistrationData = async (data: Omit<RegistrationData, 'createdAt'>) => {
+export const saveRegistrationData = async (data: RegistrationData) => {
     try {
         const docRef = doc(db, 'users', data.uid);
         await setDoc(docRef, {

@@ -192,7 +192,6 @@ const PatronForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void
             ...data,
             country: data.country || 'SZ',
             uid: userCredential.user.uid,
-            userType: 'Patron',
         });
         
         if (data.whatsappNumber) {
@@ -595,7 +594,7 @@ const PatronForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void
                 <div className="relative">
                   <Input type={showPassword ? 'text' : 'password'} placeholder="Create a password" {...field} />
                   <Button type="button" variant="ghost" size="icon" className="absolute right-1 top-1/2 -translate-y-1/2 h-7 w-7" onClick={() => setShowPassword(!showPassword)}>
-                    {showPassword ? <EyeOff /> : <Eye />}
+                    {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </Button>
                 </div>
               </FormControl>
@@ -613,7 +612,7 @@ const PatronForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void
                 <div className="relative">
                   <Input type={showPassword ? 'text' : 'password'} placeholder="Confirm your password" {...field} />
                    <Button type="button" variant="ghost" size="icon" className="absolute right-1 top-1/2 -translate-y-1/2 h-7 w-7" onClick={() => setShowPassword(!showPassword)}>
-                    {showPassword ? <EyeOff /> : <Eye />}
+                    {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </Button>
                 </div>
               </FormControl>
@@ -717,7 +716,7 @@ const supporterSchema = z.object({
 type SupporterFormValues = z.infer<typeof supporterSchema>;
 
 
-const SupporterForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void, setPackageOpen: (open: boolean) => void}) => {
+const SupporterForm = ({setSupporterDialogOpen, setPackageOpen}: {setSupporterDialogOpen: (open: boolean) => void, setPackageOpen: (open: boolean) => void}) => {
   const { toast } = useToast();
   const { signUpWithEmail } = useAuth();
   const [isCountryPopoverOpen, setCountryPopoverOpen] = useState(false);
@@ -766,7 +765,6 @@ const SupporterForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => v
             ...data,
             country: data.country || 'SZ',
             uid: userCredential.user.uid,
-            userType: 'Supporter',
         });
 
         if (data.whatsappNumber) {
@@ -778,7 +776,7 @@ const SupporterForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => v
           description: "Please select a supporter package to continue.",
         });
         form.reset();
-        setOpen(false);
+        setSupporterDialogOpen(false);
         setPackageOpen(true);
     } catch(error: any) {
         if (error.code === 'auth/email-already-in-use') {
@@ -1168,7 +1166,7 @@ const SupporterForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => v
                 <div className="relative">
                   <Input type={showPassword ? 'text' : 'password'} placeholder="Create a password" {...field} />
                   <Button type="button" variant="ghost" size="icon" className="absolute right-1 top-1/2 -translate-y-1/2 h-7 w-7" onClick={() => setShowPassword(!showPassword)}>
-                    {showPassword ? <EyeOff /> : <Eye />}
+                    {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </Button>
                 </div>
               </FormControl>
@@ -1186,7 +1184,7 @@ const SupporterForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => v
                 <div className="relative">
                   <Input type={showPassword ? 'text' : 'password'} placeholder="Confirm your password" {...field} />
                   <Button type="button" variant="ghost" size="icon" className="absolute right-1 top-1/2 -translate-y-1/2 h-7 w-7" onClick={() => setShowPassword(!showPassword)}>
-                    {showPassword ? <EyeOff /> : <Eye />}
+                    {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </Button>
                 </div>
               </FormControl>
@@ -1799,7 +1797,7 @@ export default function Home() {
                         Fill out the form below to register as a supporter.
                       </DialogDescription>
                     </DialogHeader>
-                    <SupporterForm setOpen={setSupporterDialogOpen} setPackageOpen={setSupporterPackageDialogOpen} />
+                    <SupporterForm setSupporterDialogOpen={setSupporterDialogOpen} setPackageOpen={setSupporterPackageDialogOpen} />
                   </DialogContent>
                 </Dialog>
                 
