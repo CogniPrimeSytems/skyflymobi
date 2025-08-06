@@ -89,6 +89,8 @@ const patronSchema = z.object({
   email: z.string().optional(),
   smsNumber: z.string().optional(),
   callNumber: z.string().optional(),
+  password: z.string().min(6, "Password must be at least 6 characters"),
+  confirmPassword: z.string(),
   confirmCreation: z.boolean().refine((val) => val === true, {
     message: "You must confirm to proceed with the registration.",
   }),
@@ -119,6 +121,9 @@ const patronSchema = z.object({
 }, {
     message: "A valid number for calls is required.",
     path: ['callNumber'],
+}).refine(data => data.password === data.confirmPassword, {
+  message: "Passwords don't match",
+  path: ["confirmPassword"],
 });
 
 type PatronFormValues = z.infer<typeof patronSchema>;
@@ -148,6 +153,8 @@ const PatronForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void
       email: '',
       smsNumber: '',
       callNumber: '',
+      password: '',
+      confirmPassword: '',
       confirmCreation: false,
     },
   });
@@ -160,7 +167,7 @@ const PatronForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void
     const email = data.email || `${data.firstName}.${data.surname}@example.com`.toLowerCase().replace(/\s+/g, ''); // Fallback email
     
     try {
-        const userCredential = await signUpWithEmail(email, 'password123', fullName);
+        const userCredential = await signUpWithEmail(email, data.password, fullName);
         
         await saveRegistrationData({
             ...data,
@@ -279,20 +286,56 @@ const PatronForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void
           render={({ field }) => (
             <FormItem>
               <FormLabel>Country</FormLabel>
-              <Select onValueChange={field.onChange} defaultValue={field.value}>
-                <FormControl>
-                  <SelectTrigger>
-                    <SelectValue placeholder="Select a country" />
-                  </SelectTrigger>
-                </FormControl>
-                <SelectContent className="max-h-60">
-                  {countries.map((country) => (
-                    <SelectItem key={country.value} value={country.value}>
-                      {country.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+               <Popover>
+                <PopoverTrigger asChild>
+                  <FormControl>
+                    <Button
+                      variant="outline"
+                      role="combobox"
+                      className={cn(
+                        "w-full justify-between",
+                        !field.value && "text-muted-foreground"
+                      )}
+                    >
+                      {field.value
+                        ? countries.find(
+                            (country) => country.value === field.value
+                          )?.label
+                        : "Select a country"}
+                      <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+                    </Button>
+                  </FormControl>
+                </PopoverTrigger>
+                <PopoverContent className="w-full p-0">
+                  <Command>
+                    <CommandInput placeholder="Search country..." />
+                    <CommandList>
+                      <CommandEmpty>No country found.</CommandEmpty>
+                      <CommandGroup>
+                        {countries.map((country) => (
+                          <CommandItem
+                            value={country.label}
+                            key={country.value}
+                            onSelect={() => {
+                              form.setValue("country", country.value)
+                            }}
+                          >
+                            <CheckIcon
+                              className={cn(
+                                "mr-2 h-4 w-4",
+                                country.value === field.value
+                                  ? "opacity-100"
+                                  : "opacity-0"
+                              )}
+                            />
+                            {country.label}
+                          </CommandItem>
+                        ))}
+                      </CommandGroup>
+                    </CommandList>
+                  </Command>
+                </PopoverContent>
+              </Popover>
               <FormMessage />
             </FormItem>
           )}
@@ -519,6 +562,33 @@ const PatronForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => void
             />
         )}
 
+        <FormField
+          control={form.control}
+          name="password"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Password</FormLabel>
+              <FormControl>
+                <Input type="password" placeholder="Create a password" {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
+          name="confirmPassword"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Confirm Password</FormLabel>
+              <FormControl>
+                <Input type="password" placeholder="Confirm your password" {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
 
         <FormField
             control={form.control}
@@ -567,6 +637,8 @@ const supporterSchema = z.object({
   email: z.string().optional(),
   smsNumber: z.string().optional(),
   callNumber: z.string().optional(),
+  password: z.string().min(6, "Password must be at least 6 characters"),
+  confirmPassword: z.string(),
   confirmCreation: z.boolean().refine((val) => val === true, {
     message: "You must confirm to proceed with the registration.",
   }),
@@ -597,6 +669,9 @@ const supporterSchema = z.object({
 }, {
     message: "A valid number for calls is required.",
     path: ['callNumber'],
+}).refine(data => data.password === data.confirmPassword, {
+  message: "Passwords don't match",
+  path: ["confirmPassword"],
 });
 
 
@@ -621,6 +696,8 @@ const SupporterForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => v
       email: '',
       smsNumber: '',
       callNumber: '',
+      password: '',
+      confirmPassword: '',
       confirmCreation: false,
     },
   });
@@ -633,7 +710,7 @@ const SupporterForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => v
     const email = data.email || `${data.firstName}.${data.surname}@example.com`.toLowerCase().replace(/\s+/g, ''); // Fallback email
     
     try {
-        const userCredential = await signUpWithEmail(email, 'password123', fullName);
+        const userCredential = await signUpWithEmail(email, data.password, fullName);
         
         await saveRegistrationData({
             ...data,
@@ -752,20 +829,56 @@ const SupporterForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => v
           render={({ field }) => (
             <FormItem>
               <FormLabel>Country</FormLabel>
-              <Select onValueChange={field.onChange} defaultValue={field.value}>
-                <FormControl>
-                  <SelectTrigger>
-                    <SelectValue placeholder="Select a country" />
-                  </SelectTrigger>
-                </FormControl>
-                <SelectContent className="max-h-60">
-                  {countries.map((country) => (
-                    <SelectItem key={country.value} value={country.value}>
-                      {country.label}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              <Popover>
+                <PopoverTrigger asChild>
+                  <FormControl>
+                    <Button
+                      variant="outline"
+                      role="combobox"
+                      className={cn(
+                        "w-full justify-between",
+                        !field.value && "text-muted-foreground"
+                      )}
+                    >
+                      {field.value
+                        ? countries.find(
+                            (country) => country.value === field.value
+                          )?.label
+                        : "Select a country"}
+                      <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+                    </Button>
+                  </FormControl>
+                </PopoverTrigger>
+                <PopoverContent className="w-full p-0">
+                  <Command>
+                    <CommandInput placeholder="Search country..." />
+                    <CommandList>
+                      <CommandEmpty>No country found.</CommandEmpty>
+                      <CommandGroup>
+                        {countries.map((country) => (
+                          <CommandItem
+                            value={country.label}
+                            key={country.value}
+                            onSelect={() => {
+                              form.setValue("country", country.value)
+                            }}
+                          >
+                            <CheckIcon
+                              className={cn(
+                                "mr-2 h-4 w-4",
+                                country.value === field.value
+                                  ? "opacity-100"
+                                  : "opacity-0"
+                              )}
+                            />
+                            {country.label}
+                          </CommandItem>
+                        ))}
+                      </CommandGroup>
+                    </CommandList>
+                  </Command>
+                </PopoverContent>
+              </Popover>
               <FormMessage />
             </FormItem>
           )}
@@ -991,6 +1104,32 @@ const SupporterForm = ({setOpen, setPackageOpen}: {setOpen: (open: boolean) => v
               )}
             />
         )}
+        <FormField
+          control={form.control}
+          name="password"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Password</FormLabel>
+              <FormControl>
+                <Input type="password" placeholder="Create a password" {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
+          name="confirmPassword"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Confirm Password</FormLabel>
+              <FormControl>
+                <Input type="password" placeholder="Confirm your password" {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
         <FormField
             control={form.control}
             name="confirmCreation"
@@ -1477,7 +1616,7 @@ const RegistrationTutorial = ({ open, setOpen, onStart }: { open: boolean, setOp
                <div className="aspect-[85.6/53.98] w-full max-w-sm mx-auto">
                     <Image src="/highnewlogo.png" alt="Digital Card" width={342} height={215} className="rounded-xl shadow-xl"/>
                </div>
-              <p>Finally, you'll receive your digital membership card, which you can share on WhatsApp!</p>
+              <p>Finally, you'll receive your digital membership card, which you can send to your WhatsApp!</p>
             </div>
           )}
         </div>

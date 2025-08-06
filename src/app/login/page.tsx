@@ -14,26 +14,45 @@ import { Icons } from "@/components/icons";
 import { useAuth } from "@/hooks/use-auth";
 import { useRouter } from "next/navigation";
 import { useToast } from "@/hooks/use-toast";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import * as z from "zod";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+
+const loginSchema = z.object({
+  email: z.string().email({ message: "Invalid email address" }),
+  password: z.string().min(1, { message: "Password is required" }),
+});
+
+type LoginFormValues = z.infer<typeof loginSchema>;
 
 export default function LoginPage() {
   const { signInWithEmail, signInWithGoogle } = useAuth();
   const router = useRouter();
   const { toast } = useToast();
 
-  const handleLogin = async (role: 'admin' | 'user') => {
+  const form = useForm<LoginFormValues>({
+    resolver: zodResolver(loginSchema),
+    defaultValues: {
+      email: "",
+      password: "",
+    },
+  });
+
+  const onSubmit = async (data: LoginFormValues) => {
     try {
-      const email = role === 'admin' ? 'admin@example.com' : 'user@example.com';
-      await signInWithEmail(email, 'password'); // Password can be anything for mock
+      await signInWithEmail(data.email, data.password);
       router.push("/dashboard");
        toast({
         title: "Login Successful",
-        description: `You are now logged in as ${role}.`,
+        description: `You are now logged in.`,
       });
     } catch (error: any) {
       toast({
         variant: "destructive",
         title: "Login Failed",
-        description: error.message,
+        description: "Invalid email or password.",
       });
     }
   };
@@ -62,18 +81,43 @@ export default function LoginPage() {
             </Link>
             <CardTitle className="text-2xl font-headline">Welcome Back</CardTitle>
             <CardDescription>
-              Select a role to log in
+              Enter your credentials to access your account
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="grid gap-4">
-               <Button onClick={() => handleLogin('admin')} className="w-full">
-                  Login as Admin
+            <Form {...form}>
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                <FormField
+                  control={form.control}
+                  name="email"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Email</FormLabel>
+                      <FormControl>
+                        <Input placeholder="m@example.com" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="password"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Password</FormLabel>
+                      <FormControl>
+                        <Input type="password" placeholder="Your password" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <Button type="submit" className="w-full">
+                  Login
                 </Button>
-                <Button onClick={() => handleLogin('user')} className="w-full" variant="secondary">
-                  Login as User
-                </Button>
-            </div>
+              </form>
+            </Form>
              <div className="relative my-4">
               <div className="absolute inset-0 flex items-center">
                 <span className="w-full border-t" />
