@@ -1401,10 +1401,12 @@ export default function Home() {
             className="absolute inset-0 z-0 opacity-30"
           />
           <div className="relative z-10 text-center p-4">
-            <Icons.logo className="h-40 w-40 mx-auto mb-4" />
-            <h1 className="text-4xl md:text-6xl font-headline font-bold tracking-tight text-primary">
-              Mbabane Highlanders AM Football Club
-            </h1>
+             <div className="flex flex-col items-center justify-center mb-4">
+                <Icons.logo className="h-40 w-40" />
+                <h1 className="text-4xl md:text-6xl font-headline font-bold tracking-tight text-primary mt-2">
+                  Mbabane Highlanders AM Football Club
+                </h1>
+            </div>
             <p className="mt-4 text-lg md:text-xl max-w-2xl mx-auto text-white">
               {t('heroSlogan')}
             </p>
@@ -1576,3 +1578,4 @@ export default function Home() {
     </div>
   );
 }
+
