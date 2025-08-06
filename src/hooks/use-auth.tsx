@@ -75,7 +75,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => {
     // Use mock user instead of live auth for testing
-    setUser(mockUser);
+    // setUser(mockUser);
     setLoading(false);
 
     // const unsubscribe = onAuthStateChanged(auth, (user) => {
@@ -88,21 +88,30 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
   const signUpWithEmail = async (email: string, pass: string, displayName?: string) => {
     console.log("Mock sign up with:", email, displayName);
-    const updatedMockUser = { ...mockUser, email, displayName: displayName || 'Test User' };
-    setUser(updatedMockUser);
-    return Promise.resolve({ user: updatedMockUser });
+    const newMockUser = { 
+        ...mockUser, 
+        uid: `mock-uid-${Date.now()}`,
+        email: email, 
+        displayName: displayName || 'New User' 
+    };
+    setUser(newMockUser);
+    return Promise.resolve({ user: newMockUser });
   };
 
   const signInWithEmail = async (email: string, pass: string) => {
      console.log("Mock sign in with:", email);
      const loggedInUser = { ...mockUser, email };
-     setUser(loggedInUser);
+     if (email === 'admin@example.com') {
+         setUser({ ...mockUser, email: 'admin@example.com', displayName: 'Admin User' });
+     } else {
+        setUser({ ...mockUser, email, displayName: 'Test User' });
+     }
     return Promise.resolve({user: loggedInUser});
   };
   
   const signInWithGoogle = async () => {
     console.log("Mock sign in with Google");
-    setUser(mockUser);
+    setUser({ ...mockUser, email: 'google.user@example.com', displayName: 'Google User'});
     return Promise.resolve({user: mockUser});
   };
 
