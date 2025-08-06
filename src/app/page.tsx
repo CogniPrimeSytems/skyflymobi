@@ -1589,7 +1589,7 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
                             className={cn("relative h-full w-full rounded-xl shadow-xl transition-all duration-500 [transform-style:preserve-3d]", isFlipped && "[transform:rotateY(180deg)]")}
                         >
                             <div className="absolute inset-0">
-                                <Image src="/highnewlogo.png" alt="Supporter Card Front" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
+                                <Image src="/1.png" alt="Supporter Card Front" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
                                 <div className="absolute bottom-4 right-4 text-primary text-right">
                                         <p className="font-bold text-lg">{(user?.displayName || 'CARD HOLDER').toUpperCase()}</p>
                                     </div>
@@ -1648,7 +1648,7 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
                             className={cn("relative h-full w-full rounded-xl shadow-xl transition-all duration-500 [transform-style:preserve-3d]", isFlipped && "[transform:rotateY(180deg)]")}
                         >
                             <div className="absolute inset-0">
-                                <Image src="/highnewlogo.png" alt="Patron Card Front" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
+                                <Image src="/1.png" alt="Patron Card Front" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
                                  <div className="absolute bottom-4 right-4 text-primary text-right">
                                         <p className="font-bold text-lg">{(user?.displayName || 'CARD HOLDER').toUpperCase()}</p>
                                     </div>
@@ -1762,7 +1762,7 @@ const RegistrationTutorial = ({ open, setOpen, onStart }: { open: boolean, setOp
           {step === 4 && (
              <div className="text-center space-y-4">
                <div className="aspect-[85.6/53.98] w-full max-w-sm mx-auto">
-                    <Image src="/highnewlogo.png" alt="Digital Card" width={342} height={215} className="rounded-xl shadow-xl"/>
+                    <Image src="/1.png" alt="Digital Card" width={342} height={215} className="rounded-xl shadow-xl"/>
                </div>
               <p>Finally, you'll receive your digital membership card, which you can send to your WhatsApp!</p>
             </div>
