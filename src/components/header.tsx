@@ -72,6 +72,8 @@ const UserProfile = () => {
 
   const getInitials = (email: string | null | undefined) => {
     if (!email) return 'U';
+    const name = user?.displayName;
+    if (name && name !== 'New User' && !name.startsWith('mock-user-')) return name.substring(0,2).toUpperCase();
     return email.substring(0, 2).toUpperCase();
   }
 
@@ -235,92 +237,92 @@ export function Header() {
     <header className="sticky top-0 z-50 w-full border-b bg-card text-card-foreground shadow-sm">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center">
-          <div className="flex items-center md:hidden">
-            <Sheet open={isMobileMenuOpen} onOpenChange={setMobileMenuOpen}>
-                <SheetTrigger asChild>
-                  <Button variant="ghost" size="icon" className="mr-2" aria-label="Open menu">
-                    <Menu className="h-6 w-6" />
-                  </Button>
-                </SheetTrigger>
-                <SheetContent side="left" className="w-full sm:w-[320px] bg-card p-0 flex flex-col">
-                  <SheetHeader className="p-4 border-b">
-                    <SheetTitle className="sr-only">{t('menu')}</SheetTitle>
-                    <div className="flex items-center justify-between">
-                      <Link href="/" onClick={() => setMobileMenuOpen(false)}>
-                        <Icons.logo className="h-8 w-8" />
-                      </Link>
-                      <Button variant="ghost" size="icon" onClick={() => setMobileMenuOpen(false)}>
-                        <X className="h-6 w-6" />
-                      </Button>
+            <div className="flex items-center md:hidden">
+              <Sheet open={isMobileMenuOpen} onOpenChange={setMobileMenuOpen}>
+                  <SheetTrigger asChild>
+                    <Button variant="ghost" size="icon" className="mr-2" aria-label="Open menu">
+                      <Menu className="h-6 w-6" />
+                    </Button>
+                  </SheetTrigger>
+                  <SheetContent side="left" className="w-full sm:w-[320px] bg-card p-0 flex flex-col">
+                    <SheetHeader className="p-4 border-b">
+                      <SheetTitle className="sr-only">{t('menu')}</SheetTitle>
+                      <div className="flex items-center justify-between">
+                        <Link href="/" onClick={() => setMobileMenuOpen(false)}>
+                          <Icons.logo className="h-8 w-8" />
+                        </Link>
+                        <Button variant="ghost" size="icon" onClick={() => setMobileMenuOpen(false)}>
+                          <X className="h-6 w-6" />
+                        </Button>
+                      </div>
+                    </SheetHeader>
+                    <div className="p-4">
+                      <div className="relative">
+                        <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
+                        <Input placeholder={t('search')} className="pl-8" />
+                      </div>
                     </div>
-                  </SheetHeader>
-                  <div className="p-4">
-                    <div className="relative">
-                      <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
-                      <Input placeholder={t('search')} className="pl-8" />
-                    </div>
-                  </div>
-                  <nav className="flex-1 flex flex-col p-4 space-y-2 overflow-y-auto">
-                    {user && (
-                      <Link
-                        href="/dashboard"
-                        onClick={() => setMobileMenuOpen(false)}
-                        className={cn(
-                          'px-3 py-2 rounded-md text-base font-medium transition-colors hover:bg-muted',
-                          pathname.startsWith('/dashboard') ? 'bg-muted text-primary' : 'text-foreground'
-                        )}
-                        >
-                        {t('dashboard')}
-                      </Link>
-                    )}
-                    {navLinks.map((link) => {
-                      if (link.sublinks) {
-                        return (
-                          <div key={link.labelKey} className="px-3 py-2">
-                            <h3 className="font-semibold">{t(link.labelKey as any)}</h3>
-                            <div className="flex flex-col space-y-2 mt-2">
-                              {link.sublinks.map(sublink => (
-                                <Link
-                                  key={sublink.href}
-                                  href={sublink.href}
-                                  onClick={() => setMobileMenuOpen(false)}
-                                  className={cn(
-                                    'pl-4 pr-3 py-2 rounded-md text-base font-medium transition-colors hover:bg-muted',
-                                    pathname.startsWith(sublink.href) && sublink.href !== '/' ? 'bg-muted text-primary' : 'text-foreground'
-                                  )}
-                                  >
-                                  {t(sublink.labelKey as any)}
-                                </Link>
-                              ))}
-                            </div>
-                          </div>
-                        );
-                      }
-                      return (
+                    <nav className="flex-1 flex flex-col p-4 space-y-2 overflow-y-auto">
+                      {user && (
                         <Link
-                          key={link.href}
-                          href={link.href!}
+                          href="/dashboard"
                           onClick={() => setMobileMenuOpen(false)}
                           className={cn(
                             'px-3 py-2 rounded-md text-base font-medium transition-colors hover:bg-muted',
-                            pathname === link.href ? 'bg-muted text-primary' : 'text-foreground'
+                            pathname.startsWith('/dashboard') ? 'bg-muted text-primary' : 'text-foreground'
                           )}
                           >
-                          {t(link.labelKey as any)}
+                          {t('dashboard')}
                         </Link>
-                      );
-                    })}
-                  </nav>
-                  <div className="p-4 border-t mt-auto">
-                    <div className="flex items-center justify-around">
-                      <Notifications />
-                      <LanguageSwitcher />
-                      <UserProfile />
+                      )}
+                      {navLinks.map((link) => {
+                        if (link.sublinks) {
+                          return (
+                            <div key={link.labelKey} className="px-3 py-2">
+                              <h3 className="font-semibold">{t(link.labelKey as any)}</h3>
+                              <div className="flex flex-col space-y-2 mt-2">
+                                {link.sublinks.map(sublink => (
+                                  <Link
+                                    key={sublink.href}
+                                    href={sublink.href}
+                                    onClick={() => setMobileMenuOpen(false)}
+                                    className={cn(
+                                      'pl-4 pr-3 py-2 rounded-md text-base font-medium transition-colors hover:bg-muted',
+                                      pathname.startsWith(sublink.href) && sublink.href !== '/' ? 'bg-muted text-primary' : 'text-foreground'
+                                    )}
+                                    >
+                                    {t(sublink.labelKey as any)}
+                                  </Link>
+                                ))}
+                              </div>
+                            </div>
+                          );
+                        }
+                        return (
+                          <Link
+                            key={link.href}
+                            href={link.href!}
+                            onClick={() => setMobileMenuOpen(false)}
+                            className={cn(
+                              'px-3 py-2 rounded-md text-base font-medium transition-colors hover:bg-muted',
+                              pathname === link.href ? 'bg-muted text-primary' : 'text-foreground'
+                            )}
+                            >
+                            {t(link.labelKey as any)}
+                          </Link>
+                        );
+                      })}
+                    </nav>
+                    <div className="p-4 border-t mt-auto">
+                      <div className="flex items-center justify-around">
+                        <Notifications />
+                        <LanguageSwitcher />
+                        <UserProfile />
+                      </div>
                     </div>
-                  </div>
-                </SheetContent>
-              </Sheet>
-          </div>
+                  </SheetContent>
+                </Sheet>
+            </div>
             <Link href="/" className="flex items-center gap-2 mr-6">
               <Icons.logo className="h-12 w-12" />
             </Link>
