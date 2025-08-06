@@ -12,12 +12,12 @@ import {
 } from "react";
 import type { User } from "firebase/auth";
 import {
-  onAuthStateChanged,
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  signOut,
-  GoogleAuthProvider,
-  signInWithPopup,
+  // onAuthStateChanged,
+  // createUserWithEmailAndPassword,
+  // signInWithEmailAndPassword,
+  // signOut,
+  // GoogleAuthProvider,
+  // signInWithPopup,
   updateProfile,
 } from "firebase/auth";
 import { auth } from "@/lib/firebase";
@@ -26,7 +26,7 @@ import { auth } from "@/lib/firebase";
 const createMockUser = (email: string, displayName?: string): User => {
     const isAdmin = email === 'admin@example.com';
     return {
-        uid: `mock-user-id-${email}`,
+        uid: `mock-user-id-${email}-${Math.random()}`,
         email: email,
         displayName: displayName || (isAdmin ? 'Admin User' : 'New User'),
         photoURL: 'https://placehold.co/100x100.png',
@@ -57,7 +57,7 @@ const createMockUser = (email: string, displayName?: string): User => {
 interface AuthContextType {
   user: User | null;
   loading: boolean;
-  signUpWithEmail: (email: string, pass: string, displayName?: string) => Promise<any>;
+  signUpWithEmail: (email: string, pass: string, displayName?: string) => Promise<{ user: User }>;
   signInWithEmail: (email: string, pass: string) => Promise<any>;
   signInWithGoogle: () => Promise<any>;
   logout: () => Promise<void>;
@@ -71,49 +71,41 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
-      setUser(user);
-      setLoading(false);
-    });
-
-    return () => unsubscribe();
+    // Keep a mock user logged in for development convenience if needed
+    // const loggedInUser = createMockUser('user@example.com', 'Test User');
+    // setUser(loggedInUser);
+    setLoading(false);
   }, []);
 
   const signUpWithEmail = async (email: string, pass: string, displayName?: string) => {
-    const userCredential = await createUserWithEmailAndPassword(auth, email, pass);
-    if (userCredential.user && displayName) {
-      await updateProfile(userCredential.user, { displayName });
-      // Manually update the user object to reflect the new display name immediately
-      const updatedUser = { ...userCredential.user, displayName };
-      setUser(updatedUser);
-      // Also update the auth object to have the latest user info
-      await userCredential.user.reload();
-    }
-    return userCredential;
+    console.log("Mock sign up with:", email, displayName);
+    const newUser = createMockUser(email, displayName);
+    setUser(newUser);
+    return Promise.resolve({ user: newUser });
   };
 
   const signInWithEmail = async (email: string, pass: string) => {
-    return signInWithEmailAndPassword(auth, email, pass);
+     console.log("Mock sign in with:", email);
+     const signingInUser = createMockUser(email, email === 'admin@example.com' ? 'Admin User' : 'Test User');
+     setUser(signingInUser);
+     return Promise.resolve({ user: signingInUser });
   };
   
   const signInWithGoogle = async () => {
-    const provider = new GoogleAuthProvider();
-    return signInWithPopup(auth, provider);
+    console.log("Mock sign in with Google");
+    const googleUser = createMockUser('google.user@example.com', 'Google User');
+    setUser(googleUser);
+    return Promise.resolve({ user: googleUser });
   };
 
   const logout = async () => {
-    return signOut(auth);
+    console.log("Mock logout");
+    setUser(null);
+    return Promise.resolve();
   };
   
   const updateUser = (updatedUser: User) => {
     setUser(updatedUser);
-    // You might want to update the user profile in Firebase Auth here as well
-    if (auth.currentUser) {
-        updateProfile(auth.currentUser, {
-            displayName: updatedUser.displayName,
-            photoURL: updatedUser.photoURL,
-        });
-    }
   }
 
   const value = {
