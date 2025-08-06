@@ -1561,27 +1561,46 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
     const [isFlipped, setIsFlipped] = useState(false);
     const cardRef = useRef<HTMLDivElement>(null);
     const [whatsappNumber, setWhatsappNumber] = useState('');
+    const [cardImageFile, setCardImageFile] = useState<File | null>(null);
 
     useEffect(() => {
         if(open) {
             const num = localStorage.getItem('whatsappNumber');
             if (num) setWhatsappNumber(num);
+
+            // Pre-generate the card image when the dialog opens
+            const generateImage = async () => {
+                if (!cardRef.current) return;
+                try {
+                    const dataUrl = await htmlToImage.toPng(cardRef.current, {
+                        filter: (node) => (node.tagName !== 'LINK' || !(node as HTMLLinkElement).href.includes('fonts.googleapis.com'))
+                    });
+                    const blob = await (await fetch(dataUrl)).blob();
+                    const file = new File([blob], "highlanders-card.png", { type: "image/png" });
+                    setCardImageFile(file);
+                } catch (error) {
+                    console.error('Error pre-generating card image:', error);
+                }
+            };
+            // Delay generation slightly to ensure card is rendered
+            setTimeout(generateImage, 100);
         }
     }, [open]);
 
     const handleShare = async () => {
-        if (!cardRef.current) return;
+        if (!cardImageFile) {
+             toast({
+                variant: 'destructive',
+                title: 'Image not ready',
+                description: 'Please wait a moment for the card image to be generated.',
+            });
+            return;
+        }
 
         try {
-            const dataUrl = await htmlToImage.toPng(cardRef.current, {
-                filter: (node) => (node.tagName !== 'LINK' || !(node as HTMLLinkElement).href.includes('fonts.googleapis.com'))
-            });
-            const blob = await (await fetch(dataUrl)).blob();
-            const file = new File([blob], "highlanders-card.png", { type: "image/png" });
-            
-            if (navigator.share) {
+            if (navigator.share && navigator.canShare({ files: [cardImageFile] })) {
                 await navigator.share({
-                    files: [file],
+                    files: [cardImageFile],
                     title: 'My Highlanders Supporter Card',
                     text: 'Check out my new Mbabane Highlanders digital membership card!',
                 });
@@ -1596,8 +1615,8 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
             console.error('Oops, something went wrong!', error);
              toast({
                 variant: 'destructive',
-                title: 'Error Generating Card',
-                description: 'Could not generate the card image for sharing.',
+                title: 'Error Sharing Card',
+                description: 'Could not share the card image.',
             });
         }
     };
@@ -1624,19 +1643,21 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
                         <DialogTitle className="text-center mb-2">Registration Complete!</DialogTitle>
                         <DialogDescription className="text-center">Here is your digital supporter card. Click to flip.</DialogDescription>
                     </DialogHeader>
-                    <div ref={cardRef} className="my-4">
-                        <div className="aspect-[85.6/53.98] w-full [perspective:1000px] cursor-pointer" onClick={() => setIsFlipped(!isFlipped)}>
-                            <div 
-                                className={cn("relative h-full w-full rounded-xl shadow-xl transition-all duration-500 [transform-style:preserve-3d]", isFlipped && "[transform:rotateY(180deg)]")}
-                            >
-                                <div className="absolute inset-0">
-                                    <Image src="/1.png" alt="Supporter Card Front" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
-                                    <div className="absolute bottom-4 right-4 text-primary text-right">
-                                            <p className="font-bold text-lg">{(user?.displayName || 'CARD HOLDER').toUpperCase()}</p>
-                                        </div>
-                                </div>
-                                <div className="absolute inset-0 h-full w-full rounded-xl [transform:rotateY(180deg)] [backface-visibility:hidden]">
-                                   <Image src="/2.png" alt="Supporter Card Back" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
+                     <div className="my-4">
+                        <div ref={cardRef}>
+                            <div className="aspect-[85.6/53.98] w-full [perspective:1000px] cursor-pointer" onClick={() => setIsFlipped(!isFlipped)}>
+                                <div 
+                                    className={cn("relative h-full w-full rounded-xl shadow-xl transition-all duration-500 [transform-style:preserve-3d]", isFlipped && "[transform:rotateY(180deg)]")}
+                                >
+                                    <div className="absolute inset-0">
+                                        <Image src="/card-front.png" alt="Supporter Card Front" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
+                                        <div className="absolute bottom-4 right-4 text-primary text-right">
+                                                <p className="font-bold text-lg">{(user?.displayName || 'CARD HOLDER').toUpperCase()}</p>
+                                            </div>
+                                    </div>
+                                    <div className="absolute inset-0 h-full w-full rounded-xl [transform:rotateY(180deg)] [backface-visibility:hidden]">
+                                       <Image src="/2.png" alt="Supporter Card Back" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -1665,27 +1686,44 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
     const [isFlipped, setIsFlipped] = useState(false);
     const cardRef = useRef<HTMLDivElement>(null);
     const [whatsappNumber, setWhatsappNumber] = useState('');
+    const [cardImageFile, setCardImageFile] = useState<File | null>(null);
 
     useEffect(() => {
         if(open) {
             const num = localStorage.getItem('whatsappNumber');
             if (num) setWhatsappNumber(num);
+
+            const generateImage = async () => {
+                if (!cardRef.current) return;
+                try {
+                    const dataUrl = await htmlToImage.toPng(cardRef.current, {
+                        filter: (node) => (node.tagName !== 'LINK' || !(node as HTMLLinkElement).href.includes('fonts.googleapis.com'))
+                    });
+                    const blob = await (await fetch(dataUrl)).blob();
+                    const file = new File([blob], "highlanders-patron-card.png", { type: "image/png" });
+                    setCardImageFile(file);
+                } catch (error) {
+                    console.error('Error pre-generating card image:', error);
+                }
+            };
+            setTimeout(generateImage, 100);
         }
     }, [open]);
 
     const handleShare = async () => {
-        if (!cardRef.current) return;
+        if (!cardImageFile) {
+            toast({
+                variant: 'destructive',
+                title: 'Image not ready',
+                description: 'Please wait a moment for the card image to be generated.',
+            });
+            return;
+        }
 
         try {
-            const dataUrl = await htmlToImage.toPng(cardRef.current, {
-                filter: (node) => (node.tagName !== 'LINK' || !(node as HTMLLinkElement).href.includes('fonts.googleapis.com'))
-            });
-            const blob = await (await fetch(dataUrl)).blob();
-            const file = new File([blob], "highlanders-patron-card.png", { type: "image/png" });
-            
-            if (navigator.share) {
+            if (navigator.share && navigator.canShare({ files: [cardImageFile] })) {
                 await navigator.share({
-                    files: [file],
+                    files: [cardImageFile],
                     title: 'My Highlanders Patron Card',
                     text: 'Thank you for your support! Here is my new Mbabane Highlanders digital patron card.',
                 });
@@ -1700,8 +1738,8 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
             console.error('Oops, something went wrong!', error);
              toast({
                 variant: 'destructive',
-                title: 'Error Generating Card',
-                description: 'Could not generate the card image for sharing.',
+                title: 'Error Sharing Card',
+                description: 'Could not share the card image.',
             });
         }
     };
@@ -1728,19 +1766,21 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
                         <DialogTitle className="text-center mb-2">Registration Complete!</DialogTitle>
                         <DialogDescription className="text-center">Thank you for your patronage. Here is your digital card.</DialogDescription>
                     </DialogHeader>
-                    <div ref={cardRef} className="my-4">
-                        <div className="aspect-[85.6/53.98] w-full [perspective:1000px] cursor-pointer" onClick={() => setIsFlipped(!isFlipped)}>
-                            <div 
-                                className={cn("relative h-full w-full rounded-xl shadow-xl transition-all duration-500 [transform-style:preserve-3d]", isFlipped && "[transform:rotateY(180deg)]")}
-                            >
-                                <div className="absolute inset-0">
-                                    <Image src="/1.png" alt="Patron Card Front" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
-                                     <div className="absolute bottom-4 right-4 text-primary text-right">
-                                            <p className="font-bold text-lg">{(user?.displayName || 'CARD HOLDER').toUpperCase()}</p>
-                                        </div>
-                                </div>
-                                <div className="absolute inset-0 h-full w-full rounded-xl [transform:rotateY(180deg)] [backface-visibility:hidden]">
-                                   <Image src="/2.png" alt="Patron Card Back" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
+                    <div className="my-4">
+                        <div ref={cardRef}>
+                             <div className="aspect-[85.6/53.98] w-full [perspective:1000px] cursor-pointer" onClick={() => setIsFlipped(!isFlipped)}>
+                                <div 
+                                    className={cn("relative h-full w-full rounded-xl shadow-xl transition-all duration-500 [transform-style:preserve-3d]", isFlipped && "[transform:rotateY(180deg)]")}
+                                >
+                                    <div className="absolute inset-0">
+                                        <Image src="/card-front.png" alt="Patron Card Front" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
+                                         <div className="absolute bottom-4 right-4 text-primary text-right">
+                                                <p className="font-bold text-lg">{(user?.displayName || 'CARD HOLDER').toUpperCase()}</p>
+                                            </div>
+                                    </div>
+                                    <div className="absolute inset-0 h-full w-full rounded-xl [transform:rotateY(180deg)] [backface-visibility:hidden]">
+                                       <Image src="/2.png" alt="Patron Card Back" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -2086,4 +2126,5 @@ export default function Home() {
     </div>
   );
 }
+
 
