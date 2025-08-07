@@ -1963,7 +1963,7 @@ export default function Home() {
         {/* Hero Section */}
         <section className="relative h-[50vh] min-h-[350px] w-full flex items-center justify-center text-primary-foreground bg-gray-900">
           <Image
-            src="/heroimage.jpg"
+            src="/hero2.jpg"
             alt="Moneni Pirates team"
             layout="fill"
             objectFit="cover"
@@ -2158,6 +2158,7 @@ export default function Home() {
     </div>
   );
 }
+
 
 
 

@@ -14,7 +14,7 @@ export const Icons = {
     return (
       <div {...props} style={{ width, height }} className={cn("relative", className)}>
         <Image 
-          src="/highnewlogo.png" 
+          src="/logor.png" 
           alt="Moneni Pirates Logo" 
           width={width}
           height={height}
