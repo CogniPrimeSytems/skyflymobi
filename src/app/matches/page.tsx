@@ -16,6 +16,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { useAuth } from "@/hooks/use-auth";
+import Image from "next/image";
 
 const MatchItem = ({ match }: { match: (typeof initialMatches)[0] }) => {
   const [isMounted, setIsMounted] = useState(false);
