@@ -85,7 +85,7 @@ export default function PrivacyPolicyPage() {
              <div className="space-y-4">
               <h2 className="text-2xl font-headline font-semibold">Contact Us</h2>
               <p className="text-muted-foreground">
-                If you have any questions about this Privacy Policy, please contact us at <a href="mailto:info@highlanders.co.sz" className="text-primary hover:underline">info@highlanders.co.sz</a>.
+                If you have any questions about this Privacy Policy, please contact us at <a href="mailto:info@monenipirates.co.sz" className="text-primary hover:underline">info@monenipirates.co.sz</a>.
               </p>
             </div>
           </CardContent>

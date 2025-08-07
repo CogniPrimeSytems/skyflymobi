@@ -1,3 +1,4 @@
+
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Heart, Users, GraduationCap, HandHelping } from "lucide-react";
@@ -30,7 +31,7 @@ export default function PiratesCaresPage() {
           Pirates Cares
         </h1>
         <p className="mt-4 text-lg text-muted-foreground max-w-3xl mx-auto">
-          Our commitment to uplifting the communities that support us. Pirates Cares is the heart of our social responsibility, driven by our MD Chief Ally Kgomongwe.
+          Our commitment to uplifting the communities that support us. Pirates Cares is the heart of our social responsibility.
         </p>
       </div>
 

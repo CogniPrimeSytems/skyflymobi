@@ -7,8 +7,8 @@ export const news = [
     id: 1,
     slug: 'big-win-against-rivals',
     title: 'Pirates Secure a Big Win Against Rivals in Derby Thriller',
-    summary: 'A last-minute goal from Sipho Dlamini gave Moneni Pirates a dramatic 2-1 victory over their city rivals.',
-    content: 'The atmosphere was electric at Somhlolo National Stadium as the two giants of Eswatini football clashed. The Pirates dominated possession early on, creating several chances but failing to convert. Against the run of play, the rivals struck first with a swift counter-attack in the 35th minute. The second half saw a relentless Pirates attack, finally rewarded with an equalizer from a powerful header by Themba Mabuza in the 75th minute. Just as the match seemed destined for a draw, Sipho Dlamini latched onto a through ball and fired home a spectacular winner in stoppage time, sending the home fans into a frenzy.',
+    summary: 'A last-minute goal from Sipho Dlamini gave Moneni Pirates a dramatic 2-1 victory over their city rivals, Manzini Wanderers.',
+    content: 'The atmosphere was electric at the Mavuso Sports Centre as the two giants of Manzini football clashed. The Pirates dominated possession early on, creating several chances but failing to convert. Against the run of play, the rivals struck first with a swift counter-attack in the 35th minute. The second half saw a relentless Pirates attack, finally rewarded with an equalizer from a powerful header by Themba Mabuza in the 75th minute. Just as the match seemed destined for a draw, Sipho Dlamini latched onto a through ball and fired home a spectacular winner in stoppage time, sending the home fans into a frenzy.',
     imageUrl: 'https://placehold.co/800x600.png',
     imageHint: 'soccer celebration',
     date: '2024-05-18T18:00:00Z',
@@ -19,7 +19,7 @@ export const news = [
     slug: 'new-striker-signing',
     title: 'Club Announces Signing of Star Striker Philani Mkhonto',
     summary: 'Moneni Pirates FC have completed the signing of prolific striker Philani Mkhonto on a three-year deal from Nsingizini Hotspurs.',
-    content: 'The club is thrilled to announce the arrival of Philani Mkhonto. Known for his clinical finishing and aerial ability, Mkhonto was the league\'s top scorer last season with 20 goals. "I am excited to join this historic club and can\'t wait to play in front of the amazing fans at Somhlolo. Up the Bucs!" Mkhonto said at his unveiling at the Royal Ranch.',
+    content: 'The club is thrilled to announce the arrival of Philani Mkhonto. Known for his clinical finishing and aerial ability, Mkhonto was the league\'s top scorer last season with 20 goals. "I am excited to join this historic club and can\'t wait to play in front of the amazing fans. Up the Bucs!" Mkhonto said at his unveiling.',
     imageUrl: 'https://placehold.co/800x600.png',
     imageHint: 'player signing',
     date: '2024-05-15T12:00:00Z',
@@ -30,7 +30,7 @@ export const news = [
     slug: 'youth-academy-success',
     title: 'Youth Academy Shines in National Youth League',
     summary: 'The U-19 team, the "Sea Robbers", has won the National Youth League, showcasing the bright future of the club.',
-    content: 'Our U-19 squad has brought home the National Youth League trophy after a fantastic season, culminating in a 3-0 victory in the final match against Young Buffaloes Youth. This achievement is a testament to the hard work of the players, coaches, and staff at our Royal Ranch youth academy.',
+    content: 'Our U-19 squad has brought home the National Youth League trophy after a fantastic season, culminating in a 3-0 victory in the final match against Young Buffaloes Youth. This achievement is a testament to the hard work of the players, coaches, and staff at our youth academy.',
     imageUrl: 'https://placehold.co/800x600.png',
     imageHint: 'youth team',
     date: '2024-05-12T15:00:00Z',
@@ -46,7 +46,7 @@ export const matches = [
     score: '2-1',
     status: 'Full Time',
     date: '2024-05-18T16:00:00Z',
-    venue: 'Somhlolo National Stadium',
+    venue: 'Mavuso Sports Centre',
   },
   {
     id: 2,
@@ -55,7 +55,7 @@ export const matches = [
     score: '1-1',
     status: 'Full Time',
     date: '2024-05-11T16:00:00Z',
-    venue: 'Somhlolo National Stadium',
+    venue: 'Mavuso Sports Centre',
   },
   {
     id: 5,
@@ -64,7 +64,7 @@ export const matches = [
     score: '1-0',
     status: 'Live',
     date: '2024-05-22T16:00:00Z',
-    venue: 'Somhlolo National Stadium',
+    venue: 'Mavuso Sports Centre',
   },
   {
     id: 3,
@@ -73,7 +73,7 @@ export const matches = [
     score: 'TBC',
     status: 'Upcoming',
     date: '2024-05-25T16:00:00Z',
-    venue: 'Somhlolo National Stadium',
+    venue: 'Mavuso Sports Centre',
   },
   {
     id: 4,
@@ -290,16 +290,16 @@ export const socialPosts = [
 
 export const clubHistory = {
   timeline: [
-    { year: 1952, event: "Club Founded", description: "Moneni Pirates Football Club was established by a group of passionate football lovers in the Msunduza township of Mbabane." },
-    { year: 1980, event: "First League Title", description: "The club wins its first-ever Premier League of Eswatini title, marking the beginning of a golden era under the leadership of local visionaries." },
-    { year: 2000, event: "Swazi Bank Cup Victory", description: "A memorable victory in the Swazi Bank Cup final brings more silverware to the trophy cabinet, defeating rivals Mbabane Swallows in a tense final." },
-    { year: 2009, event: "CAF Champions League Participation", description: "The club represents Eswatini in the CAF Champions League, competing against the best in Africa and gaining valuable continental experience." },
-    { year: 2022, event: "70th Anniversary", description: "Moneni Pirates FC celebrates 70 years of rich history, community, and footballing excellence with events throughout the year." },
+    { year: 1967, event: "Club Founded", description: "Moneni Pirates Football Club was established in Manzini, quickly becoming a key team in the local football scene." },
+    { year: 1999, event: "First League Title", description: "The club wins its first-ever Premier League of Eswatini title, marking a major achievement in its history." },
+    { year: 2015, event: "Charity Cup Victory", description: "A memorable victory in the Eswatini Post and Telecommunications Charity Cup final, defeating rivals Mbabane Swallows." },
+    { year: 2017, event: "50th Anniversary", description: "Moneni Pirates FC celebrates 50 years of rich history, community, and footballing excellence with events throughout the year." },
+    { year: 2023, event: "New Leadership", description: "A new management team takes over with a vision to professionalize the club and aim for continental success." },
   ],
   legends: [
-    { id: 101, name: "Thabo 'Cool' Nxumalo", period: "1980-1990", position: "Midfielder", achievement: "A midfield maestro who led the team to multiple league titles with his visionary play and impeccable passing range." },
-    { id: 102, name: "Sabelo 'Sikhali' Ndzinisa", period: "2010-2018", position: "Forward", achievement: "A prolific goalscorer and club's modern-era top scorer, known for his lethal finishing inside the box." },
-    { id: 103, name: "Sibusiso 'The Wall' Mamba", period: "2000-2012", position: "Defender", achievement: "Legendary captain and central defender known for his uncompromising defensive prowess and leadership on and off the pitch." },
+    { id: 101, name: "Tholeni 'Schuster' Nkambule", period: "1990s", position: "Midfielder", achievement: "A midfield maestro who was instrumental in the team's 1999 league title victory with his skill and leadership." },
+    { id: 102, name: "Sabelo 'Sikhali' Ndzinisa", period: "2010s", position: "Forward", achievement: "A prolific goalscorer and one of the club's modern-era top scorers, known for his lethal finishing inside the box." },
+    { id: 103, name: "Mbuso 'Banks' Gina", period: "1980s-1990s", position: "Goalkeeper", achievement: "A legendary goalkeeper known for his acrobatic saves and commanding presence, a true icon of the club." },
   ]
 };
 

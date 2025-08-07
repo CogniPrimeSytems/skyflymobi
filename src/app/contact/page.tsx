@@ -137,21 +137,21 @@ export default function ContactPage() {
                 <MapPin className="h-6 w-6 text-primary mt-1" />
                 <div>
                   <h3 className="font-semibold">Address</h3>
-                  <p className="text-muted-foreground">Somhlolo National Stadium, Lobamba, Eswatini</p>
+                  <p className="text-muted-foreground">Manzini Club, Manzini, Eswatini</p>
                 </div>
               </div>
               <div className="flex items-start gap-4">
                 <Phone className="h-6 w-6 text-primary mt-1" />
                 <div>
                   <h3 className="font-semibold">Phone</h3>
-                  <p className="text-muted-foreground">(+268) 2416 1234</p>
+                  <p className="text-muted-foreground">(+268) 2505 1234</p>
                 </div>
               </div>
               <div className="flex items-start gap-4">
                 <Mail className="h-6 w-6 text-primary mt-1" />
                 <div>
                   <h3 className="font-semibold">Email</h3>
-                  <p className="text-muted-foreground">info@highlanders.co.sz</p>
+                  <p className="text-muted-foreground">info@monenipirates.co.sz</p>
                 </div>
               </div>
             </CardContent>

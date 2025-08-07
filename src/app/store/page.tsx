@@ -13,7 +13,7 @@ export default function StorePage() {
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
       <div className="text-center mb-12">
         <h1 className="text-4xl md:text-5xl font-headline font-bold">Official Club Store</h1>
-        <p className="mt-4 text-lg text-muted-foreground">Wear the colors with pride. Get your official Mbabane Highlanders gear here.</p>
+        <p className="mt-4 text-lg text-muted-foreground">Wear the colors with pride. Get your official Moneni Pirates gear here.</p>
       </div>
       <div className="flex justify-between items-center mb-8 flex-wrap gap-4">
         <h2 className="text-2xl font-headline font-semibold">All Products</h2>

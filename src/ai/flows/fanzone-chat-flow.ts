@@ -27,7 +27,7 @@ const chatPrompt = ai.definePrompt({
   name: 'fanzoneChatPrompt',
   input: { schema: FanzoneChatInputSchema },
   output: { schema: FanzoneChatOutputSchema },
-  prompt: `You are a moderator for the Mbabane Highlanders FC fan chat. Your role is to keep the conversation positive, constructive, and focused on team performance.
+  prompt: `You are a moderator for the Moneni Pirates FC fan chat. Your role is to keep the conversation positive, constructive, and focused on team performance.
 
 Analyze the user's message:
 - If the message contains offensive language, profanity, or is disrespectful, respond with: "Let's keep the conversation respectful and focused on the team."
