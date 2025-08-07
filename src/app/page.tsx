@@ -2101,7 +2101,7 @@ export default function Home() {
                <DialogDescription>
                    Choose your preferred payment option to continue.
                </DialogDescription>
-            </Header>
+            </DialogHeader>
             <PaymentOptionsForm 
             setOpen={setSupporterPaymentDialogOpen} 
             onSuccess={() => {
