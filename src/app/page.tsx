@@ -1671,7 +1671,7 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
                         <div ref={cardRef} className="w-full bg-transparent">
                            <div className="relative aspect-[450/787] w-full">
                                 <Image src="/clubcarda.png" alt="Moneni Pirates Club Card" layout="fill" objectFit="contain" className="h-full w-full" />
-                                <div className="absolute top-[69%] left-[9%] w-4/5 h-12 flex flex-col justify-center">
+                                 <div className="absolute top-[69%] left-[9%] w-4/5 h-12 flex flex-col justify-center">
                                     <div className="leading-tight" style={{color: '#c4a854'}}>{(user?.displayName || 'CARD HOLDER').toUpperCase()}</div>
                                 </div>
                                 <div className="absolute top-[82%] left-[17%] text-xs tracking-[0.2em]" style={{color: '#c4a854'}}>
@@ -1991,58 +1991,61 @@ export default function Home() {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           {/* Registrations Section */}
            <section 
-              className="py-8 md:py-12 bg-center bg-cover bg-no-repeat rounded-xl my-8" 
+              className="relative py-8 md:py-12 bg-center bg-cover bg-no-repeat rounded-xl my-8" 
               style={{backgroundImage: "url('/cardb.jpg')"}}
             >
-            <h2 className="text-3xl md:text-4xl font-headline font-bold text-center mb-8 text-white">
-              {t('registrations')}
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <Dialog open={isPatronDialogOpen} onOpenChange={setPatronDialogOpen}>
-                  <DialogTrigger asChild>
-                     <div className="bg-black/30 backdrop-blur-md border border-primary/50 shadow-lg shadow-primary/20 hover:border-primary hover:shadow-primary/40 transition-all duration-300 rounded-2xl p-4 flex flex-col items-center text-center cursor-pointer">
-                        <Shield className="h-12 w-12 text-primary mb-3" />
-                        <h3 className="font-headline text-xl text-primary mb-2">Patrons</h3>
-                        <p className="text-white/80 flex-grow text-sm">Become a patron of the club and enjoy exclusive benefits and recognition for your support.</p>
+            <div className="absolute inset-0 bg-black/50 rounded-xl"></div>
+            <div className="relative">
+              <h2 className="text-3xl md:text-4xl font-headline font-bold text-center mb-8 text-white">
+                {t('registrations')}
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <Dialog open={isPatronDialogOpen} onOpenChange={setPatronDialogOpen}>
+                    <DialogTrigger asChild>
+                       <div className="bg-black/30 backdrop-blur-md border border-primary/50 shadow-lg shadow-primary/20 hover:border-primary hover:shadow-primary/40 transition-all duration-300 rounded-2xl p-4 flex flex-col items-center text-center cursor-pointer">
+                          <Shield className="h-12 w-12 text-primary mb-3" />
+                          <h3 className="font-headline text-xl text-primary mb-2">Patrons</h3>
+                          <p className="text-white/80 flex-grow text-sm">Become a patron of the club and enjoy exclusive benefits and recognition for your support.</p>
+                          <Button className="w-full mt-4" variant="outline" size="sm">
+                            Register as Patron
+                          </Button>
+                        </div>
+                    </DialogTrigger>
+                    <DialogContent className="max-h-[90vh] overflow-y-auto">
+                      <DialogHeader className="text-center items-center">
+                         <Icons.logo width={96} height={96} className="mb-4" />
+                        <DialogTitle>Patron Registration</DialogTitle>
+                        <DialogDescription>
+                          Fill out the form below to register your interest in becoming a patron.
+                        </DialogDescription>
+                      </DialogHeader>
+                      <PatronForm setOpen={setPatronDialogOpen} setPackageOpen={setPatronPackageDialogOpen} />
+                    </DialogContent>
+                  </Dialog>
+
+                  <Dialog open={isSupporterDialogOpen} onOpenChange={setSupporterDialogOpen}>
+                    <DialogTrigger asChild>
+                      <div className="bg-black/30 backdrop-blur-md border border-primary/50 shadow-lg shadow-primary/20 hover:border-primary hover:shadow-primary/40 transition-all duration-300 rounded-2xl p-4 flex flex-col items-center text-center cursor-pointer">
+                        <Users className="h-12 w-12 text-primary mb-3" />
+                        <h3 className="font-headline text-xl text-primary mb-2">Supporters &amp; Fans</h3>
+                        <p className="text-white/80 flex-grow text-sm">Join the official Moneni Pirates family. Register as a supporter to get exclusive updates, connect with other fans, and show your pride.</p>
                         <Button className="w-full mt-4" variant="outline" size="sm">
-                          Register as Patron
+                          Register Now
                         </Button>
                       </div>
-                  </DialogTrigger>
-                  <DialogContent className="max-h-[90vh] overflow-y-auto">
-                    <DialogHeader className="text-center items-center">
-                       <Icons.logo width={96} height={96} className="mb-4" />
-                      <DialogTitle>Patron Registration</DialogTitle>
-                      <DialogDescription>
-                        Fill out the form below to register your interest in becoming a patron.
-                      </DialogDescription>
-                    </DialogHeader>
-                    <PatronForm setOpen={setPatronDialogOpen} setPackageOpen={setPatronPackageDialogOpen} />
-                  </DialogContent>
-                </Dialog>
-
-                <Dialog open={isSupporterDialogOpen} onOpenChange={setSupporterDialogOpen}>
-                  <DialogTrigger asChild>
-                    <div className="bg-black/30 backdrop-blur-md border border-primary/50 shadow-lg shadow-primary/20 hover:border-primary hover:shadow-primary/40 transition-all duration-300 rounded-2xl p-4 flex flex-col items-center text-center cursor-pointer">
-                      <Users className="h-12 w-12 text-primary mb-3" />
-                      <h3 className="font-headline text-xl text-primary mb-2">Supporters &amp; Fans</h3>
-                      <p className="text-white/80 flex-grow text-sm">Join the official Moneni Pirates family. Register as a supporter to get exclusive updates, connect with other fans, and show your pride.</p>
-                      <Button className="w-full mt-4" variant="outline" size="sm">
-                        Register Now
-                      </Button>
-                    </div>
-                  </DialogTrigger>
-                   <DialogContent className="max-h-[90vh] overflow-y-auto">
-                    <DialogHeader className="text-center items-center">
-                       <Icons.logo width={96} height={96} className="mb-4" />
-                      <DialogTitle>Become a Supporter</DialogTitle>
-                      <DialogDescription>
-                        Fill out the form below to register as a supporter.
-                      </DialogDescription>
-                    </DialogHeader>
-                    <SupporterForm setOpen={setSupporterDialogOpen} setPackageOpen={setSupporterPackageDialogOpen} />
-                  </DialogContent>
-                </Dialog>
+                    </DialogTrigger>
+                     <DialogContent className="max-h-[90vh] overflow-y-auto">
+                      <DialogHeader className="text-center items-center">
+                         <Icons.logo width={96} height={96} className="mb-4" />
+                        <DialogTitle>Become a Supporter</DialogTitle>
+                        <DialogDescription>
+                          Fill out the form below to register as a supporter.
+                        </DialogDescription>
+                      </DialogHeader>
+                      <SupporterForm setOpen={setSupporterDialogOpen} setPackageOpen={setSupporterPackageDialogOpen} />
+                    </DialogContent>
+                  </Dialog>
+              </div>
             </div>
           </section>
 
