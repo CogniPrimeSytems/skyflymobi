@@ -1656,7 +1656,7 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
     return (
         <Dialog open={open} onOpenChange={setOpen}>
             <DialogContent className="max-w-md w-full bg-transparent border-none shadow-none p-0">
-                <div className="bg-card/0 rounded-lg relative">
+                <div className="rounded-lg relative">
                     <DialogClose asChild>
                        <Button variant="ghost" size="icon" className="absolute right-2 top-2 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground z-10">
                            <X className="h-4 w-4" />
@@ -1671,8 +1671,8 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
                         <div ref={cardRef} className="w-full bg-transparent">
                            <div className="relative aspect-[450/787] w-full">
                                 <Image src="/clubcarda.png" alt="Moneni Pirates Club Card" layout="fill" objectFit="contain" className="h-full w-full" />
-                                <div className="absolute top-[69%] left-[9%] w-4/5 leading-tight" style={{color: '#c4a854'}}>
-                                    <div className="leading-tight h-12 flex flex-col justify-center">{(user?.displayName || 'CARD HOLDER').toUpperCase()}</div>
+                                <div className="absolute top-[69%] left-[9%] w-4/5 leading-tight h-12 flex flex-col justify-center">
+                                    <div className="leading-tight" style={{color: '#c4a854'}}>{(user?.displayName || 'CARD HOLDER').toUpperCase()}</div>
                                 </div>
                                 <div className="absolute top-[82%] left-[17%] text-xs tracking-[0.2em]" style={{color: '#c4a854'}}>
                                     {cardNumber}
@@ -1794,7 +1794,7 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
     return (
         <Dialog open={open} onOpenChange={setOpen}>
             <DialogContent className="max-w-md w-full bg-transparent border-none shadow-none p-0">
-                 <div className="bg-card/0 rounded-lg relative">
+                 <div className="rounded-lg relative">
                     <DialogClose asChild>
                         <Button variant="ghost" size="icon" className="absolute right-2 top-2 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground z-10">
                             <X className="h-4 w-4" />
@@ -1809,8 +1809,8 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
                         <div ref={cardRef} className="w-full bg-transparent">
                            <div className="relative aspect-[450/787] w-full">
                                 <Image src="/clubcarda.png" alt="Patron Card Front" layout="fill" objectFit="contain" className="h-full w-full" />
-                                <div className="absolute top-[69%] left-[9%] w-4/5 leading-tight" style={{color: '#c4a854'}}>
-                                    <div className="leading-tight h-12 flex flex-col justify-center">{(user?.displayName || 'CARD HOLDER').toUpperCase()}</div>
+                                <div className="absolute top-[69%] left-[9%] w-4/5 leading-tight h-12 flex flex-col justify-center">
+                                    <div className="leading-tight" style={{color: '#c4a854'}}>{(user?.displayName || 'CARD HOLDER').toUpperCase()}</div>
                                 </div>
                                 <div className="absolute top-[82%] left-[17%] text-xs tracking-[0.2em]" style={{color: '#c4a854'}}>
                                     {cardNumber}
@@ -1984,9 +1984,6 @@ export default function Home() {
                 <Button onClick={() => setMemberTypeDialogOpen(true)} size="lg">
                     Become a Member <Users className="ml-2" />
                 </Button>
-                <Button onClick={() => setTutorialOpen(true)} size="lg" variant="secondary">
-                    Registration Tutorial <HelpCircle className="ml-2" />
-                </Button>
             </div>
           </div>
         </section>
@@ -2000,7 +1997,7 @@ export default function Home() {
             <h2 className="text-3xl md:text-4xl font-headline font-bold text-center mb-8 text-white">
               {t('registrations')}
             </h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <Dialog open={isPatronDialogOpen} onOpenChange={setPatronDialogOpen}>
                   <DialogTrigger asChild>
                      <div className="bg-black/30 backdrop-blur-md border border-primary/50 shadow-lg shadow-primary/20 hover:border-primary hover:shadow-primary/40 transition-all duration-300 rounded-2xl p-4 flex flex-col items-center text-center cursor-pointer">
@@ -2046,19 +2043,6 @@ export default function Home() {
                     <SupporterForm setOpen={setSupporterDialogOpen} setPackageOpen={setSupporterPackageDialogOpen} />
                   </DialogContent>
                 </Dialog>
-                
-                 <div className="bg-black/30 backdrop-blur-md border border-primary/50 shadow-lg shadow-primary/20 hover:border-primary hover:shadow-primary/40 transition-all duration-300 rounded-2xl p-4 flex flex-col items-center text-center">
-                   <Link href="/news" className="flex flex-col items-center text-center w-full h-full justify-between">
-                     <div>
-                       <Newspaper className="h-12 w-12 text-primary mb-3" />
-                       <h3 className="font-headline text-xl text-primary mb-2">Latest News &amp; Newsletters</h3>
-                       <p className="text-white/80 flex-grow text-sm">Stay informed with the latest club news, match reports, and transfer updates. Sign up for our newsletter to get it all delivered to your inbox.</p>
-                     </div>
-                     <Button className="w-full mt-4" variant="outline" size="sm">
-                       Read More
-                     </Button>
-                   </Link>
-                </div>
             </div>
           </section>
 
@@ -2158,6 +2142,7 @@ export default function Home() {
     </div>
   );
 }
+
 
 
 
