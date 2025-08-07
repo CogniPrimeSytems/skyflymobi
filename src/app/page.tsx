@@ -1558,7 +1558,6 @@ const PaymentOptionsForm = ({setOpen, onSuccess, onBack}: {setOpen: (open: boole
 const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boolean) => void}) => {
     const { user } = useAuth();
     const { toast } = useToast();
-    const [isFlipped, setIsFlipped] = useState(false);
     const cardRef = useRef<HTMLDivElement>(null);
     const [whatsappNumber, setWhatsappNumber] = useState('');
     const [cardNumber, setCardNumber] = useState('');
@@ -1652,25 +1651,18 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
                     </DialogClose>
                     <DialogHeader>
                         <DialogTitle className="text-center mb-2">Registration Complete!</DialogTitle>
-                        <DialogDescription className="text-center">Here is your digital supporter card. Click to flip.</DialogDescription>
+                        <DialogDescription className="text-center">Here is your digital supporter card.</DialogDescription>
                     </DialogHeader>
                      <div className="my-4">
                         <div ref={cardRef}>
-                            <div className="relative aspect-[85.6/53.98] w-full cursor-pointer" onClick={() => setIsFlipped(!isFlipped)}>
-                                <div 
-                                    className={cn("relative h-full w-full rounded-xl transition-all duration-500 [transform-style:preserve-3d]", isFlipped && "[transform:rotateY(180deg)]")}
-                                >
-                                    <div className="absolute inset-0">
-                                        <Image src="/clubcarda.png" alt="Highlanders Club Card" layout="fill" objectFit="contain" className="h-full w-full rounded-xl" />
-                                        <div className="absolute bottom-[22%] left-[8%] w-3/5 text-white font-mono text-sm tracking-wide truncate">
-                                            {(user?.displayName || 'CARD HOLDER').toUpperCase()}
-                                        </div>
-                                        <div className="absolute bottom-[13%] left-[16%] text-white font-mono text-xs tracking-[0.18em]">
-                                            {cardNumber}
-                                        </div>
+                            <div className="relative aspect-[85.6/53.98] w-full">
+                                <div className="absolute inset-0">
+                                    <Image src="/clubcarda.png" alt="Highlanders Club Card" layout="fill" objectFit="contain" className="h-full w-full rounded-xl" />
+                                    <div className="absolute bottom-[22%] left-[8%] w-3/5 text-white font-mono text-sm tracking-wide truncate">
+                                        {(user?.displayName || 'CARD HOLDER').toUpperCase()}
                                     </div>
-                                    <div className="absolute inset-0 h-full w-full rounded-xl [transform:rotateY(180deg)] [backface-visibility:hidden]">
-                                       <Image src="/2.png" alt="Supporter Card Back" layout="fill" objectFit="contain" className="h-full w-full rounded-xl" />
+                                    <div className="absolute bottom-[13%] left-[16%] text-white font-mono text-xs tracking-[0.18em]">
+                                        {cardNumber}
                                     </div>
                                 </div>
                             </div>
@@ -1678,7 +1670,7 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
                     </div>
                      <div className="text-center mt-4 flex flex-col sm:flex-row justify-center gap-4">
                         <Button onClick={handleShare}>
-                            <Share2 className="mr-2 h-4 w-4" /> Share Card
+                            <Share2 className="mr-2 h-4 w-4" /> Download Card
                         </Button>
                         {whatsappNumber && (
                            <Button onClick={handleSendToWhatsApp}>
@@ -1687,7 +1679,6 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
                         )}
                         <Button onClick={() => setOpen(false)} variant="secondary">Close</Button>
                     </div>
-                    <p className="text-center text-sm text-muted-foreground mt-2">Click card to flip</p>
                 </div>
             </DialogContent>
         </Dialog>
@@ -1697,7 +1688,6 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
 const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boolean) => void}) => {
     const { user } = useAuth();
     const { toast } = useToast();
-    const [isFlipped, setIsFlipped] = useState(false);
     const cardRef = useRef<HTMLDivElement>(null);
     const [whatsappNumber, setWhatsappNumber] = useState('');
     const [cardNumber, setCardNumber] = useState('');
@@ -1791,21 +1781,14 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
                     </DialogHeader>
                     <div className="my-4">
                         <div ref={cardRef}>
-                             <div className="relative aspect-[85.6/53.98] w-full cursor-pointer" onClick={() => setIsFlipped(!isFlipped)}>
-                                <div 
-                                    className={cn("relative h-full w-full rounded-xl transition-all duration-500 [transform-style:preserve-3d]", isFlipped && "[transform:rotateY(180deg)]")}
-                                >
-                                    <div className="absolute inset-0">
-                                        <Image src="/clubcarda.png" alt="Patron Card Front" layout="fill" objectFit="contain" className="h-full w-full rounded-xl" />
-                                         <div className="absolute bottom-[22%] left-[8%] w-3/5 text-white font-mono text-sm tracking-wide truncate">
-                                            {(user?.displayName || 'CARD HOLDER').toUpperCase()}
-                                        </div>
-                                        <div className="absolute bottom-[13%] left-[16%] text-white font-mono text-xs tracking-[0.18em]">
-                                            {cardNumber}
-                                        </div>
+                             <div className="relative aspect-[85.6/53.98] w-full">
+                                <div className="absolute inset-0">
+                                    <Image src="/clubcarda.png" alt="Patron Card Front" layout="fill" objectFit="contain" className="h-full w-full rounded-xl" />
+                                     <div className="absolute bottom-[22%] left-[8%] w-3/5 text-white font-mono text-sm tracking-wide truncate">
+                                        {(user?.displayName || 'CARD HOLDER').toUpperCase()}
                                     </div>
-                                    <div className="absolute inset-0 h-full w-full rounded-xl [transform:rotateY(180deg)] [backface-visibility:hidden]">
-                                       <Image src="/2.png" alt="Patron Card Back" layout="fill" objectFit="contain" className="h-full w-full rounded-xl" />
+                                    <div className="absolute bottom-[13%] left-[16%] text-white font-mono text-xs tracking-[0.18em]">
+                                        {cardNumber}
                                     </div>
                                 </div>
                             </div>
@@ -1813,7 +1796,7 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
                     </div>
                      <div className="text-center mt-4 flex flex-col sm:flex-row justify-center gap-4">
                         <Button onClick={handleShare}>
-                            <Share2 className="mr-2 h-4 w-4" /> Share Card
+                            <Share2 className="mr-2 h-4 w-4" /> Download Card
                         </Button>
                          {whatsappNumber && (
                            <Button onClick={handleSendToWhatsApp}>
@@ -1822,7 +1805,6 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
                         )}
                         <Button onClick={() => setOpen(false)} variant="secondary">Close</Button>
                      </div>
-                     <p className="text-center text-sm text-muted-foreground mt-2">Click card to flip</p>
                 </div>
             </DialogContent>
         </Dialog>
