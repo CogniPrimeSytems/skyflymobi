@@ -1664,7 +1664,7 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
                         <div ref={cardRef} className="w-full">
                            <div className="relative aspect-[450/787] w-full">
                                 <Image src="/clubcarda.png" alt="Highlanders Club Card" layout="fill" objectFit="contain" className="h-full w-full" />
-                                <div className="absolute bottom-[23.5%] left-[8%] w-3/5 text-sm font-mono truncate" style={{color: '#c4a854'}}>
+                                <div className="absolute bottom-[23.5%] left-[8%] w-3/5 text-sm font-mono" style={{color: '#c4a854'}}>
                                     {(user?.displayName || 'CARD HOLDER').toUpperCase()}
                                 </div>
                                 <div className="absolute bottom-[16%] left-[16%] text-xs tracking-[0.2em]" style={{color: '#c4a854'}}>
@@ -1795,7 +1795,7 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
                         <div ref={cardRef} className="w-full">
                            <div className="relative aspect-[450/787] w-full">
                                 <Image src="/clubcarda.png" alt="Patron Card Front" layout="fill" objectFit="contain" className="h-full w-full" />
-                                <div className="absolute bottom-[23.5%] left-[8%] w-3/5 text-sm font-mono truncate" style={{color: '#c4a854'}}>
+                                <div className="absolute bottom-[23.5%] left-[8%] w-3/5 text-sm font-mono" style={{color: '#c4a854'}}>
                                     {(user?.displayName || 'CARD HOLDER').toUpperCase()}
                                 </div>
                                 <div className="absolute bottom-[16%] left-[16%] text-xs tracking-[0.2em]" style={{color: '#c4a854'}}>
@@ -2144,6 +2144,7 @@ export default function Home() {
     </div>
   );
 }
+
 
 
 
