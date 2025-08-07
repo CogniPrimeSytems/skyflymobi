@@ -13,7 +13,7 @@ export default function RoyalRanchPage() {
             Royal Ranch
             </h1>
             <p className="mt-4 text-lg text-muted-foreground max-w-3xl mx-auto">
-            Welcome to the home of the Highlanders. The Royal Ranch is our state-of-the-art training and development center.
+            Welcome to the home of the Pirates. The Royal Ranch is our state-of-the-art training and development center.
             </p>
         </div>
 
@@ -27,7 +27,7 @@ export default function RoyalRanchPage() {
             <div>
                 <h2 className="text-3xl font-headline font-bold mb-4">A Hub of Excellence</h2>
                 <p className="text-muted-foreground mb-4">
-                    Nestled in the serene landscapes of Ezulwini Valley, the Royal Ranch is more than just a training ground; it's the beating heart of Mbabane Highlanders FC. This cutting-edge facility was designed to provide our players, from the first team to the youth academy, with the best possible environment to develop and succeed.
+                    Nestled in the serene landscapes of Ezulwini Valley, the Royal Ranch is more than just a training ground; it's the beating heart of Moneni Pirates FC. This cutting-edge facility was designed to provide our players, from the first team to the youth academy, with the best possible environment to develop and succeed.
                 </p>
                 <p className="text-muted-foreground">
                     The Ranch embodies our commitment to professionalism and our ambition to compete at the highest level, both domestically and on the continental stage.

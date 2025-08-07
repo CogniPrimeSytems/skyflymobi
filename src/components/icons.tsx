@@ -2,20 +2,22 @@
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 
-type IconProps = Omit<React.ComponentProps<typeof Image>, 'src' | 'alt'> & {
+type IconProps = {
   width?: number;
   height?: number;
+  className?: string;
 };
 
 
 export const Icons = {
-  logo: ({ width = 48, height = 48, ...props }: IconProps) => {
+  logo: ({ width = 48, height = 48, className, ...props }: IconProps) => {
     return (
-      <div {...props} style={{ width, height }} className={cn("relative", props.className)}>
+      <div {...props} style={{ width, height }} className={cn("relative", className)}>
         <Image 
           src="/highnewlogo.png" 
-          alt="Mbabane Highlanders Logo" 
-          layout="fill"
+          alt="Moneni Pirates Logo" 
+          width={width}
+          height={height}
           className="object-contain"
         />
       </div>

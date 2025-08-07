@@ -1592,19 +1592,19 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
             const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/png'));
             if (!blob) throw new Error("Could not create blob");
 
-            const file = new File([blob], "highlanders-card.png", { type: "image/png" });
+            const file = new File([blob], "moneni-pirates-card.png", { type: "image/png" });
             
             if (navigator.share && navigator.canShare && await navigator.canShare({ files: [file] })) {
                 await navigator.share({
                     files: [file],
-                    title: 'My Highlanders Supporter Card',
-                    text: 'Check out my new Mbabane Highlanders digital membership card!',
+                    title: 'My Moneni Pirates Supporter Card',
+                    text: 'Check out my new Moneni Pirates digital membership card!',
                 });
             } else {
                 const url = URL.createObjectURL(blob);
                 const link = document.createElement('a');
                 link.href = url;
-                link.download = 'highlanders-card.png';
+                link.download = 'moneni-pirates-card.png';
                 link.click();
                 URL.revokeObjectURL(url);
                 toast({
@@ -1629,7 +1629,7 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
             const canvas = await html2canvas(cardRef.current, { useCORS: true, width: 450, height: 787, backgroundColor: 'transparent' });
             const dataUrl = canvas.toDataURL('image/png');
 
-            const welcomeMessage = "Welcome to Mbabane Highlanders! Here is your new digital card. You can view it anytime in your dashboard.";
+            const welcomeMessage = "Welcome to Moneni Pirates FC! Here is your new digital card. You can view it anytime in your dashboard.";
             const dashboardUrl = window.location.origin + '/dashboard';
             const encodedMessage = encodeURIComponent(`${welcomeMessage}\n\n${dashboardUrl}`);
             
@@ -1663,8 +1663,8 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
                      <div className="mt-4">
                         <div ref={cardRef} className="w-full bg-transparent">
                            <div className="relative aspect-[450/787] w-full">
-                                <Image src="/clubcarda.png" alt="Highlanders Club Card" layout="fill" objectFit="contain" className="h-full w-full" />
-                                <div className="absolute bottom-[23.5%] left-[8%] w-4/5 text-sm font-mono" style={{color: '#c4a854'}}>
+                                <Image src="/clubcarda.png" alt="Moneni Pirates Club Card" layout="fill" objectFit="contain" className="h-full w-full" />
+                                <div className="absolute bottom-[23.5%] left-[8%] w-4/5 text-sm font-mono leading-tight" style={{color: '#c4a854'}}>
                                     <div className="leading-tight">{(user?.displayName || 'CARD HOLDER').toUpperCase()}</div>
                                 </div>
                                 <div className="absolute bottom-[16%] left-[16%] text-xs tracking-[0.2em]" style={{color: '#c4a854'}}>
@@ -1728,19 +1728,19 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
             const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/png'));
             if (!blob) throw new Error("Could not create blob");
 
-            const file = new File([blob], "highlanders-card.png", { type: "image/png" });
+            const file = new File([blob], "moneni-pirates-card.png", { type: "image/png" });
             
             if (navigator.share && navigator.canShare && await navigator.canShare({ files: [file] })) {
                 await navigator.share({
                     files: [file],
-                    title: 'My Highlanders Patron Card',
-                    text: 'Thank you for your support! Here is my new Mbabane Highlanders digital patron card.',
+                    title: 'My Moneni Pirates Patron Card',
+                    text: 'Thank you for your support! Here is my new Moneni Pirates digital patron card.',
                 });
             } else {
                  const url = URL.createObjectURL(blob);
                 const link = document.createElement('a');
                 link.href = url;
-                link.download = 'highlanders-card.png';
+                link.download = 'moneni-pirates-card.png';
                 link.click();
                 URL.revokeObjectURL(url);
                 toast({
@@ -1762,7 +1762,7 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
          if (!cardRef.current || !whatsappNumber) return;
         try {
             const canvas = await html2canvas(cardRef.current, { useCORS: true, width: 450, height: 787, backgroundColor: 'transparent' });
-            const welcomeMessage = "Welcome to Mbabane Highlanders! Here is your new digital card. You can view it anytime in your dashboard.";
+            const welcomeMessage = "Welcome to Moneni Pirates FC! Here is your new digital card. You can view it anytime in your dashboard.";
             const dashboardUrl = window.location.origin + '/dashboard';
             const encodedMessage = encodeURIComponent(`${welcomeMessage}\n\n${dashboardUrl}`);
             const whatsappUrl = `https://wa.me/${whatsappNumber.startsWith('+') ? '' : '+268'}${whatsappNumber}?text=${encodedMessage}`;
@@ -1795,7 +1795,7 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
                         <div ref={cardRef} className="w-full bg-transparent">
                            <div className="relative aspect-[450/787] w-full">
                                 <Image src="/clubcarda.png" alt="Patron Card Front" layout="fill" objectFit="contain" className="h-full w-full" />
-                                <div className="absolute bottom-[23.5%] left-[8%] w-4/5 text-sm font-mono" style={{color: '#c4a854'}}>
+                                <div className="absolute bottom-[23.5%] left-[8%] w-4/5 text-sm font-mono leading-tight" style={{color: '#c4a854'}}>
                                     <div className="leading-tight">{(user?.displayName || 'CARD HOLDER').toUpperCase()}</div>
                                 </div>
                                 <div className="absolute bottom-[16%] left-[16%] text-xs tracking-[0.2em]" style={{color: '#c4a854'}}>
@@ -1854,7 +1854,7 @@ const MemberTypeDialog = ({open, setOpen, setPatronOpen, setSupporterOpen}: {ope
                     >
                         <Users className="h-8 w-8 text-primary" />
                         <span className="font-bold">Register as a Supporter</span>
-                        <span className="text-xs text-muted-foreground">Join the official Highlanders family.</span>
+                        <span className="text-xs text-muted-foreground">Join the official Moneni Pirates family.</span>
                     </Button>
                 </div>
             </DialogContent>
@@ -1885,7 +1885,7 @@ const RegistrationTutorial = ({ open, setOpen, onStart }: { open: boolean, setOp
           {step === 1 && (
             <div className="text-center space-y-4">
               <HelpCircle className="h-12 w-12 mx-auto text-primary" />
-              <p>Welcome to the Mbabane Highlanders registration! This short tutorial will guide you through the process.</p>
+              <p>Welcome to the Moneni Pirates FC registration! This short tutorial will guide you through the process.</p>
             </div>
           )}
           {step === 2 && (
@@ -1950,7 +1950,7 @@ export default function Home() {
         <section className="relative h-[50vh] min-h-[350px] w-full flex items-center justify-center text-primary-foreground bg-gray-900">
           <Image
             src="/heroimage.jpg"
-            alt="Mbabane Highlanders team"
+            alt="Moneni Pirates team"
             layout="fill"
             objectFit="cover"
             objectPosition="center"
@@ -1960,7 +1960,7 @@ export default function Home() {
              <div className="flex flex-col items-center justify-center mb-4">
                 <Icons.logo width={160} height={160} />
                 <h1 className="text-4xl md:text-6xl font-headline font-bold tracking-tight text-primary mt-2">
-                  Mbabane Highlanders AM Football Club
+                  Moneni Pirates FC Football Club
                 </h1>
             </div>
             <p className="mt-4 text-lg md:text-xl max-w-2xl mx-auto text-white">
@@ -2015,7 +2015,7 @@ export default function Home() {
                     <div className="bg-black/30 backdrop-blur-md border border-primary/50 shadow-lg shadow-primary/20 hover:border-primary hover:shadow-primary/40 transition-all duration-300 rounded-2xl p-4 flex flex-col items-center text-center cursor-pointer">
                       <Users className="h-12 w-12 text-primary mb-3" />
                       <h3 className="font-headline text-xl text-primary mb-2">Supporters &amp; Fans</h3>
-                      <p className="text-white/80 flex-grow text-sm">Join the official Highlanders family. Register as a supporter to get exclusive updates, connect with other fans, and show your pride.</p>
+                      <p className="text-white/80 flex-grow text-sm">Join the official Moneni Pirates family. Register as a supporter to get exclusive updates, connect with other fans, and show your pride.</p>
                       <Button className="w-full mt-4" variant="outline" size="sm">
                         Register Now
                       </Button>
@@ -2144,6 +2144,7 @@ export default function Home() {
     </div>
   );
 }
+
 
 
 

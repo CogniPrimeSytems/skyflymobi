@@ -7,11 +7,11 @@ import { getFirestore } from "firebase/firestore";
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  "projectId": "mbabane-highlanders-am-fc",
+  "projectId": "moneni-pirates-fc",
   "appId": "1:414734556061:web:a49a68ca90047ee4eead74",
-  "storageBucket": "mbabane-highlanders-am-fc.firebasestorage.app",
+  "storageBucket": "moneni-pirates-fc.appspot.com",
   "apiKey": "AIzaSyBiQJVk3Bp9Hhp--HFKAWqU8rlSbqBD14U",
-  "authDomain": "mbabane-highlanders-am-fc.firebaseapp.com",
+  "authDomain": "moneni-pirates-fc.firebaseapp.com",
   "measurementId": "",
   "messagingSenderId": "414734556061"
 };

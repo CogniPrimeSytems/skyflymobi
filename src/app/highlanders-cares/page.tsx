@@ -1,4 +1,3 @@
-
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Heart, Users, GraduationCap, HandHelping } from "lucide-react";
@@ -22,16 +21,16 @@ const initiatives = [
     },
 ];
 
-export default function HighlandersCaresPage() {
+export default function PiratesCaresPage() {
   return (
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
       <div className="text-center mb-12">
         <h1 className="text-4xl md:text-5xl font-headline font-bold flex items-center justify-center gap-3">
           <Heart className="h-10 w-10 text-primary" />
-          Highlanders Cares
+          Pirates Cares
         </h1>
         <p className="mt-4 text-lg text-muted-foreground max-w-3xl mx-auto">
-          Our commitment to uplifting the communities that support us. Highlanders Cares is the heart of our social responsibility, driven by our MD Chief Ally Kgomongwe.
+          Our commitment to uplifting the communities that support us. Pirates Cares is the heart of our social responsibility, driven by our MD Chief Ally Kgomongwe.
         </p>
       </div>
 
@@ -43,7 +42,7 @@ export default function HighlandersCaresPage() {
                 </CardHeader>
                 <CardContent className="p-0 mt-4">
                     <p className="text-muted-foreground">
-                        The Highlanders Cares foundation, the official community arm of Mbabane Highlanders, is dedicated to leveraging the power of football to create positive and lasting social change. We believe in investing in the future of Eswatini by focusing on youth development, education, and community well-being.
+                        The Pirates Cares foundation, the official community arm of Moneni Pirates FC, is dedicated to leveraging the power of football to create positive and lasting social change. We believe in investing in the future of Eswatini by focusing on youth development, education, and community well-being.
                     </p>
                     <Button className="mt-6">Get Involved</Button>
                 </CardContent>

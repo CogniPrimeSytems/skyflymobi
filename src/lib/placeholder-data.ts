@@ -6,9 +6,9 @@ export const news = [
   {
     id: 1,
     slug: 'big-win-against-rivals',
-    title: 'Highlanders Secure a Big Win Against Rivals in Derby Thriller',
-    summary: 'A last-minute goal from Sipho Dlamini gave Mbabane Highlanders a dramatic 2-1 victory over their city rivals.',
-    content: 'The atmosphere was electric at Somhlolo National Stadium as the two giants of Eswatini football clashed. The Highlanders dominated possession early on, creating several chances but failing to convert. Against the run of play, the rivals struck first with a swift counter-attack in the 35th minute. The second half saw a relentless Highlanders attack, finally rewarded with an equalizer from a powerful header by Themba Mabuza in the 75th minute. Just as the match seemed destined for a draw, Sipho Dlamini latched onto a through ball and fired home a spectacular winner in stoppage time, sending the home fans into a frenzy.',
+    title: 'Pirates Secure a Big Win Against Rivals in Derby Thriller',
+    summary: 'A last-minute goal from Sipho Dlamini gave Moneni Pirates a dramatic 2-1 victory over their city rivals.',
+    content: 'The atmosphere was electric at Somhlolo National Stadium as the two giants of Eswatini football clashed. The Pirates dominated possession early on, creating several chances but failing to convert. Against the run of play, the rivals struck first with a swift counter-attack in the 35th minute. The second half saw a relentless Pirates attack, finally rewarded with an equalizer from a powerful header by Themba Mabuza in the 75th minute. Just as the match seemed destined for a draw, Sipho Dlamini latched onto a through ball and fired home a spectacular winner in stoppage time, sending the home fans into a frenzy.',
     imageUrl: 'https://placehold.co/800x600.png',
     imageHint: 'soccer celebration',
     date: '2024-05-18T18:00:00Z',
@@ -18,8 +18,8 @@ export const news = [
     id: 2,
     slug: 'new-striker-signing',
     title: 'Club Announces Signing of Star Striker Philani Mkhonto',
-    summary: 'Mbabane Highlanders have completed the signing of prolific striker Philani Mkhonto on a three-year deal from Nsingizini Hotspurs.',
-    content: 'The club is thrilled to announce the arrival of Philani Mkhonto. Known for his clinical finishing and aerial ability, Mkhonto was the league\'s top scorer last season with 20 goals. "I am excited to join this historic club and can\'t wait to play in front of the amazing fans at Somhlolo. Gwaza Nkunzi!" Mkhonto said at his unveiling at the Royal Ranch.',
+    summary: 'Moneni Pirates FC have completed the signing of prolific striker Philani Mkhonto on a three-year deal from Nsingizini Hotspurs.',
+    content: 'The club is thrilled to announce the arrival of Philani Mkhonto. Known for his clinical finishing and aerial ability, Mkhonto was the league\'s top scorer last season with 20 goals. "I am excited to join this historic club and can\'t wait to play in front of the amazing fans at Somhlolo. Up the Bucs!" Mkhonto said at his unveiling at the Royal Ranch.',
     imageUrl: 'https://placehold.co/800x600.png',
     imageHint: 'player signing',
     date: '2024-05-15T12:00:00Z',
@@ -29,7 +29,7 @@ export const news = [
     id: 3,
     slug: 'youth-academy-success',
     title: 'Youth Academy Shines in National Youth League',
-    summary: 'The U-19 team, the "Bull Pups", has won the National Youth League, showcasing the bright future of the club.',
+    summary: 'The U-19 team, the "Sea Robbers", has won the National Youth League, showcasing the bright future of the club.',
     content: 'Our U-19 squad has brought home the National Youth League trophy after a fantastic season, culminating in a 3-0 victory in the final match against Young Buffaloes Youth. This achievement is a testament to the hard work of the players, coaches, and staff at our Royal Ranch youth academy.',
     imageUrl: 'https://placehold.co/800x600.png',
     imageHint: 'youth team',
@@ -41,7 +41,7 @@ export const news = [
 export const matches = [
   {
     id: 1,
-    homeTeam: 'Mbabane Highlanders',
+    homeTeam: 'Moneni Pirates',
     awayTeam: 'Manzini Wanderers',
     score: '2-1',
     status: 'Full Time',
@@ -50,7 +50,7 @@ export const matches = [
   },
   {
     id: 2,
-    homeTeam: 'Mbabane Highlanders',
+    homeTeam: 'Moneni Pirates',
     awayTeam: 'Green Mamba',
     score: '1-1',
     status: 'Full Time',
@@ -59,7 +59,7 @@ export const matches = [
   },
   {
     id: 5,
-    homeTeam: 'Mbabane Highlanders',
+    homeTeam: 'Moneni Pirates',
     awayTeam: 'Mbabane Swallows',
     score: '1-0',
     status: 'Live',
@@ -68,7 +68,7 @@ export const matches = [
   },
   {
     id: 3,
-    homeTeam: 'Mbabane Highlanders',
+    homeTeam: 'Moneni Pirates',
     awayTeam: 'Royal Leopards',
     score: 'TBC',
     status: 'Upcoming',
@@ -78,7 +78,7 @@ export const matches = [
   {
     id: 4,
     homeTeam: 'Young Buffaloes',
-    awayTeam: 'Mbabane Highlanders',
+    awayTeam: 'Moneni Pirates',
     score: 'TBC',
     status: 'Upcoming',
     date: '2024-06-01T16:00:00Z',
@@ -94,7 +94,7 @@ export const players = [
         number: 10,
         imageUrl: 'https://placehold.co/400x400.png',
         imageHint: 'male athlete',
-        bio: 'A clinical finisher and team leader, Sipho has been with the club for 5 seasons and is a fan favorite, known for his clutch goals in important matches. He came up through the Highlanders youth ranks.',
+        bio: 'A clinical finisher and team leader, Sipho has been with the club for 5 seasons and is a fan favorite, known for his clutch goals in important matches. He came up through the Pirates youth ranks.',
         stats: { 'Appearances': 120, 'Goals': 45, 'Assists': 30 },
         form: ['W', 'W', 'D', 'W', 'L'],
         matchHistory: [
@@ -267,14 +267,14 @@ export const products = [
 export const socialPosts = [
     {
         id: 1,
-        content: 'Great result today! The team showed amazing spirit to get the win. Thanks to all the fans for your incredible support! #EzimnyamaNgenkani',
+        content: 'Great result today! The team showed amazing spirit to get the win. Thanks to all the fans for your incredible support! #UpTheBucs',
         timestamp: '2024-05-18T19:00:00Z',
         imageUrl: '/g.png',
         imageHint: 'fans celebrating'
     },
     {
         id: 2,
-        content: 'Final preparations ahead of the big derby this weekend. The squad is focused and ready to go! 🔥 #MbabaneHighlanders',
+        content: 'Final preparations ahead of the big derby this weekend. The squad is focused and ready to go! 🔥 #MoneniPirates',
         timestamp: '2024-05-17T14:30:00Z',
         imageUrl: '/g.png',
         imageHint: 'team training'
@@ -290,11 +290,11 @@ export const socialPosts = [
 
 export const clubHistory = {
   timeline: [
-    { year: 1952, event: "Club Founded", description: "Mbabane Highlanders Football Club was established by a group of passionate football lovers in the Msunduza township of Mbabane." },
+    { year: 1952, event: "Club Founded", description: "Moneni Pirates Football Club was established by a group of passionate football lovers in the Msunduza township of Mbabane." },
     { year: 1980, event: "First League Title", description: "The club wins its first-ever Premier League of Eswatini title, marking the beginning of a golden era under the leadership of local visionaries." },
     { year: 2000, event: "Swazi Bank Cup Victory", description: "A memorable victory in the Swazi Bank Cup final brings more silverware to the trophy cabinet, defeating rivals Mbabane Swallows in a tense final." },
     { year: 2009, event: "CAF Champions League Participation", description: "The club represents Eswatini in the CAF Champions League, competing against the best in Africa and gaining valuable continental experience." },
-    { year: 2022, event: "70th Anniversary", description: "Mbabane Highlanders celebrates 70 years of rich history, community, and footballing excellence with events throughout the year." },
+    { year: 2022, event: "70th Anniversary", description: "Moneni Pirates FC celebrates 70 years of rich history, community, and footballing excellence with events throughout the year." },
   ],
   legends: [
     { id: 101, name: "Thabo 'Cool' Nxumalo", period: "1980-1990", position: "Midfielder", achievement: "A midfield maestro who led the team to multiple league titles with his visionary play and impeccable passing range." },
@@ -310,13 +310,13 @@ export const liveMatchEvents = [
 ];
 
 export const liveChatMessages = [
-    { id: 1, user: { name: 'Fan123', avatar: 'https://placehold.co/100x100.png' }, message: 'Come on Highlanders! 🔥' },
-    { id: 2, user: { name: 'Supporter_Z', avatar: 'https://placehold.co/100x100.png' }, message: 'What a GOAL by Sipho! Ngenkani!' },
+    { id: 1, user: { name: 'Fan123', avatar: 'https://placehold.co/100x100.png' }, message: 'Come on Pirates! 🔥' },
+    { id: 2, user: { name: 'Supporter_Z', avatar: 'https://placehold.co/100x100.png' }, message: 'What a GOAL by Sipho! Up the Bucs!' },
     { id: 3, user: { name: 'Inkunzi', avatar: 'https://placehold.co/100x100.png' }, message: 'We are looking strong today.' },
 ];
 
 export const notifications = [
   { id: 1, icon: 'goal', message: "Goal! Sipho Dlamini scores against Mbabane Swallows.", time: "2 mins ago" },
   { id: 2, icon: 'ticket', message: "Tickets for the match against Royal Leopards are now on sale.", time: "1 hour ago" },
-  { id: 3, icon: 'news', message: "New article: 'Highlanders Secure a Big Win Against Rivals in Derby Thriller'", time: "5 hours ago" },
+  { id: 3, icon: 'news', message: "New article: 'Pirates Secure a Big Win Against Rivals in Derby Thriller'", time: "5 hours ago" },
 ]

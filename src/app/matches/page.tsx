@@ -3,7 +3,7 @@
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { matches as initialMatches, liveMatchEvents, liveChatMessages as initialLiveChatMessages } from "@/lib/placeholder-data";
+import { matches as initialMatches, liveMatchEvents } from "@/lib/placeholder-data";
 import { Calendar, Shield, MapPin, Clock, Goal, MessageSquare } from "lucide-react";
 import { Icons } from "@/components/icons";
 import { Button } from "@/components/ui/button";
@@ -33,7 +33,7 @@ const MatchItem = ({ match }: { match: (typeof initialMatches)[0] }) => {
           <div className="flex items-center gap-2 min-w-[100px] sm:min-w-[120px] justify-end flex-1 sm:flex-none">
               <span className="font-bold text-right hidden sm:inline">{match.homeTeam}</span>
               <span className="font-bold sm:hidden text-right">{match.homeTeam.substring(0,3).toUpperCase()}</span>
-              {match.homeTeam === 'Mbabane Highlanders' ? <Icons.logo className="h-8 w-8" /> : <Shield className="h-8 w-8 text-muted-foreground" />}
+              {match.homeTeam === 'Moneni Pirates' ? <Icons.logo className="h-8 w-8" /> : <Shield className="h-8 w-8 text-muted-foreground" />}
           </div>
           <div className="text-center">
               {match.status === 'Upcoming' ? (
@@ -43,7 +43,7 @@ const MatchItem = ({ match }: { match: (typeof initialMatches)[0] }) => {
               )}
           </div>
            <div className="flex items-center gap-2 min-w-[100px] sm:min-w-[120px] flex-1 sm:flex-none">
-              {match.awayTeam === 'Mbabane Highlanders' ? <Icons.logo className="h-8 w-8" /> : <Shield className="h-8 w-8 text-muted-foreground" />}
+              {match.awayTeam === 'Moneni Pirates' ? <Icons.logo className="h-8 w-8" /> : <Shield className="h-8 w-8 text-muted-foreground" />}
               <span className="font-bold hidden sm:inline">{match.awayTeam}</span>
               <span className="font-bold sm:hidden">{match.awayTeam.substring(0,3).toUpperCase()}</span>
           </div>
@@ -71,8 +71,6 @@ const MatchItem = ({ match }: { match: (typeof initialMatches)[0] }) => {
 const LiveMatchComponent = ({ match }: { match: (typeof initialMatches)[0] }) => {
     const [time, setTime] = useState(45); // Start at 45 mins for simulation
     const { user } = useAuth();
-    const [chatMessages, setChatMessages] = useState(initialLiveChatMessages);
-    const [newMessage, setNewMessage] = useState('');
     
     useEffect(() => {
         const timer = setInterval(() => {
@@ -81,22 +79,6 @@ const LiveMatchComponent = ({ match }: { match: (typeof initialMatches)[0] }) =>
         return () => clearInterval(timer);
     }, []);
 
-    const handleSendMessage = (e: FormEvent) => {
-        e.preventDefault();
-        if (!newMessage.trim() || !user) return;
-        
-        const message = {
-            id: chatMessages.length + 1,
-            user: {
-                name: user.displayName || 'Fan',
-                avatar: user.photoURL || 'https://placehold.co/100x100.png'
-            },
-            message: newMessage,
-        };
-
-        setChatMessages([...chatMessages, message]);
-        setNewMessage('');
-    };
 
     const YellowCardIcon = () => <div className="w-3 h-4 bg-yellow-400 border border-yellow-600 rounded-sm" />;
     const RedCardIcon = () => <div className="w-3 h-4 bg-red-500 border border-red-700 rounded-sm" />;
@@ -154,38 +136,7 @@ const LiveMatchComponent = ({ match }: { match: (typeof initialMatches)[0] }) =>
                         </ScrollArea>
                     </div>
                      <div>
-                        <h3 className="font-headline text-lg mb-4 flex items-center gap-2">
-                            <MessageSquare className="h-5 w-5"/>
-                            Live Fan Chat
-                        </h3>
-                         <Card className="h-72 flex flex-col">
-                           <ScrollArea className="flex-1 p-4">
-                            <div className="space-y-4">
-                                {chatMessages.map(msg => (
-                                    <div key={msg.id} className="flex gap-2 text-sm">
-                                        <Avatar className="h-6 w-6">
-                                            <AvatarImage src={msg.user.avatar} />
-                                            <AvatarFallback>{msg.user.name.charAt(0)}</AvatarFallback>
-                                        </Avatar>
-                                        <div>
-                                            <span className="font-bold">{msg.user.name}:</span>
-                                            <span className="text-muted-foreground ml-1">{msg.message}</span>
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-                           </ScrollArea>
-                           <div className="p-2 border-t">
-                               <form onSubmit={handleSendMessage}>
-                                    <Input 
-                                        placeholder="Join the chat..." 
-                                        value={newMessage}
-                                        onChange={(e) => setNewMessage(e.target.value)}
-                                        disabled={!user}
-                                    />
-                               </form>
-                           </div>
-                         </Card>
+                        
                      </div>
                 </div>
             </CardContent>
@@ -204,7 +155,7 @@ export default function MatchesPage() {
         <div className="text-center mb-12">
             <h1 className="text-4xl md:text-5xl font-headline font-bold">Match Center</h1>
             <p className="mt-4 text-lg text-muted-foreground">
-            Fixtures, results, and live updates. Everything you need to follow the Highlanders.
+            Fixtures, results, and live updates. Everything you need to follow the Pirates.
             </p>
         </div>
 

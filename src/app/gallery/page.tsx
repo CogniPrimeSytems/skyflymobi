@@ -28,7 +28,7 @@ export default function GalleryPage() {
           Gallery
         </h1>
         <p className="mt-4 text-lg text-muted-foreground">
-          A collection of moments from our journey, capturing the passion and pride of the Highlanders.
+          A collection of moments from our journey, capturing the passion and pride of the Pirates.
         </p>
       </div>
 

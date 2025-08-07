@@ -21,7 +21,7 @@ export default function PrivacyPolicyPage() {
             <div className="space-y-4">
               <h2 className="text-2xl font-headline font-semibold">Introduction</h2>
               <p className="text-muted-foreground">
-                Mbabane Highlanders AM FC ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website, use our mobile application, or engage with our services.
+                Moneni Pirates FC ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website, use our mobile application, or engage with our services.
               </p>
             </div>
 
