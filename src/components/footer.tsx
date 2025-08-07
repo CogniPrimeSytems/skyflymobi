@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import Link from 'next/link';
@@ -72,7 +73,7 @@ export function Footer() {
               <Icons.logo width={64} height={64} />
               <span className="font-headline text-xl font-bold">Moneni Pirates FC</span>
             </Link>
-            <p className="text-lg font-bold text-primary">Gwaza Nkuzi!</p>
+            <p className="text-lg font-bold text-primary">Once a Pirate Always a Pirate</p>
           </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           

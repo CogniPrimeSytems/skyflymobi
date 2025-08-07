@@ -1626,7 +1626,14 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
         if (!cardRef.current || !whatsappNumber) return;
 
         try {
-            const canvas = await html2canvas(cardRef.current, { useCORS: true, width: 450, height: 787, backgroundColor: 'transparent' });
+            const canvas = await html2canvas(cardRef.current, { 
+                useCORS: true, 
+                backgroundColor: 'transparent',
+                width: 450,
+                height: 787,
+                windowWidth: 450,
+                windowHeight: 787,
+            });
             const dataUrl = canvas.toDataURL('image/png');
 
             const welcomeMessage = "Welcome to Moneni Pirates FC! Here is your new digital card. You can view it anytime in your dashboard.";
@@ -1656,7 +1663,7 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
                            <span className="sr-only">Close</span>
                        </Button>
                     </DialogClose>
-                    <DialogHeader className="p-4">
+                    <DialogHeader>
                         <DialogTitle className="text-center mb-2">Registration Complete!</DialogTitle>
                         <DialogDescription className="text-center">Here is your digital supporter card.</DialogDescription>
                     </DialogHeader>
@@ -1664,16 +1671,16 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
                         <div ref={cardRef} className="w-full bg-transparent">
                            <div className="relative aspect-[450/787] w-full">
                                 <Image src="/clubcarda.png" alt="Moneni Pirates Club Card" layout="fill" objectFit="contain" className="h-full w-full" />
-                                <div className="absolute bottom-[23.5%] left-[8%] w-4/5 text-sm font-mono leading-tight" style={{color: '#c4a854'}}>
-                                    <div className="leading-tight">{(user?.displayName || 'CARD HOLDER').toUpperCase()}</div>
+                                <div className="absolute top-[69%] left-[9%] w-4/5 leading-tight" style={{color: '#c4a854'}}>
+                                    <div className="leading-tight h-12 flex flex-col justify-center">{(user?.displayName || 'CARD HOLDER').toUpperCase()}</div>
                                 </div>
-                                <div className="absolute bottom-[16%] left-[16%] text-xs tracking-[0.2em]" style={{color: '#c4a854'}}>
+                                <div className="absolute top-[82%] left-[17%] text-xs tracking-[0.2em]" style={{color: '#c4a854'}}>
                                     {cardNumber}
                                 </div>
                             </div>
                         </div>
                     </div>
-                     <div className="text-center mt-4 flex flex-col sm:flex-row justify-center gap-4 p-4">
+                     <div className="text-center mt-4 flex flex-col sm:flex-row justify-center gap-4">
                         <Button onClick={handleShare}>
                             <Share2 className="mr-2 h-4 w-4" /> Download Card
                         </Button>
@@ -1761,7 +1768,14 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
     const handleSendToWhatsApp = async () => {
          if (!cardRef.current || !whatsappNumber) return;
         try {
-            const canvas = await html2canvas(cardRef.current, { useCORS: true, width: 450, height: 787, backgroundColor: 'transparent' });
+            const canvas = await html2canvas(cardRef.current, { 
+                useCORS: true, 
+                backgroundColor: 'transparent',
+                width: 450,
+                height: 787,
+                windowWidth: 450,
+                windowHeight: 787,
+            });
             const welcomeMessage = "Welcome to Moneni Pirates FC! Here is your new digital card. You can view it anytime in your dashboard.";
             const dashboardUrl = window.location.origin + '/dashboard';
             const encodedMessage = encodeURIComponent(`${welcomeMessage}\n\n${dashboardUrl}`);
@@ -1787,7 +1801,7 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
                             <span className="sr-only">Close</span>
                         </Button>
                     </DialogClose>
-                    <DialogHeader className="p-4">
+                    <DialogHeader>
                         <DialogTitle className="text-center mb-2">Registration Complete!</DialogTitle>
                         <DialogDescription className="text-center">Thank you for your patronage. Here is your digital card.</DialogDescription>
                     </DialogHeader>
@@ -1795,16 +1809,16 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
                         <div ref={cardRef} className="w-full bg-transparent">
                            <div className="relative aspect-[450/787] w-full">
                                 <Image src="/clubcarda.png" alt="Patron Card Front" layout="fill" objectFit="contain" className="h-full w-full" />
-                                <div className="absolute bottom-[23.5%] left-[8%] w-4/5 text-sm font-mono leading-tight" style={{color: '#c4a854'}}>
-                                    <div className="leading-tight">{(user?.displayName || 'CARD HOLDER').toUpperCase()}</div>
+                                <div className="absolute top-[69%] left-[9%] w-4/5 leading-tight" style={{color: '#c4a854'}}>
+                                    <div className="leading-tight h-12 flex flex-col justify-center">{(user?.displayName || 'CARD HOLDER').toUpperCase()}</div>
                                 </div>
-                                <div className="absolute bottom-[16%] left-[16%] text-xs tracking-[0.2em]" style={{color: '#c4a854'}}>
+                                <div className="absolute top-[82%] left-[17%] text-xs tracking-[0.2em]" style={{color: '#c4a854'}}>
                                     {cardNumber}
                                 </div>
                             </div>
                         </div>
                     </div>
-                     <div className="text-center mt-4 flex flex-col sm:flex-row justify-center gap-4 p-4">
+                     <div className="text-center mt-4 flex flex-col sm:flex-row justify-center gap-4">
                         <Button onClick={handleShare}>
                             <Share2 className="mr-2 h-4 w-4" /> Download Card
                         </Button>
@@ -1911,8 +1925,8 @@ const RegistrationTutorial = ({ open, setOpen, onStart }: { open: boolean, setOp
           )}
           {step === 4 && (
              <div className="text-center space-y-4">
-               <div className="aspect-[85.6/53.98] w-full max-w-sm mx-auto">
-                    <Image src="/1.png" alt="Digital Card" width={342} height={215} className="rounded-xl shadow-xl"/>
+               <div className="aspect-[450/787] w-full max-w-sm mx-auto">
+                    <Image src="/clubcarda.png" alt="Digital Card" width={450} height={787} className="rounded-xl shadow-xl"/>
                </div>
               <p>Finally, you'll receive your digital membership card, which you can send to your WhatsApp!</p>
             </div>
@@ -1959,8 +1973,8 @@ export default function Home() {
           <div className="relative z-10 text-center p-4">
              <div className="flex flex-col items-center justify-center mb-4">
                 <Icons.logo width={160} height={160} />
-                <h1 className="text-4xl md:text-6xl font-headline font-bold tracking-tight text-primary mt-2">
-                  Moneni Pirates FC Football Club
+                <h1 className="text-4xl md:text-6xl font-headline font-bold tracking-tight text-primary-foreground mt-2">
+                  Moneni Pirates FC
                 </h1>
             </div>
             <p className="mt-4 text-lg md:text-xl max-w-2xl mx-auto text-white">
@@ -2144,6 +2158,7 @@ export default function Home() {
     </div>
   );
 }
+
 
 
 
