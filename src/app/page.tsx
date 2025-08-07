@@ -1346,7 +1346,7 @@ const PackageForm = ({setOpen, userType, setPaymentOpen, onBack}: {setOpen: (ope
                           <RadioGroupItem value="monthly" id="monthly" className="sr-only" />
                           <Label htmlFor="monthly" className="flex flex-col items-center justify-between rounded-md border-2 border-muted bg-popover p-4 hover:bg-accent [&:has([data-state=checked])]:border-primary [&:has([data-state=checked])]:bg-accent">
                               <h3 className="font-bold">Monthly</h3>
-                              <p className="text-sm">R100/pm</p>
+                              <p className="text-sm">E200</p>
                           </Label>
                       </FormItem>
                       </RadioGroup>
@@ -1641,7 +1641,7 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
 
     return (
         <Dialog open={open} onOpenChange={setOpen}>
-            <DialogContent className="max-w-md w-full bg-transparent border-none shadow-none p-0">
+            <DialogContent className="max-w-lg w-full bg-transparent border-none shadow-none p-0">
                 <div className="bg-card rounded-lg p-4 relative">
                     <DialogClose asChild>
                        <Button variant="ghost" size="icon" className="absolute right-2 top-2 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground z-10">
@@ -1658,10 +1658,10 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
                             <div className="relative aspect-[85.6/53.98] w-full">
                                 <div className="absolute inset-0">
                                     <Image src="/clubcarda.png" alt="Highlanders Club Card" layout="fill" objectFit="contain" className="h-full w-full rounded-xl" />
-                                    <div className="absolute bottom-[22%] left-[8%] w-3/5 text-white font-mono text-sm tracking-wide truncate">
+                                    <div className="absolute bottom-[22%] left-[8%] w-3/5 text-yellow-400 font-mono text-base">
                                         {(user?.displayName || 'CARD HOLDER').toUpperCase()}
                                     </div>
-                                    <div className="absolute bottom-[13%] left-[16%] text-white font-mono text-xs tracking-[0.18em]">
+                                    <div className="absolute bottom-[13%] left-[16%] text-yellow-400 font-mono text-sm tracking-[0.18em]">
                                         {cardNumber}
                                     </div>
                                 </div>
@@ -1767,7 +1767,7 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
 
     return (
         <Dialog open={open} onOpenChange={setOpen}>
-            <DialogContent className="max-w-md w-full bg-transparent border-none shadow-none p-0">
+            <DialogContent className="max-w-lg w-full bg-transparent border-none shadow-none p-0">
                  <div className="bg-card rounded-lg p-4 relative">
                     <DialogClose asChild>
                         <Button variant="ghost" size="icon" className="absolute right-2 top-2 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground z-10">
@@ -1784,10 +1784,10 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
                              <div className="relative aspect-[85.6/53.98] w-full">
                                 <div className="absolute inset-0">
                                     <Image src="/clubcarda.png" alt="Patron Card Front" layout="fill" objectFit="contain" className="h-full w-full rounded-xl" />
-                                     <div className="absolute bottom-[22%] left-[8%] w-3/5 text-white font-mono text-sm tracking-wide truncate">
+                                     <div className="absolute bottom-[22%] left-[8%] w-3/5 text-yellow-400 font-mono text-base">
                                         {(user?.displayName || 'CARD HOLDER').toUpperCase()}
                                     </div>
-                                    <div className="absolute bottom-[13%] left-[16%] text-white font-mono text-xs tracking-[0.18em]">
+                                    <div className="absolute bottom-[13%] left-[16%] text-yellow-400 font-mono text-sm tracking-[0.18em]">
                                         {cardNumber}
                                     </div>
                                 </div>
