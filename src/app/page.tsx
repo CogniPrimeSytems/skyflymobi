@@ -1663,10 +1663,10 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
                                 >
                                     <div className="absolute inset-0">
                                         <Image src="/clubcarda.png" alt="Supporter Card Front" layout="fill" objectFit="contain" className="h-full w-full rounded-xl" />
-                                        <div className="absolute bottom-[23%] left-[7%] text-white font-mono text-lg tracking-wider">
+                                        <div className="absolute bottom-[22%] left-[8%] text-white font-mono text-base tracking-wide">
                                             {(user?.displayName || 'CARD HOLDER').toUpperCase()}
                                         </div>
-                                        <div className="absolute bottom-[13%] left-[16%] text-white font-mono text-sm tracking-widest">
+                                        <div className="absolute bottom-[13%] left-[16%] text-white font-mono text-xs tracking-[0.18em]">
                                             {cardNumber}
                                         </div>
                                     </div>
@@ -1799,10 +1799,10 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
                                 >
                                     <div className="absolute inset-0">
                                         <Image src="/clubcarda.png" alt="Patron Card Front" layout="fill" objectFit="contain" className="h-full w-full rounded-xl" />
-                                        <div className="absolute bottom-[23%] left-[7%] text-white font-mono text-lg tracking-wider">
+                                         <div className="absolute bottom-[22%] left-[8%] text-white font-mono text-base tracking-wide">
                                             {(user?.displayName || 'CARD HOLDER').toUpperCase()}
                                         </div>
-                                        <div className="absolute bottom-[13%] left-[16%] text-white font-mono text-sm tracking-widest">
+                                        <div className="absolute bottom-[13%] left-[16%] text-white font-mono text-xs tracking-[0.18em]">
                                             {cardNumber}
                                         </div>
                                     </div>
