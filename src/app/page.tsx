@@ -1651,7 +1651,7 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
                                     className={cn("relative h-full w-full rounded-xl shadow-xl transition-all duration-500 [transform-style:preserve-3d]", isFlipped && "[transform:rotateY(180deg)]")}
                                 >
                                     <div className="absolute inset-0">
-                                        <Image src="/4.png" alt="Supporter Card Front" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
+                                        <Image src="/clubcarda.png" alt="Supporter Card Front" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
                                         <div className="absolute bottom-4 right-4 text-primary text-right">
                                                 <p className="font-bold text-lg">{(user?.displayName || 'CARD HOLDER').toUpperCase()}</p>
                                             </div>
@@ -1702,7 +1702,7 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
             const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/png'));
             if (!blob) throw new Error("Could not create blob");
 
-            const file = new File([blob], "highlanders-patron-card.png", { type: "image/png" });
+            const file = new File([blob], "highlanders-card.png", { type: "image/png" });
             
             if (navigator.share && navigator.canShare && await navigator.canShare({ files: [file] })) {
                 await navigator.share({
@@ -1714,7 +1714,7 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
                  const url = URL.createObjectURL(blob);
                 const link = document.createElement('a');
                 link.href = url;
-                link.download = 'highlanders-patron-card.png';
+                link.download = 'highlanders-card.png';
                 link.click();
                 URL.revokeObjectURL(url);
                 toast({
@@ -1772,7 +1772,7 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
                                     className={cn("relative h-full w-full rounded-xl shadow-xl transition-all duration-500 [transform-style:preserve-3d]", isFlipped && "[transform:rotateY(180deg)]")}
                                 >
                                     <div className="absolute inset-0">
-                                        <Image src="/4.png" alt="Patron Card Front" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
+                                        <Image src="/clubcarda.png" alt="Patron Card Front" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
                                          <div className="absolute bottom-4 right-4 text-primary text-right">
                                                 <p className="font-bold text-lg">{(user?.displayName || 'CARD HOLDER').toUpperCase()}</p>
                                             </div>
