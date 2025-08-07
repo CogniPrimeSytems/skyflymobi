@@ -1584,10 +1584,10 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
             const canvas = await html2canvas(cardRef.current, { 
                 useCORS: true, 
                 backgroundColor: null,
-                width: 600,
-                height: 1050,
-                windowWidth: 600,
-                windowHeight: 1050
+                width: 450,
+                height: 787,
+                windowWidth: 450,
+                windowHeight: 787,
             });
             const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/png'));
             if (!blob) throw new Error("Could not create blob");
@@ -1626,7 +1626,7 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
         if (!cardRef.current || !whatsappNumber) return;
 
         try {
-            const canvas = await html2canvas(cardRef.current, { useCORS: true });
+            const canvas = await html2canvas(cardRef.current, { useCORS: true, width: 450, height: 787 });
             const dataUrl = canvas.toDataURL('image/png');
 
             const welcomeMessage = "Welcome to Mbabane Highlanders! Here is your new digital card. You can view it anytime in your dashboard.";
@@ -1648,7 +1648,7 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
 
     return (
         <Dialog open={open} onOpenChange={setOpen}>
-            <DialogContent className="max-w-2xl w-full bg-transparent border-none shadow-none p-0">
+            <DialogContent className="max-w-md w-full bg-transparent border-none shadow-none p-0">
                 <div className="bg-card rounded-lg p-4 relative">
                     <DialogClose asChild>
                        <Button variant="ghost" size="icon" className="absolute right-2 top-2 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground z-10">
@@ -1662,8 +1662,8 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
                     </DialogHeader>
                      <div className="my-4">
                         <div ref={cardRef} className="w-full">
-                           <div className="relative aspect-[600/1050] w-full">
-                                <Image src="/clubcarda.png" alt="Highlanders Club Card" layout="fill" objectFit="contain" className="h-full w-full rounded-xl" />
+                           <div className="relative aspect-[450/787] w-full">
+                                <Image src="/clubcarda.png" alt="Highlanders Club Card" layout="fill" objectFit="contain" className="h-full w-full" />
                                 <div className="absolute bottom-[23.5%] left-[8%] w-3/5 text-sm font-mono truncate" style={{color: '#c4a854'}}>
                                     {(user?.displayName || 'CARD HOLDER').toUpperCase()}
                                 </div>
@@ -1720,10 +1720,10 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
             const canvas = await html2canvas(cardRef.current, { 
                 useCORS: true, 
                 backgroundColor: null,
-                width: 600,
-                height: 1050,
-                windowWidth: 600,
-                windowHeight: 1050
+                width: 450,
+                height: 787,
+                windowWidth: 450,
+                windowHeight: 787,
             });
             const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/png'));
             if (!blob) throw new Error("Could not create blob");
@@ -1761,7 +1761,7 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
     const handleSendToWhatsApp = async () => {
          if (!cardRef.current || !whatsappNumber) return;
         try {
-            const canvas = await html2canvas(cardRef.current, { useCORS: true });
+            const canvas = await html2canvas(cardRef.current, { useCORS: true, width: 450, height: 787 });
             const welcomeMessage = "Welcome to Mbabane Highlanders! Here is your new digital card. You can view it anytime in your dashboard.";
             const dashboardUrl = window.location.origin + '/dashboard';
             const encodedMessage = encodeURIComponent(`${welcomeMessage}\n\n${dashboardUrl}`);
@@ -1779,7 +1779,7 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
 
     return (
         <Dialog open={open} onOpenChange={setOpen}>
-            <DialogContent className="max-w-2xl w-full bg-transparent border-none shadow-none p-0">
+            <DialogContent className="max-w-md w-full bg-transparent border-none shadow-none p-0">
                  <div className="bg-card rounded-lg p-4 relative">
                     <DialogClose asChild>
                         <Button variant="ghost" size="icon" className="absolute right-2 top-2 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground z-10">
@@ -1793,8 +1793,8 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
                     </DialogHeader>
                     <div className="my-4">
                         <div ref={cardRef} className="w-full">
-                           <div className="relative aspect-[600/1050] w-full">
-                                <Image src="/clubcarda.png" alt="Patron Card Front" layout="fill" objectFit="contain" className="h-full w-full rounded-xl" />
+                           <div className="relative aspect-[450/787] w-full">
+                                <Image src="/clubcarda.png" alt="Patron Card Front" layout="fill" objectFit="contain" className="h-full w-full" />
                                 <div className="absolute bottom-[23.5%] left-[8%] w-3/5 text-sm font-mono truncate" style={{color: '#c4a854'}}>
                                     {(user?.displayName || 'CARD HOLDER').toUpperCase()}
                                 </div>
@@ -2144,5 +2144,6 @@ export default function Home() {
     </div>
   );
 }
+
 
 
