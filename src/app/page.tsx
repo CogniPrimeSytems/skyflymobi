@@ -1583,7 +1583,7 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
         try {
             const canvas = await html2canvas(cardRef.current, { 
                 useCORS: true, 
-                backgroundColor: null,
+                backgroundColor: 'transparent',
                 width: 450,
                 height: 787,
                 windowWidth: 450,
@@ -1626,7 +1626,7 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
         if (!cardRef.current || !whatsappNumber) return;
 
         try {
-            const canvas = await html2canvas(cardRef.current, { useCORS: true, width: 450, height: 787 });
+            const canvas = await html2canvas(cardRef.current, { useCORS: true, width: 450, height: 787, backgroundColor: 'transparent' });
             const dataUrl = canvas.toDataURL('image/png');
 
             const welcomeMessage = "Welcome to Mbabane Highlanders! Here is your new digital card. You can view it anytime in your dashboard.";
@@ -1649,23 +1649,23 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
     return (
         <Dialog open={open} onOpenChange={setOpen}>
             <DialogContent className="max-w-md w-full bg-transparent border-none shadow-none p-0">
-                <div className="bg-card rounded-lg p-4 relative">
+                <div className="bg-card/0 rounded-lg relative">
                     <DialogClose asChild>
                        <Button variant="ghost" size="icon" className="absolute right-2 top-2 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground z-10">
                            <X className="h-4 w-4" />
                            <span className="sr-only">Close</span>
                        </Button>
                     </DialogClose>
-                    <DialogHeader>
+                    <DialogHeader className="p-4">
                         <DialogTitle className="text-center mb-2">Registration Complete!</DialogTitle>
                         <DialogDescription className="text-center">Here is your digital supporter card.</DialogDescription>
                     </DialogHeader>
-                     <div className="my-4">
-                        <div ref={cardRef} className="w-full">
+                     <div className="mt-4">
+                        <div ref={cardRef} className="w-full bg-transparent">
                            <div className="relative aspect-[450/787] w-full">
                                 <Image src="/clubcarda.png" alt="Highlanders Club Card" layout="fill" objectFit="contain" className="h-full w-full" />
-                                <div className="absolute bottom-[23.5%] left-[8%] w-3/5 text-sm font-mono" style={{color: '#c4a854'}}>
-                                    {(user?.displayName || 'CARD HOLDER').toUpperCase()}
+                                <div className="absolute bottom-[23.5%] left-[8%] w-4/5 text-sm font-mono" style={{color: '#c4a854'}}>
+                                    <div className="leading-tight">{(user?.displayName || 'CARD HOLDER').toUpperCase()}</div>
                                 </div>
                                 <div className="absolute bottom-[16%] left-[16%] text-xs tracking-[0.2em]" style={{color: '#c4a854'}}>
                                     {cardNumber}
@@ -1673,7 +1673,7 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
                             </div>
                         </div>
                     </div>
-                     <div className="text-center mt-4 flex flex-col sm:flex-row justify-center gap-4">
+                     <div className="text-center mt-4 flex flex-col sm:flex-row justify-center gap-4 p-4">
                         <Button onClick={handleShare}>
                             <Share2 className="mr-2 h-4 w-4" /> Download Card
                         </Button>
@@ -1719,7 +1719,7 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
         try {
             const canvas = await html2canvas(cardRef.current, { 
                 useCORS: true, 
-                backgroundColor: null,
+                backgroundColor: 'transparent',
                 width: 450,
                 height: 787,
                 windowWidth: 450,
@@ -1761,7 +1761,7 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
     const handleSendToWhatsApp = async () => {
          if (!cardRef.current || !whatsappNumber) return;
         try {
-            const canvas = await html2canvas(cardRef.current, { useCORS: true, width: 450, height: 787 });
+            const canvas = await html2canvas(cardRef.current, { useCORS: true, width: 450, height: 787, backgroundColor: 'transparent' });
             const welcomeMessage = "Welcome to Mbabane Highlanders! Here is your new digital card. You can view it anytime in your dashboard.";
             const dashboardUrl = window.location.origin + '/dashboard';
             const encodedMessage = encodeURIComponent(`${welcomeMessage}\n\n${dashboardUrl}`);
@@ -1780,23 +1780,23 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
     return (
         <Dialog open={open} onOpenChange={setOpen}>
             <DialogContent className="max-w-md w-full bg-transparent border-none shadow-none p-0">
-                 <div className="bg-card rounded-lg p-4 relative">
+                 <div className="bg-card/0 rounded-lg relative">
                     <DialogClose asChild>
                         <Button variant="ghost" size="icon" className="absolute right-2 top-2 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground z-10">
                             <X className="h-4 w-4" />
                             <span className="sr-only">Close</span>
                         </Button>
                     </DialogClose>
-                    <DialogHeader>
+                    <DialogHeader className="p-4">
                         <DialogTitle className="text-center mb-2">Registration Complete!</DialogTitle>
                         <DialogDescription className="text-center">Thank you for your patronage. Here is your digital card.</DialogDescription>
                     </DialogHeader>
-                    <div className="my-4">
-                        <div ref={cardRef} className="w-full">
+                    <div className="mt-4">
+                        <div ref={cardRef} className="w-full bg-transparent">
                            <div className="relative aspect-[450/787] w-full">
                                 <Image src="/clubcarda.png" alt="Patron Card Front" layout="fill" objectFit="contain" className="h-full w-full" />
-                                <div className="absolute bottom-[23.5%] left-[8%] w-3/5 text-sm font-mono" style={{color: '#c4a854'}}>
-                                    {(user?.displayName || 'CARD HOLDER').toUpperCase()}
+                                <div className="absolute bottom-[23.5%] left-[8%] w-4/5 text-sm font-mono" style={{color: '#c4a854'}}>
+                                    <div className="leading-tight">{(user?.displayName || 'CARD HOLDER').toUpperCase()}</div>
                                 </div>
                                 <div className="absolute bottom-[16%] left-[16%] text-xs tracking-[0.2em]" style={{color: '#c4a854'}}>
                                     {cardNumber}
@@ -1804,7 +1804,7 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
                             </div>
                         </div>
                     </div>
-                     <div className="text-center mt-4 flex flex-col sm:flex-row justify-center gap-4">
+                     <div className="text-center mt-4 flex flex-col sm:flex-row justify-center gap-4 p-4">
                         <Button onClick={handleShare}>
                             <Share2 className="mr-2 h-4 w-4" /> Download Card
                         </Button>
@@ -2144,6 +2144,7 @@ export default function Home() {
     </div>
   );
 }
+
 
 
 
