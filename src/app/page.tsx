@@ -2004,7 +2004,7 @@ export default function Home() {
                     <DialogTrigger asChild>
                        <div className="bg-black/30 backdrop-blur-md border border-primary/50 shadow-lg shadow-primary/20 hover:border-primary hover:shadow-primary/40 transition-all duration-300 rounded-2xl p-4 flex flex-col items-center text-center cursor-pointer">
                           <Shield className="h-12 w-12 text-primary mb-3" />
-                          <h3 className="font-headline text-xl text-primary mb-2">Patrons</h3>
+                          <h3 className="font-headline text-xl text-white mb-2">Patrons</h3>
                           <p className="text-white/80 flex-grow text-sm">Become a patron of the club and enjoy exclusive benefits and recognition for your support.</p>
                           <Button className="w-full mt-4" variant="outline" size="sm">
                             Register as Patron
@@ -2027,7 +2027,7 @@ export default function Home() {
                     <DialogTrigger asChild>
                       <div className="bg-black/30 backdrop-blur-md border border-primary/50 shadow-lg shadow-primary/20 hover:border-primary hover:shadow-primary/40 transition-all duration-300 rounded-2xl p-4 flex flex-col items-center text-center cursor-pointer">
                         <Users className="h-12 w-12 text-primary mb-3" />
-                        <h3 className="font-headline text-xl text-primary mb-2">Supporters &amp; Fans</h3>
+                        <h3 className="font-headline text-xl text-white mb-2">Supporters &amp; Fans</h3>
                         <p className="text-white/80 flex-grow text-sm">Join the official Moneni Pirates family. Register as a supporter to get exclusive updates, connect with other fans, and show your pride.</p>
                         <Button className="w-full mt-4" variant="outline" size="sm">
                           Register Now
