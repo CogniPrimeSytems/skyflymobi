@@ -1656,9 +1656,9 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
     return (
         <Dialog open={open} onOpenChange={setOpen}>
             <DialogContent className="max-w-md w-full bg-transparent border-none shadow-none p-0">
-                <div className="rounded-lg relative">
+                <div className="relative">
                     <DialogClose asChild>
-                       <Button variant="ghost" size="icon" className="absolute right-2 top-2 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground z-10">
+                       <Button variant="ghost" size="icon" className="absolute right-2 top-2 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground z-10 text-white">
                            <X className="h-4 w-4" />
                            <span className="sr-only">Close</span>
                        </Button>
@@ -1670,7 +1670,7 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
                      <div className="mt-4">
                         <div ref={cardRef} className="w-full bg-transparent">
                            <div className="relative aspect-[450/787] w-full">
-                                <Image src="/clubcarda.png" alt="Moneni Pirates Club Card" layout="fill" objectFit="contain" className="h-full w-full" />
+                                <Image src="/plaincard.png" alt="Moneni Pirates Club Card" layout="fill" objectFit="contain" className="h-full w-full" />
                                 <div className="absolute bottom-[23%] right-[8%] w-3/5 text-right">
                                     <div className="leading-tight text-black font-semibold">{(user?.displayName || 'CARD HOLDER').toUpperCase()}</div>
                                 </div>
@@ -1689,7 +1689,6 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
                                 <Send className="mr-2 h-4 w-4" /> Send to WhatsApp
                            </Button>
                         )}
-                        <Button onClick={() => setOpen(false)} variant="secondary">Close</Button>
                     </div>
                 </div>
             </DialogContent>
@@ -1794,9 +1793,9 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
     return (
         <Dialog open={open} onOpenChange={setOpen}>
             <DialogContent className="max-w-md w-full bg-transparent border-none shadow-none p-0">
-                 <div className="rounded-lg relative">
+                 <div className="relative">
                     <DialogClose asChild>
-                        <Button variant="ghost" size="icon" className="absolute right-2 top-2 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground z-10">
+                        <Button variant="ghost" size="icon" className="absolute right-2 top-2 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground z-10 text-white">
                             <X className="h-4 w-4" />
                             <span className="sr-only">Close</span>
                         </Button>
@@ -1808,7 +1807,7 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
                     <div className="mt-4">
                         <div ref={cardRef} className="w-full bg-transparent">
                            <div className="relative aspect-[450/787] w-full">
-                                <Image src="/clubcarda.png" alt="Patron Card Front" layout="fill" objectFit="contain" className="h-full w-full" />
+                                <Image src="/plaincard.png" alt="Patron Card Front" layout="fill" objectFit="contain" className="h-full w-full" />
                                 <div className="absolute bottom-[23%] right-[8%] w-3/5 text-right">
                                     <div className="leading-tight text-black font-semibold">{(user?.displayName || 'CARD HOLDER').toUpperCase()}</div>
                                 </div>
@@ -1827,7 +1826,6 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
                                 <Send className="mr-2 h-4 w-4" /> Send to WhatsApp
                            </Button>
                         )}
-                        <Button onClick={() => setOpen(false)} variant="secondary">Close</Button>
                      </div>
                 </div>
             </DialogContent>
