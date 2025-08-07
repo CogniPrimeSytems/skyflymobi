@@ -1663,7 +1663,7 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
                            <span className="sr-only">Close</span>
                        </Button>
                     </DialogClose>
-                    <DialogHeader>
+                    <DialogHeader className="pt-8">
                         <DialogTitle className="text-center mb-2">Registration Complete!</DialogTitle>
                         <DialogDescription className="text-center">Here is your digital supporter card.</DialogDescription>
                     </DialogHeader>
@@ -1671,7 +1671,7 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
                         <div ref={cardRef} className="w-full bg-transparent">
                            <div className="relative aspect-[450/787] w-full">
                                 <Image src="/clubcarda.png" alt="Moneni Pirates Club Card" layout="fill" objectFit="contain" className="h-full w-full" />
-                                <div className="absolute top-[69%] left-[9%] w-4/5 leading-tight h-12 flex flex-col justify-center">
+                                <div className="absolute top-[69%] left-[9%] w-4/5 h-12 flex flex-col justify-center">
                                     <div className="leading-tight" style={{color: '#c4a854'}}>{(user?.displayName || 'CARD HOLDER').toUpperCase()}</div>
                                 </div>
                                 <div className="absolute top-[82%] left-[17%] text-xs tracking-[0.2em]" style={{color: '#c4a854'}}>
@@ -1801,7 +1801,7 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
                             <span className="sr-only">Close</span>
                         </Button>
                     </DialogClose>
-                    <DialogHeader>
+                    <DialogHeader className="pt-8">
                         <DialogTitle className="text-center mb-2">Registration Complete!</DialogTitle>
                         <DialogDescription className="text-center">Thank you for your patronage. Here is your digital card.</DialogDescription>
                     </DialogHeader>
@@ -1809,7 +1809,7 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
                         <div ref={cardRef} className="w-full bg-transparent">
                            <div className="relative aspect-[450/787] w-full">
                                 <Image src="/clubcarda.png" alt="Patron Card Front" layout="fill" objectFit="contain" className="h-full w-full" />
-                                <div className="absolute top-[69%] left-[9%] w-4/5 leading-tight h-12 flex flex-col justify-center">
+                                <div className="absolute top-[69%] left-[9%] w-4/5 h-12 flex flex-col justify-center">
                                     <div className="leading-tight" style={{color: '#c4a854'}}>{(user?.displayName || 'CARD HOLDER').toUpperCase()}</div>
                                 </div>
                                 <div className="absolute top-[82%] left-[17%] text-xs tracking-[0.2em]" style={{color: '#c4a854'}}>
@@ -1963,7 +1963,7 @@ export default function Home() {
         {/* Hero Section */}
         <section className="relative h-[50vh] min-h-[350px] w-full flex items-center justify-center text-primary-foreground bg-gray-900">
           <Image
-            src="/hero2.jpg"
+            src="/hero.jpg"
             alt="Moneni Pirates team"
             layout="fill"
             objectFit="cover"
@@ -1992,7 +1992,7 @@ export default function Home() {
           {/* Registrations Section */}
            <section 
               className="py-8 md:py-12 bg-center bg-cover bg-no-repeat rounded-xl my-8" 
-              style={{backgroundImage: "url('/backw.jpg')"}}
+              style={{backgroundImage: "url('/cardb.jpg')"}}
             >
             <h2 className="text-3xl md:text-4xl font-headline font-bold text-center mb-8 text-white">
               {t('registrations')}
@@ -2142,12 +2142,3 @@ export default function Home() {
     </div>
   );
 }
-
-
-
-
-
-
-
-
-
