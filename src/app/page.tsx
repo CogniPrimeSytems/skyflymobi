@@ -1657,12 +1657,6 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
         <Dialog open={open} onOpenChange={setOpen}>
             <DialogContent className="max-w-md w-full bg-transparent border-none shadow-none p-0">
                 <div className="relative">
-                    <DialogClose asChild>
-                       <Button variant="ghost" size="icon" className="absolute right-2 top-2 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground z-10 text-white">
-                           <X className="h-4 w-4" />
-                           <span className="sr-only">Close</span>
-                       </Button>
-                    </DialogClose>
                     <DialogHeader className="pt-8">
                         <DialogTitle className="text-center mb-2 text-white">Registration Complete!</DialogTitle>
                         <DialogDescription className="text-center text-white/80">Here is your digital supporter card.</DialogDescription>
@@ -1794,12 +1788,6 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
         <Dialog open={open} onOpenChange={setOpen}>
             <DialogContent className="max-w-md w-full bg-transparent border-none shadow-none p-0">
                  <div className="relative">
-                    <DialogClose asChild>
-                        <Button variant="ghost" size="icon" className="absolute right-2 top-2 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground z-10 text-white">
-                            <X className="h-4 w-4" />
-                            <span className="sr-only">Close</span>
-                        </Button>
-                    </DialogClose>
                     <DialogHeader className="pt-8">
                         <DialogTitle className="text-center mb-2 text-white">Registration Complete!</DialogTitle>
                         <DialogDescription className="text-center text-white/80">Thank you for your patronage. Here is your digital card.</DialogDescription>
@@ -1971,7 +1959,7 @@ export default function Home() {
           <div className="relative z-10 text-center p-4">
              <div className="flex flex-col items-center justify-center mb-4">
                 <Icons.logo width={160} height={160} />
-                <h1 className="text-4xl md:text-6xl font-headline font-bold tracking-tight text-primary-foreground mt-2">
+                <h1 className="text-4xl md:text-6xl font-headline font-bold tracking-tight text-white mt-2">
                   Moneni Pirates FC
                 </h1>
             </div>
@@ -1991,7 +1979,7 @@ export default function Home() {
            <section 
               className="relative py-8 md:py-12 bg-center bg-cover bg-no-repeat rounded-xl my-8" 
             >
-            <Image src="/cardb.jpg" layout="fill" objectFit="cover" className="absolute inset-0 -z-10 rounded-xl"/>
+            <Image src="/cardb.jpg" alt="Moneni Pirates fans in stadium" layout="fill" objectFit="cover" className="absolute inset-0 -z-10 rounded-xl"/>
             <div className="absolute inset-0 bg-black/50 rounded-xl"></div>
             <div className="relative">
               <h2 className="text-3xl md:text-4xl font-headline font-bold text-center mb-8 text-white">
