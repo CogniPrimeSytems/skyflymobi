@@ -2,12 +2,16 @@
 import Image from "next/image";
 import { cn } from "@/lib/utils";
 
+type IconProps = Omit<React.ComponentProps<typeof Image>, 'src' | 'alt'> & {
+  width?: number;
+  height?: number;
+};
+
+
 export const Icons = {
-  logo: (props: Omit<React.ComponentProps<typeof Image>, 'src' | 'alt'>) => {
-    // The wrapper div is necessary for layout="fill" to work correctly.
-    // It creates a positioned container for the Image component.
+  logo: ({ width = 48, height = 48, ...props }: IconProps) => {
     return (
-      <div {...props} className={cn("relative", props.className)}>
+      <div {...props} style={{ width, height }} className={cn("relative", props.className)}>
         <Image 
           src="/highnewlogo.png" 
           alt="Mbabane Highlanders Logo" 

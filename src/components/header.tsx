@@ -249,7 +249,7 @@ export function Header() {
                       <SheetTitle className="sr-only">{t('menu')}</SheetTitle>
                       <div className="flex items-center justify-between">
                         <Link href="/" onClick={() => setMobileMenuOpen(false)}>
-                          <Icons.logo className="h-8 w-8" />
+                          <Icons.logo width={32} height={32} />
                         </Link>
                         <Button variant="ghost" size="icon" onClick={() => setMobileMenuOpen(false)}>
                           <X className="h-6 w-6" />
@@ -324,7 +324,7 @@ export function Header() {
                 </Sheet>
             </div>
             <Link href="/" className="flex items-center gap-2 mr-6">
-              <Icons.logo className="h-12 w-12" />
+              <Icons.logo width={48} height={48} />
             </Link>
 
           <NavigationMenu className="hidden md:flex justify-center flex-1">

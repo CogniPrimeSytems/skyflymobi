@@ -1584,10 +1584,10 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
             const canvas = await html2canvas(cardRef.current, { 
                 useCORS: true, 
                 backgroundColor: null,
-                width: 806,
-                height: 1448,
-                windowWidth: 806,
-                windowHeight: 1448
+                width: 1050,
+                height: 600,
+                windowWidth: 1050,
+                windowHeight: 600
             });
             const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/png'));
             if (!blob) throw new Error("Could not create blob");
@@ -1662,15 +1662,13 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
                     </DialogHeader>
                      <div className="my-4">
                         <div ref={cardRef} className="w-full">
-                            <div className="relative aspect-[806/1448] w-full">
-                                <div className="absolute inset-0">
-                                    <Image src="/clubcarda.png" alt="Highlanders Club Card" layout="fill" objectFit="contain" className="h-full w-full rounded-xl" />
-                                    <div className="absolute bottom-[22%] left-[8%] w-3/5 text-[#c4a854] font-mono text-sm truncate">
-                                        {(user?.displayName || 'CARD HOLDER').toUpperCase()}
-                                    </div>
-                                    <div className="absolute bottom-[13%] left-[16%] text-[#c4a854] font-mono text-xs tracking-[0.18em]">
-                                        {cardNumber}
-                                    </div>
+                           <div className="relative aspect-[1050/600] w-full">
+                                <Image src="/clubcarda.png" alt="Highlanders Club Card" layout="fill" objectFit="contain" className="h-full w-full rounded-xl" />
+                                <div className="absolute bottom-[38%] left-[8%] w-3/5 text-sm font-mono truncate" style={{color: '#c4a854'}}>
+                                    {(user?.displayName || 'CARD HOLDER').toUpperCase()}
+                                </div>
+                                <div className="absolute bottom-[23%] left-[16%] text-xs tracking-widest" style={{color: '#c4a854'}}>
+                                    {cardNumber}
                                 </div>
                             </div>
                         </div>
@@ -1722,10 +1720,10 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
             const canvas = await html2canvas(cardRef.current, { 
                 useCORS: true, 
                 backgroundColor: null,
-                width: 806,
-                height: 1448,
-                windowWidth: 806,
-                windowHeight: 1448
+                width: 1050,
+                height: 600,
+                windowWidth: 1050,
+                windowHeight: 600
             });
             const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/png'));
             if (!blob) throw new Error("Could not create blob");
@@ -1795,15 +1793,13 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
                     </DialogHeader>
                     <div className="my-4">
                         <div ref={cardRef} className="w-full">
-                             <div className="relative aspect-[806/1448] w-full">
-                                <div className="absolute inset-0">
-                                    <Image src="/clubcarda.png" alt="Patron Card Front" layout="fill" objectFit="contain" className="h-full w-full rounded-xl" />
-                                     <div className="absolute bottom-[22%] left-[8%] w-3/5 text-[#c4a854] font-mono text-sm truncate">
-                                        {(user?.displayName || 'CARD HOLDER').toUpperCase()}
-                                    </div>
-                                    <div className="absolute bottom-[13%] left-[16%] text-[#c4a854] font-mono text-xs tracking-[0.18em]">
-                                        {cardNumber}
-                                    </div>
+                           <div className="relative aspect-[1050/600] w-full">
+                                <Image src="/clubcarda.png" alt="Patron Card Front" layout="fill" objectFit="contain" className="h-full w-full rounded-xl" />
+                                <div className="absolute bottom-[38%] left-[8%] w-3/5 text-sm font-mono truncate" style={{color: '#c4a854'}}>
+                                    {(user?.displayName || 'CARD HOLDER').toUpperCase()}
+                                </div>
+                                <div className="absolute bottom-[23%] left-[16%] text-xs tracking-widest" style={{color: '#c4a854'}}>
+                                    {cardNumber}
                                 </div>
                             </div>
                         </div>
@@ -1962,7 +1958,7 @@ export default function Home() {
           />
           <div className="relative z-10 text-center p-4">
              <div className="flex flex-col items-center justify-center mb-4">
-                <Icons.logo className="h-40 w-40" />
+                <Icons.logo width={160} height={160} />
                 <h1 className="text-4xl md:text-6xl font-headline font-bold tracking-tight text-primary mt-2">
                   Mbabane Highlanders AM Football Club
                 </h1>
@@ -2004,7 +2000,7 @@ export default function Home() {
                   </DialogTrigger>
                   <DialogContent className="max-h-[90vh] overflow-y-auto">
                     <DialogHeader className="text-center items-center">
-                       <Icons.logo className="h-24 w-24 mb-4" />
+                       <Icons.logo width={96} height={96} className="mb-4" />
                       <DialogTitle>Patron Registration</DialogTitle>
                       <DialogDescription>
                         Fill out the form below to register your interest in becoming a patron.
@@ -2027,7 +2023,7 @@ export default function Home() {
                   </DialogTrigger>
                    <DialogContent className="max-h-[90vh] overflow-y-auto">
                     <DialogHeader className="text-center items-center">
-                       <Icons.logo className="h-24 w-24 mb-4" />
+                       <Icons.logo width={96} height={96} className="mb-4" />
                       <DialogTitle>Become a Supporter</DialogTitle>
                       <DialogDescription>
                         Fill out the form below to register as a supporter.

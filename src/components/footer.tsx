@@ -69,7 +69,7 @@ export function Footer() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
          <div className="flex flex-col items-center text-center mb-8">
             <Link href="/" className="flex flex-col items-center gap-2 mb-4">
-              <Icons.logo className="h-16 w-16" />
+              <Icons.logo width={64} height={64} />
               <span className="font-headline text-xl font-bold">Mbabane Highlanders AM FC</span>
             </Link>
             <p className="text-lg font-bold text-primary">Gwaza Nkuzi!</p>
