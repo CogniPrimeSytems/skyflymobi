@@ -1584,10 +1584,10 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
             const canvas = await html2canvas(cardRef.current, { 
                 useCORS: true, 
                 backgroundColor: null,
-                width: 1050,
-                height: 600,
-                windowWidth: 1050,
-                windowHeight: 600
+                width: 600,
+                height: 1050,
+                windowWidth: 600,
+                windowHeight: 1050
             });
             const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/png'));
             if (!blob) throw new Error("Could not create blob");
@@ -1662,7 +1662,7 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
                     </DialogHeader>
                      <div className="my-4">
                         <div ref={cardRef} className="w-full">
-                           <div className="relative aspect-[1050/600] w-full">
+                           <div className="relative aspect-[600/1050] w-full">
                                 <Image src="/clubcarda.png" alt="Highlanders Club Card" layout="fill" objectFit="contain" className="h-full w-full rounded-xl" />
                                 <div className="absolute bottom-[38%] left-[8%] w-3/5 text-sm font-mono truncate" style={{color: '#c4a854'}}>
                                     {(user?.displayName || 'CARD HOLDER').toUpperCase()}
@@ -1720,10 +1720,10 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
             const canvas = await html2canvas(cardRef.current, { 
                 useCORS: true, 
                 backgroundColor: null,
-                width: 1050,
-                height: 600,
-                windowWidth: 1050,
-                windowHeight: 600
+                width: 600,
+                height: 1050,
+                windowWidth: 600,
+                windowHeight: 1050
             });
             const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/png'));
             if (!blob) throw new Error("Could not create blob");
@@ -1793,7 +1793,7 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
                     </DialogHeader>
                     <div className="my-4">
                         <div ref={cardRef} className="w-full">
-                           <div className="relative aspect-[1050/600] w-full">
+                           <div className="relative aspect-[600/1050] w-full">
                                 <Image src="/clubcarda.png" alt="Patron Card Front" layout="fill" objectFit="contain" className="h-full w-full rounded-xl" />
                                 <div className="absolute bottom-[38%] left-[8%] w-3/5 text-sm font-mono truncate" style={{color: '#c4a854'}}>
                                     {(user?.displayName || 'CARD HOLDER').toUpperCase()}
@@ -2144,3 +2144,4 @@ export default function Home() {
     </div>
   );
 }
+
