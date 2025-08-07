@@ -1568,7 +1568,6 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
             const num = localStorage.getItem('whatsappNumber');
             if (num) setWhatsappNumber(num);
             
-            // Generate a random 16-digit card number
             const generateCardNumber = () => {
                 let number = '';
                 for (let i = 0; i < 4; i++) {
@@ -1662,8 +1661,8 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
                                     className={cn("relative h-full w-full rounded-xl transition-all duration-500 [transform-style:preserve-3d]", isFlipped && "[transform:rotateY(180deg)]")}
                                 >
                                     <div className="absolute inset-0">
-                                        <Image src="/clubcarda.png" alt="Supporter Card Front" layout="fill" objectFit="contain" className="h-full w-full rounded-xl" />
-                                        <div className="absolute bottom-[22%] left-[8%] text-white font-mono text-base tracking-wide">
+                                        <Image src="/clubcarda.png" alt="Highlanders Club Card" layout="fill" objectFit="contain" className="h-full w-full rounded-xl" />
+                                        <div className="absolute bottom-[22%] left-[8%] w-3/5 text-white font-mono text-sm tracking-wide truncate">
                                             {(user?.displayName || 'CARD HOLDER').toUpperCase()}
                                         </div>
                                         <div className="absolute bottom-[13%] left-[16%] text-white font-mono text-xs tracking-[0.18em]">
@@ -1709,7 +1708,6 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
             const num = localStorage.getItem('whatsappNumber');
             if (num) setWhatsappNumber(num);
             
-            // Generate a random 16-digit card number
             const generateCardNumber = () => {
                 let number = '';
                 for (let i = 0; i < 4; i++) {
@@ -1799,7 +1797,7 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
                                 >
                                     <div className="absolute inset-0">
                                         <Image src="/clubcarda.png" alt="Patron Card Front" layout="fill" objectFit="contain" className="h-full w-full rounded-xl" />
-                                         <div className="absolute bottom-[22%] left-[8%] text-white font-mono text-base tracking-wide">
+                                         <div className="absolute bottom-[22%] left-[8%] w-3/5 text-white font-mono text-sm tracking-wide truncate">
                                             {(user?.displayName || 'CARD HOLDER').toUpperCase()}
                                         </div>
                                         <div className="absolute bottom-[13%] left-[16%] text-white font-mono text-xs tracking-[0.18em]">
