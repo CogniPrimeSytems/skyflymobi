@@ -1581,7 +1581,14 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
     const handleShare = async () => {
         if (!cardRef.current) return;
         try {
-            const canvas = await html2canvas(cardRef.current, { useCORS: true, backgroundColor: null });
+            const canvas = await html2canvas(cardRef.current, { 
+                useCORS: true, 
+                backgroundColor: null,
+                width: 806,
+                height: 1448,
+                windowWidth: 806,
+                windowHeight: 1448
+            });
             const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/png'));
             if (!blob) throw new Error("Could not create blob");
 
@@ -1654,14 +1661,14 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
                         <DialogDescription className="text-center">Here is your digital supporter card.</DialogDescription>
                     </DialogHeader>
                      <div className="my-4">
-                        <div ref={cardRef}>
-                            <div className="relative aspect-[85.6/53.98] w-full">
+                        <div ref={cardRef} className="w-full">
+                            <div className="relative aspect-[806/1448] w-full">
                                 <div className="absolute inset-0">
                                     <Image src="/clubcarda.png" alt="Highlanders Club Card" layout="fill" objectFit="contain" className="h-full w-full rounded-xl" />
-                                    <div className="absolute bottom-[22%] left-[8%] w-3/5 text-yellow-400 font-mono text-sm truncate">
+                                    <div className="absolute bottom-[22%] left-[8%] w-3/5 text-[#c4a854] font-mono text-sm truncate">
                                         {(user?.displayName || 'CARD HOLDER').toUpperCase()}
                                     </div>
-                                    <div className="absolute bottom-[13%] left-[16%] text-yellow-400 font-mono text-xs tracking-[0.18em]">
+                                    <div className="absolute bottom-[13%] left-[16%] text-[#c4a854] font-mono text-xs tracking-[0.18em]">
                                         {cardNumber}
                                     </div>
                                 </div>
@@ -1712,7 +1719,14 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
     const handleShare = async () => {
         if (!cardRef.current) return;
         try {
-            const canvas = await html2canvas(cardRef.current, { useCORS: true, backgroundColor: null });
+            const canvas = await html2canvas(cardRef.current, { 
+                useCORS: true, 
+                backgroundColor: null,
+                width: 806,
+                height: 1448,
+                windowWidth: 806,
+                windowHeight: 1448
+            });
             const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/png'));
             if (!blob) throw new Error("Could not create blob");
 
@@ -1780,14 +1794,14 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
                         <DialogDescription className="text-center">Thank you for your patronage. Here is your digital card.</DialogDescription>
                     </DialogHeader>
                     <div className="my-4">
-                        <div ref={cardRef}>
-                             <div className="relative aspect-[85.6/53.98] w-full">
+                        <div ref={cardRef} className="w-full">
+                             <div className="relative aspect-[806/1448] w-full">
                                 <div className="absolute inset-0">
                                     <Image src="/clubcarda.png" alt="Patron Card Front" layout="fill" objectFit="contain" className="h-full w-full rounded-xl" />
-                                     <div className="absolute bottom-[22%] left-[8%] w-3/5 text-yellow-400 font-mono text-sm truncate">
+                                     <div className="absolute bottom-[22%] left-[8%] w-3/5 text-[#c4a854] font-mono text-sm truncate">
                                         {(user?.displayName || 'CARD HOLDER').toUpperCase()}
                                     </div>
-                                    <div className="absolute bottom-[13%] left-[16%] text-yellow-400 font-mono text-xs tracking-[0.18em]">
+                                    <div className="absolute bottom-[13%] left-[16%] text-[#c4a854] font-mono text-xs tracking-[0.18em]">
                                         {cardNumber}
                                     </div>
                                 </div>
