@@ -1561,18 +1561,29 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
     const [isFlipped, setIsFlipped] = useState(false);
     const cardRef = useRef<HTMLDivElement>(null);
     const [whatsappNumber, setWhatsappNumber] = useState('');
+    const [cardNumber, setCardNumber] = useState('');
 
     useEffect(() => {
         if(open) {
             const num = localStorage.getItem('whatsappNumber');
             if (num) setWhatsappNumber(num);
+            
+            // Generate a random 16-digit card number
+            const generateCardNumber = () => {
+                let number = '';
+                for (let i = 0; i < 4; i++) {
+                    number += Math.floor(1000 + Math.random() * 9000).toString();
+                }
+                return number.match(/.{1,4}/g)?.join(' ') || '';
+            };
+            setCardNumber(generateCardNumber());
         }
     }, [open]);
 
     const handleShare = async () => {
         if (!cardRef.current) return;
         try {
-            const canvas = await html2canvas(cardRef.current, { useCORS: true });
+            const canvas = await html2canvas(cardRef.current, { useCORS: true, backgroundColor: null });
             const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/png'));
             if (!blob) throw new Error("Could not create blob");
 
@@ -1646,18 +1657,21 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
                     </DialogHeader>
                      <div className="my-4">
                         <div ref={cardRef}>
-                            <div className="aspect-[85.6/53.98] w-full [perspective:1000px] cursor-pointer" onClick={() => setIsFlipped(!isFlipped)}>
+                            <div className="relative aspect-[85.6/53.98] w-full cursor-pointer" onClick={() => setIsFlipped(!isFlipped)}>
                                 <div 
-                                    className={cn("relative h-full w-full rounded-xl shadow-xl transition-all duration-500 [transform-style:preserve-3d]", isFlipped && "[transform:rotateY(180deg)]")}
+                                    className={cn("relative h-full w-full rounded-xl transition-all duration-500 [transform-style:preserve-3d]", isFlipped && "[transform:rotateY(180deg)]")}
                                 >
                                     <div className="absolute inset-0">
-                                        <Image src="/clubcarda.png" alt="Supporter Card Front" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
-                                        <div className="absolute bottom-4 right-4 text-primary text-right">
-                                                <p className="font-bold text-lg">{(user?.displayName || 'CARD HOLDER').toUpperCase()}</p>
-                                            </div>
+                                        <Image src="/clubcarda.png" alt="Supporter Card Front" layout="fill" objectFit="contain" className="h-full w-full rounded-xl" />
+                                        <div className="absolute bottom-[23%] left-[7%] text-white font-mono text-lg tracking-wider">
+                                            {(user?.displayName || 'CARD HOLDER').toUpperCase()}
+                                        </div>
+                                        <div className="absolute bottom-[13%] left-[16%] text-white font-mono text-sm tracking-widest">
+                                            {cardNumber}
+                                        </div>
                                     </div>
                                     <div className="absolute inset-0 h-full w-full rounded-xl [transform:rotateY(180deg)] [backface-visibility:hidden]">
-                                       <Image src="/2.png" alt="Supporter Card Back" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
+                                       <Image src="/2.png" alt="Supporter Card Back" layout="fill" objectFit="contain" className="h-full w-full rounded-xl" />
                                     </div>
                                 </div>
                             </div>
@@ -1687,18 +1701,30 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
     const [isFlipped, setIsFlipped] = useState(false);
     const cardRef = useRef<HTMLDivElement>(null);
     const [whatsappNumber, setWhatsappNumber] = useState('');
+    const [cardNumber, setCardNumber] = useState('');
+
 
     useEffect(() => {
         if(open) {
             const num = localStorage.getItem('whatsappNumber');
             if (num) setWhatsappNumber(num);
+            
+            // Generate a random 16-digit card number
+            const generateCardNumber = () => {
+                let number = '';
+                for (let i = 0; i < 4; i++) {
+                    number += Math.floor(1000 + Math.random() * 9000).toString();
+                }
+                return number.match(/.{1,4}/g)?.join(' ') || '';
+            };
+            setCardNumber(generateCardNumber());
         }
     }, [open]);
 
     const handleShare = async () => {
         if (!cardRef.current) return;
         try {
-            const canvas = await html2canvas(cardRef.current, { useCORS: true });
+            const canvas = await html2canvas(cardRef.current, { useCORS: true, backgroundColor: null });
             const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/png'));
             if (!blob) throw new Error("Could not create blob");
 
@@ -1767,18 +1793,21 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
                     </DialogHeader>
                     <div className="my-4">
                         <div ref={cardRef}>
-                             <div className="aspect-[85.6/53.98] w-full [perspective:1000px] cursor-pointer" onClick={() => setIsFlipped(!isFlipped)}>
+                             <div className="relative aspect-[85.6/53.98] w-full cursor-pointer" onClick={() => setIsFlipped(!isFlipped)}>
                                 <div 
-                                    className={cn("relative h-full w-full rounded-xl shadow-xl transition-all duration-500 [transform-style:preserve-3d]", isFlipped && "[transform:rotateY(180deg)]")}
+                                    className={cn("relative h-full w-full rounded-xl transition-all duration-500 [transform-style:preserve-3d]", isFlipped && "[transform:rotateY(180deg)]")}
                                 >
                                     <div className="absolute inset-0">
-                                        <Image src="/clubcarda.png" alt="Patron Card Front" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
-                                         <div className="absolute bottom-4 right-4 text-primary text-right">
-                                                <p className="font-bold text-lg">{(user?.displayName || 'CARD HOLDER').toUpperCase()}</p>
-                                            </div>
+                                        <Image src="/clubcarda.png" alt="Patron Card Front" layout="fill" objectFit="contain" className="h-full w-full rounded-xl" />
+                                        <div className="absolute bottom-[23%] left-[7%] text-white font-mono text-lg tracking-wider">
+                                            {(user?.displayName || 'CARD HOLDER').toUpperCase()}
+                                        </div>
+                                        <div className="absolute bottom-[13%] left-[16%] text-white font-mono text-sm tracking-widest">
+                                            {cardNumber}
+                                        </div>
                                     </div>
                                     <div className="absolute inset-0 h-full w-full rounded-xl [transform:rotateY(180deg)] [backface-visibility:hidden]">
-                                       <Image src="/2.png" alt="Patron Card Back" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
+                                       <Image src="/2.png" alt="Patron Card Back" layout="fill" objectFit="contain" className="h-full w-full rounded-xl" />
                                     </div>
                                 </div>
                             </div>
