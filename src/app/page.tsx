@@ -1584,10 +1584,10 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
             const canvas = await html2canvas(cardRef.current, { 
                 useCORS: true, 
                 backgroundColor: 'transparent',
-                width: 856,
-                height: 540,
-                windowWidth: 856,
-                windowHeight: 540,
+                width: 450,
+                height: 787,
+                windowWidth: 450,
+                windowHeight: 787,
             });
             const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/png'));
             if (!blob) throw new Error("Could not create blob");
@@ -1669,12 +1669,12 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
                     </DialogHeader>
                      <div className="mt-4">
                         <div ref={cardRef} className="w-full bg-transparent">
-                           <div className="relative aspect-[85.6/53.98] w-full">
-                                <Image src="/plaincard.png" alt="Moneni Pirates Club Card" layout="fill" objectFit="contain" className="h-full w-full" />
-                                 <div className="absolute top-[60%] left-[5%] w-4/5 h-12 flex flex-col justify-center">
-                                    <div className="leading-tight text-white/90">{(user?.displayName || 'CARD HOLDER').toUpperCase()}</div>
+                           <div className="relative aspect-[450/787] w-full">
+                                <Image src="/clubcarda.png" alt="Moneni Pirates Club Card" layout="fill" objectFit="contain" className="h-full w-full" />
+                                <div className="absolute bottom-[23%] right-[8%] w-3/5 text-right">
+                                    <div className="leading-tight text-black font-semibold">{(user?.displayName || 'CARD HOLDER').toUpperCase()}</div>
                                 </div>
-                                <div className="absolute top-[80%] left-[5%] text-xs tracking-[0.1em] text-white/70">
+                                <div className="absolute bottom-[16%] right-[8%] text-xs tracking-wider text-black">
                                     {cardNumber}
                                 </div>
                             </div>
@@ -1727,10 +1727,10 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
             const canvas = await html2canvas(cardRef.current, { 
                 useCORS: true, 
                 backgroundColor: 'transparent',
-                width: 856,
-                height: 540,
-                windowWidth: 856,
-                windowHeight: 540,
+                width: 450,
+                height: 787,
+                windowWidth: 450,
+                windowHeight: 787,
             });
             const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/png'));
             if (!blob) throw new Error("Could not create blob");
@@ -1807,12 +1807,12 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
                     </DialogHeader>
                     <div className="mt-4">
                         <div ref={cardRef} className="w-full bg-transparent">
-                           <div className="relative aspect-[85.6/53.98] w-full">
-                                <Image src="/plaincard.png" alt="Patron Card Front" layout="fill" objectFit="contain" className="h-full w-full" />
-                                <div className="absolute top-[60%] left-[5%] w-4/5 h-12 flex flex-col justify-center">
-                                    <div className="leading-tight text-white/90">{(user?.displayName || 'CARD HOLDER').toUpperCase()}</div>
+                           <div className="relative aspect-[450/787] w-full">
+                                <Image src="/clubcarda.png" alt="Patron Card Front" layout="fill" objectFit="contain" className="h-full w-full" />
+                                <div className="absolute bottom-[23%] right-[8%] w-3/5 text-right">
+                                    <div className="leading-tight text-black font-semibold">{(user?.displayName || 'CARD HOLDER').toUpperCase()}</div>
                                 </div>
-                                <div className="absolute top-[80%] left-[5%] text-xs tracking-[0.1em] text-white/70">
+                                <div className="absolute bottom-[16%] right-[8%] text-xs tracking-wider text-black">
                                     {cardNumber}
                                 </div>
                             </div>
@@ -1992,8 +1992,8 @@ export default function Home() {
           {/* Registrations Section */}
            <section 
               className="relative py-8 md:py-12 bg-center bg-cover bg-no-repeat rounded-xl my-8" 
-              style={{backgroundImage: "url('/cardb.jpg')"}}
             >
+            <Image src="/cardb.jpg" layout="fill" objectFit="cover" className="absolute inset-0 -z-10 rounded-xl"/>
             <div className="absolute inset-0 bg-black/50 rounded-xl"></div>
             <div className="relative">
               <h2 className="text-3xl md:text-4xl font-headline font-bold text-center mb-8 text-white">
