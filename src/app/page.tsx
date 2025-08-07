@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import Image from 'next/image';
@@ -1906,7 +1905,7 @@ const RegistrationTutorial = ({ open, setOpen, onStart }: { open: boolean, setOp
         </DialogFooter>
       </DialogContent>
     </Dialog>
-  )
+  );
 };
 
 
