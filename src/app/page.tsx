@@ -1584,10 +1584,10 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
             const canvas = await html2canvas(cardRef.current, { 
                 useCORS: true, 
                 backgroundColor: 'transparent',
-                width: 450,
-                height: 787,
-                windowWidth: 450,
-                windowHeight: 787,
+                width: 856,
+                height: 540,
+                windowWidth: 856,
+                windowHeight: 540,
             });
             const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/png'));
             if (!blob) throw new Error("Could not create blob");
@@ -1656,6 +1656,10 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
     return (
         <Dialog open={open} onOpenChange={setOpen}>
             <DialogContent className="max-w-md w-full bg-transparent border-none shadow-none p-0">
+                <DialogClose className="absolute -top-2 -right-2 rounded-full bg-white/20 p-1 text-white opacity-80 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground z-10">
+                  <X className="h-4 w-4" />
+                  <span className="sr-only">Close</span>
+                </DialogClose>
                 <div className="relative">
                     <DialogHeader className="pt-8">
                         <DialogTitle className="text-center mb-2 text-white">Registration Complete!</DialogTitle>
@@ -1663,7 +1667,7 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
                     </DialogHeader>
                      <div className="mt-4">
                         <div ref={cardRef} className="w-full bg-transparent">
-                           <div className="relative aspect-[450/787] w-full">
+                           <div className="relative aspect-[85.6/54] w-full">
                                 <Image src="/plaincard.png" alt="Moneni Pirates Club Card" layout="fill" objectFit="contain" className="h-full w-full" />
                                 <div className="absolute bottom-[23%] right-[8%] w-3/5 text-right">
                                     <div className="leading-tight text-black font-semibold">{(user?.displayName || 'CARD HOLDER').toUpperCase()}</div>
@@ -1720,10 +1724,10 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
             const canvas = await html2canvas(cardRef.current, { 
                 useCORS: true, 
                 backgroundColor: 'transparent',
-                width: 450,
-                height: 787,
-                windowWidth: 450,
-                windowHeight: 787,
+                width: 856,
+                height: 540,
+                windowWidth: 856,
+                windowHeight: 540,
             });
             const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/png'));
             if (!blob) throw new Error("Could not create blob");
@@ -1787,6 +1791,10 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
     return (
         <Dialog open={open} onOpenChange={setOpen}>
             <DialogContent className="max-w-md w-full bg-transparent border-none shadow-none p-0">
+                <DialogClose className="absolute -top-2 -right-2 rounded-full bg-white/20 p-1 text-white opacity-80 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground z-10">
+                    <X className="h-4 w-4" />
+                    <span className="sr-only">Close</span>
+                </DialogClose>
                  <div className="relative">
                     <DialogHeader className="pt-8">
                         <DialogTitle className="text-center mb-2 text-white">Registration Complete!</DialogTitle>
@@ -1794,7 +1802,7 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
                     </DialogHeader>
                     <div className="mt-4">
                         <div ref={cardRef} className="w-full bg-transparent">
-                           <div className="relative aspect-[450/787] w-full">
+                           <div className="relative aspect-[85.6/54] w-full">
                                 <Image src="/plaincard.png" alt="Patron Card Front" layout="fill" objectFit="contain" className="h-full w-full" />
                                 <div className="absolute bottom-[23%] right-[8%] w-3/5 text-right">
                                     <div className="leading-tight text-black font-semibold">{(user?.displayName || 'CARD HOLDER').toUpperCase()}</div>
@@ -1911,7 +1919,7 @@ const RegistrationTutorial = ({ open, setOpen, onStart }: { open: boolean, setOp
           )}
           {step === 4 && (
              <div className="text-center space-y-4">
-               <div className="aspect-[85.6/53.98] w-full max-w-sm mx-auto">
+               <div className="aspect-[85.6/54] w-full max-w-sm mx-auto">
                     <Image src="/plaincard.png" alt="Digital Card" width={856} height={540} className="rounded-xl shadow-xl"/>
                </div>
               <p>Finally, you'll receive your digital membership card, which you can send to your WhatsApp!</p>
