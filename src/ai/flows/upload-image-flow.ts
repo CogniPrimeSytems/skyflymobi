@@ -39,8 +39,8 @@ const uploadImageFlow = ai.defineFlow(
   async (input) => {
     try {
       const base64Data = input.imageDataUri.split(',')[1];
-      const formData = new FormData();
-      formData.append('image', base64Data);
+      const params = new URLSearchParams();
+      params.append('image', base64Data);
 
       // Using a free image hosting service (imgbb) for demonstration.
       // In a real application, you should use a more robust service like
@@ -48,10 +48,10 @@ const uploadImageFlow = ai.defineFlow(
       // This API key is public and for a free account with limitations.
       const response = await axios.post(
         `https://api.imgbb.com/1/upload?key=8c783361184063999c95c89816da8895`,
-        formData,
+        params,
         {
           headers: {
-            'Content-Type': 'multipart/form-data',
+            'Content-Type': 'application/x-www-form-urlencoded',
           },
         }
       );
