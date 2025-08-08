@@ -60,6 +60,7 @@ import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, Command
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { saveRegistrationData, RegistrationData } from '@/services/registration';
 import html2canvas from 'html2canvas';
+import { uploadImage, UploadImageInput } from '@/ai/flows/upload-image-flow';
 
 
 const currentYear = new Date().getFullYear();
@@ -1561,6 +1562,7 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
     const cardRef = useRef<HTMLDivElement>(null);
     const [whatsappNumber, setWhatsappNumber] = useState('');
     const [cardNumber, setCardNumber] = useState('');
+    const [isProcessing, setIsProcessing] = useState(false);
 
     useEffect(() => {
         if(open) {
@@ -1578,19 +1580,28 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
         }
     }, [open]);
 
+    const generateAndProcessCard = async () => {
+        if (!cardRef.current) return null;
+        const elementToCapture = cardRef.current.querySelector<HTMLDivElement>('.card-capture-target');
+        if (!elementToCapture) return null;
+
+        const canvas = await html2canvas(elementToCapture, { 
+            useCORS: true, 
+            backgroundColor: null, // Transparent background
+            scale: 2, // Increase resolution
+        });
+        return canvas;
+    };
+
+
     const handleShare = async () => {
-        if (!cardRef.current) return;
+        setIsProcessing(true);
         try {
-            const canvas = await html2canvas(cardRef.current, { 
-                useCORS: true, 
-                backgroundColor: 'transparent',
-                width: 856,
-                height: 540,
-                windowWidth: 856,
-                windowHeight: 540,
-            });
+            const canvas = await generateAndProcessCard();
+            if (!canvas) throw new Error("Could not generate card canvas");
+
             const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/png'));
-            if (!blob) throw new Error("Could not create blob");
+            if (!blob) throw new Error("Could not create blob from canvas");
 
             const file = new File([blob], "moneni-pirates-card.png", { type: "image/png" });
             
@@ -1608,7 +1619,7 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
                 link.click();
                 URL.revokeObjectURL(url);
                 toast({
-                    title: 'Sharing Not Supported',
+                    title: 'Card Downloaded',
                     description: 'Your browser does not support sharing. The card image has been downloaded instead.',
                 });
             }
@@ -1619,30 +1630,34 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
                 title: 'Error Sharing Card',
                 description: 'Could not share the card image.',
             });
+        } finally {
+            setIsProcessing(false);
         }
     };
     
     const handleSendToWhatsApp = async () => {
-        if (!cardRef.current || !whatsappNumber) return;
+        if (!whatsappNumber) return;
+        setIsProcessing(true);
+        toast({ title: 'Processing...', description: 'Generating and sending your card to WhatsApp.' });
 
         try {
-            const canvas = await html2canvas(cardRef.current, { 
-                useCORS: true, 
-                backgroundColor: 'transparent',
-                width: 856,
-                height: 540,
-                windowWidth: 856,
-                windowHeight: 540,
-            });
+            const canvas = await generateAndProcessCard();
+            if (!canvas) throw new Error("Could not generate card canvas");
+
             const dataUrl = canvas.toDataURL('image/png');
+            
+            const uploadInput: UploadImageInput = { imageDataUri: dataUrl };
+            const { imageUrl } = await uploadImage(uploadInput);
 
             const welcomeMessage = "Welcome to Moneni Pirates FC! Here is your new digital card. You can view it anytime in your dashboard.";
             const dashboardUrl = window.location.origin + '/dashboard';
-            const encodedMessage = encodeURIComponent(`${welcomeMessage}\n\n${dashboardUrl}`);
+            const encodedMessage = encodeURIComponent(`${welcomeMessage}\n\nView Card: ${imageUrl}\n\nView Dashboard: ${dashboardUrl}`);
             
             const whatsappUrl = `https://wa.me/${whatsappNumber.startsWith('+') ? '' : '+268'}${whatsappNumber}?text=${encodedMessage}`;
             
             window.open(whatsappUrl, '_blank');
+            toast({ title: 'Success!', description: 'Your card has been sent to WhatsApp.' });
+
         } catch (error) {
              console.error('Oops, something went wrong!', error);
              toast({
@@ -1650,6 +1665,8 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
                 title: 'Error Sending Card',
                 description: 'Could not send the card to WhatsApp.',
             });
+        } finally {
+            setIsProcessing(false);
         }
     }
 
@@ -1666,8 +1683,8 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
                         <DialogDescription className="text-center text-white/80">Here is your digital supporter card.</DialogDescription>
                     </DialogHeader>
                      <div className="mt-4">
-                        <div ref={cardRef} className="w-full bg-transparent">
-                           <div className="relative aspect-[85.6/54] w-full">
+                        <div ref={cardRef}>
+                           <div className="relative aspect-[85.6/54] w-full card-capture-target">
                                 <Image src="/plaincard.png" alt="Moneni Pirates Club Card" layout="fill" objectFit="contain" className="h-full w-full" />
                                 <div className="absolute bottom-[23%] right-[8%] w-3/5 text-right">
                                     <div className="leading-tight text-black font-semibold">{(user?.displayName || 'CARD HOLDER').toUpperCase()}</div>
@@ -1679,12 +1696,12 @@ const SupporterCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: bo
                         </div>
                     </div>
                      <div className="text-center mt-4 flex flex-col sm:flex-row justify-center gap-4">
-                        <Button onClick={handleShare}>
-                            <Share2 className="mr-2 h-4 w-4" /> Download Card
+                        <Button onClick={handleShare} disabled={isProcessing}>
+                            <Share2 className="mr-2 h-4 w-4" /> {isProcessing ? 'Downloading...' : 'Download Card'}
                         </Button>
                         {whatsappNumber && (
-                           <Button onClick={handleSendToWhatsApp}>
-                                <Send className="mr-2 h-4 w-4" /> Send to WhatsApp
+                           <Button onClick={handleSendToWhatsApp} disabled={isProcessing}>
+                                <Send className="mr-2 h-4 w-4" /> {isProcessing ? 'Sending...' : 'Send to WhatsApp'}
                            </Button>
                         )}
                     </div>
@@ -1700,6 +1717,7 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
     const cardRef = useRef<HTMLDivElement>(null);
     const [whatsappNumber, setWhatsappNumber] = useState('');
     const [cardNumber, setCardNumber] = useState('');
+    const [isProcessing, setIsProcessing] = useState(false);
 
 
     useEffect(() => {
@@ -1718,17 +1736,25 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
         }
     }, [open]);
 
+    const generateAndProcessCard = async () => {
+        if (!cardRef.current) return null;
+        const elementToCapture = cardRef.current.querySelector<HTMLDivElement>('.card-capture-target');
+        if (!elementToCapture) return null;
+
+        const canvas = await html2canvas(elementToCapture, { 
+            useCORS: true, 
+            backgroundColor: null,
+            scale: 2,
+        });
+        return canvas;
+    };
+
     const handleShare = async () => {
-        if (!cardRef.current) return;
+        setIsProcessing(true);
         try {
-            const canvas = await html2canvas(cardRef.current, { 
-                useCORS: true, 
-                backgroundColor: 'transparent',
-                width: 856,
-                height: 540,
-                windowWidth: 856,
-                windowHeight: 540,
-            });
+            const canvas = await generateAndProcessCard();
+            if (!canvas) throw new Error("Could not generate card canvas");
+
             const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/png'));
             if (!blob) throw new Error("Could not create blob");
 
@@ -1748,7 +1774,7 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
                 link.click();
                 URL.revokeObjectURL(url);
                 toast({
-                    title: 'Sharing Not Supported',
+                    title: 'Card Downloaded',
                     description: 'Your browser does not support sharing. The card image has been downloaded instead.',
                 });
             }
@@ -1759,25 +1785,34 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
                 title: 'Error Sharing Card',
                 description: 'Could not share the card image.',
             });
+        } finally {
+            setIsProcessing(false);
         }
     };
     
     const handleSendToWhatsApp = async () => {
-         if (!cardRef.current || !whatsappNumber) return;
+        if (!whatsappNumber) return;
+        setIsProcessing(true);
+        toast({ title: 'Processing...', description: 'Generating and sending your card to WhatsApp.' });
+
         try {
-            const canvas = await html2canvas(cardRef.current, { 
-                useCORS: true, 
-                backgroundColor: 'transparent',
-                width: 856,
-                height: 540,
-                windowWidth: 856,
-                windowHeight: 540,
-            });
+            const canvas = await generateAndProcessCard();
+            if (!canvas) throw new Error("Could not generate card canvas");
+            
+            const dataUrl = canvas.toDataURL('image/png');
+
+            const uploadInput: UploadImageInput = { imageDataUri: dataUrl };
+            const { imageUrl } = await uploadImage(uploadInput);
+
             const welcomeMessage = "Welcome to Moneni Pirates FC! Here is your new digital card. You can view it anytime in your dashboard.";
             const dashboardUrl = window.location.origin + '/dashboard';
-            const encodedMessage = encodeURIComponent(`${welcomeMessage}\n\n${dashboardUrl}`);
+            const encodedMessage = encodeURIComponent(`${welcomeMessage}\n\nView Card: ${imageUrl}\n\nView Dashboard: ${dashboardUrl}`);
+
             const whatsappUrl = `https://wa.me/${whatsappNumber.startsWith('+') ? '' : '+268'}${whatsappNumber}?text=${encodedMessage}`;
+            
             window.open(whatsappUrl, '_blank');
+            toast({ title: 'Success!', description: 'Your card has been sent to WhatsApp.' });
+
         } catch (error) {
              console.error('Oops, something went wrong!', error);
              toast({
@@ -1785,6 +1820,8 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
                 title: 'Error Sending Card',
                 description: 'Could not send the card to WhatsApp.',
             });
+        } finally {
+            setIsProcessing(false);
         }
     }
 
@@ -1801,8 +1838,8 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
                         <DialogDescription className="text-center text-white/80">Thank you for your patronage. Here is your digital card.</DialogDescription>
                     </DialogHeader>
                     <div className="mt-4">
-                        <div ref={cardRef} className="w-full bg-transparent">
-                           <div className="relative aspect-[85.6/54] w-full">
+                        <div ref={cardRef}>
+                           <div className="relative aspect-[85.6/54] w-full card-capture-target">
                                 <Image src="/plaincard.png" alt="Patron Card Front" layout="fill" objectFit="contain" className="h-full w-full" />
                                 <div className="absolute bottom-[23%] right-[8%] w-3/5 text-right">
                                     <div className="leading-tight text-black font-semibold">{(user?.displayName || 'CARD HOLDER').toUpperCase()}</div>
@@ -1814,12 +1851,12 @@ const PatronCardDialog = ({open, setOpen}: {open: boolean, setOpen: (open: boole
                         </div>
                     </div>
                      <div className="text-center mt-4 flex flex-col sm:flex-row justify-center gap-4">
-                        <Button onClick={handleShare}>
-                            <Share2 className="mr-2 h-4 w-4" /> Download Card
+                        <Button onClick={handleShare} disabled={isProcessing}>
+                            <Share2 className="mr-2 h-4 w-4" /> {isProcessing ? 'Downloading...' : 'Download Card'}
                         </Button>
                          {whatsappNumber && (
-                           <Button onClick={handleSendToWhatsApp}>
-                                <Send className="mr-2 h-4 w-4" /> Send to WhatsApp
+                           <Button onClick={handleSendToWhatsApp} disabled={isProcessing}>
+                                <Send className="mr-2 h-4 w-4" /> {isProcessing ? 'Sending...' : 'Send to WhatsApp'}
                            </Button>
                         )}
                      </div>
