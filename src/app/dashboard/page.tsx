@@ -849,12 +849,12 @@ const AdminDashboard = () => {
 
 const UserDashboard = () => {
     const { user, updateUser } = useAuth();
-    const [isFlipped, setIsFlipped] = useState(false);
     
     // User profile state
     const [nickname, setNickname] = useState(user?.displayName?.startsWith('mock-user-') ? '' : user?.displayName || '');
     const [profilePic, setProfilePic] = useState<string | null>(user?.photoURL || null);
     const [membershipId, setMembershipId] = useState('');
+    const [cardNumber, setCardNumber] = useState('');
 
 
     const paymentHistory = [
@@ -868,6 +868,12 @@ const UserDashboard = () => {
         const generateId = () => {
             const randomPart = Math.floor(10000 + Math.random() * 90000);
             setMembershipId(`MHL-${randomPart}`);
+
+            let number = '';
+            for (let i = 0; i < 4; i++) {
+                number += Math.floor(1000 + Math.random() * 9000).toString();
+            }
+            setCardNumber(number.match(/.{1,4}/g)?.join(' ') || '');
         };
         generateId();
     }, []);
@@ -1036,26 +1042,17 @@ const UserDashboard = () => {
                 </div>
                  <div className="w-full">
                     <h3 className="text-xl font-bold tracking-tight mb-2">My Digital Card</h3>
-                    <div className="aspect-[85.6/53.98] w-full [perspective:1000px]" >
-                        <div 
-                            className={cn("relative h-full w-full rounded-xl shadow-xl transition-all duration-500 [transform-style:preserve-3d]", isFlipped && "[transform:rotateY(180deg)]")}
-                            onClick={() => setIsFlipped(!isFlipped)}
-                        >
-                            <div className="absolute inset-0">
-                                <Image src="/1.png" alt="Supporter Card Front" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
-                                <div className="absolute bottom-4 left-4 text-white/80 font-mono text-sm">
-                                    <p>{membershipId}</p>
-                                </div>
-                                <div className="absolute bottom-4 right-4 text-primary text-right">
-                                    <p className="font-bold text-lg">{(nickname || user?.displayName || 'CARD HOLDER').toUpperCase()}</p>
-                                </div>
+                    <div className="aspect-[85.6/54] w-full">
+                        <div className="relative h-full w-full">
+                           <Image src="/plaincard.png" alt="Moneni Pirates Club Card" layout="fill" objectFit="contain" className="h-full w-full" />
+                            <div className="absolute bottom-[23%] right-[8%] w-3/5 text-right">
+                                <div className="leading-tight text-black font-semibold">{(nickname || user?.displayName || 'CARD HOLDER').toUpperCase()}</div>
                             </div>
-                            <div className="absolute inset-0 h-full w-full rounded-xl [transform:rotateY(180deg)] [backface-visibility:hidden]">
-                               <Image src="/2.png" alt="Supporter Card Back" layout="fill" objectFit="contain" className="h-full w-full rounded-xl shadow-xl" />
+                            <div className="absolute bottom-[16%] right-[8%] text-xs tracking-wider text-black">
+                                {cardNumber}
                             </div>
                         </div>
                     </div>
-                     <p className="text-center text-sm text-muted-foreground mt-2">Click card to flip</p>
                 </div>
             </div>
         </div>
