@@ -10,7 +10,7 @@ export default function TeamPage() {
       <div className="text-center mb-12">
         <h1 className="text-4xl md:text-5xl font-headline font-bold">Meet the Team</h1>
         <p className="mt-4 text-lg text-muted-foreground">
-          The heart and soul of Moneni Pirates FC. Get to know our players.
+          The heart and soul of Mbabane Highlanders AM FC. Get to know our players.
         </p>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">

@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { useState } from 'react';
@@ -114,7 +115,7 @@ export default function HistoryPage() {
       <div className="text-center mb-12">
         <h1 className="text-4xl md:text-5xl font-headline font-bold">Our Legacy</h1>
         <p className="mt-4 text-lg text-muted-foreground max-w-3xl mx-auto">
-          From humble beginnings to a celebrated history. Explore the moments and people that made Moneni Pirates FC a giant of Eswatini football.
+          From humble beginnings to a celebrated history. Explore the moments and people that made Mbabane Highlanders AM FC a giant of Eswatini football.
         </p>
       </div>
 

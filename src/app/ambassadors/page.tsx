@@ -7,7 +7,7 @@ const ambassadors = [
   {
     name: "Jabulani 'JBC' Maseko",
     region: "South Africa (Gauteng)",
-    bio: "A former club captain and legend, 'JBC' now promotes the Pirates brand and scouts for talent in the Gauteng region.",
+    bio: "A former club captain and legend, 'JBC' now promotes the Highlanders brand and scouts for talent in the Gauteng region.",
     avatar: "https://placehold.co/100x100.png",
     avatarHint: "man portrait"
   },
@@ -44,7 +44,7 @@ export default function AmbassadorsPage() {
             Ambassadors
           </h1>
           <p className="mt-4 text-lg text-muted-foreground">
-            Our proud representatives around the world, flying the Pirates flag high.
+            Our proud representatives around the world, flying the Highlanders flag high.
           </p>
         </div>
 

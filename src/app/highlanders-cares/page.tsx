@@ -22,16 +22,16 @@ const initiatives = [
     },
 ];
 
-export default function PiratesCaresPage() {
+export default function HighlandersCaresPage() {
   return (
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
       <div className="text-center mb-12">
         <h1 className="text-4xl md:text-5xl font-headline font-bold flex items-center justify-center gap-3">
           <Heart className="h-10 w-10 text-primary" />
-          Pirates Cares
+          Highlanders Cares
         </h1>
         <p className="mt-4 text-lg text-muted-foreground max-w-3xl mx-auto">
-          Our commitment to uplifting the communities that support us. Pirates Cares is the heart of our social responsibility.
+          Our commitment to uplifting the communities that support us. Highlanders Cares is the heart of our social responsibility.
         </p>
       </div>
 
@@ -43,7 +43,7 @@ export default function PiratesCaresPage() {
                 </CardHeader>
                 <CardContent className="p-0 mt-4">
                     <p className="text-muted-foreground">
-                        The Pirates Cares foundation, the official community arm of Moneni Pirates FC, is dedicated to leveraging the power of football to create positive and lasting social change. We believe in investing in the future of Eswatini by focusing on youth development, education, and community well-being.
+                        The Highlanders Cares foundation, the official community arm of Mbabane Highlanders AM FC, is dedicated to leveraging the power of football to create positive and lasting social change. We believe in investing in the future of Eswatini by focusing on youth development, education, and community well-being.
                     </p>
                     <Button className="mt-6">Get Involved</Button>
                 </CardContent>

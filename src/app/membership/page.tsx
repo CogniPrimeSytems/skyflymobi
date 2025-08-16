@@ -84,7 +84,7 @@ export default function MembershipPage() {
             Join the Family
           </h1>
           <p className="mt-4 text-lg text-muted-foreground">
-            Become an official member of the Moneni Pirates and enjoy exclusive benefits.
+            Become an official member of the Mbabane Highlanders and enjoy exclusive benefits.
           </p>
         </div>
 

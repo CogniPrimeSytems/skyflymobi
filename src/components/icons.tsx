@@ -14,8 +14,8 @@ export const Icons = {
     return (
       <div {...props} style={{ width, height }} className={cn("relative", className)}>
         <Image 
-          src="/monenilogo.png" 
-          alt="Moneni Pirates Logo" 
+          src="/highlanders.png" 
+          alt="Mbabane Highlanders Logo" 
           width={width}
           height={height}
           className="object-contain"

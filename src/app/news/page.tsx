@@ -14,7 +14,7 @@ export default function NewsPage() {
       <div className="text-center mb-12">
         <h1 className="text-4xl md:text-5xl font-headline font-bold">Latest News</h1>
         <p className="mt-4 text-lg text-muted-foreground">
-          Stay up to date with the latest stories from Moneni Pirates FC.
+          Stay up to date with the latest stories from Mbabane Highlanders AM FC.
         </p>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

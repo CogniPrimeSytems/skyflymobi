@@ -14,7 +14,7 @@ export default function TicketsPage() {
             <div className="text-center mb-12">
                 <h1 className="text-4xl md:text-5xl font-headline font-bold">Buy Tickets</h1>
                 <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-                    Don't miss a moment of the action. Secure your seat and support the Pirates!
+                    Don't miss a moment of the action. Secure your seat and support the Highlanders!
                 </p>
             </div>
 

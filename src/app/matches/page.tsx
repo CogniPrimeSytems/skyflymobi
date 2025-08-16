@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
@@ -34,7 +35,7 @@ const MatchItem = ({ match }: { match: (typeof initialMatches)[0] }) => {
           <div className="flex items-center gap-2 min-w-[100px] sm:min-w-[120px] justify-end flex-1 sm:flex-none">
               <span className="font-bold text-right hidden sm:inline">{match.homeTeam}</span>
               <span className="font-bold sm:hidden text-right">{match.homeTeam.substring(0,3).toUpperCase()}</span>
-              {match.homeTeam === 'Moneni Pirates' ? <Icons.logo className="h-8 w-8" /> : <Shield className="h-8 w-8 text-muted-foreground" />}
+              {match.homeTeam === 'Mbabane Highlanders' ? <Icons.logo className="h-8 w-8" /> : <Shield className="h-8 w-8 text-muted-foreground" />}
           </div>
           <div className="text-center">
               {match.status === 'Upcoming' ? (
@@ -44,7 +45,7 @@ const MatchItem = ({ match }: { match: (typeof initialMatches)[0] }) => {
               )}
           </div>
            <div className="flex items-center gap-2 min-w-[100px] sm:min-w-[120px] flex-1 sm:flex-none">
-              {match.awayTeam === 'Moneni Pirates' ? <Icons.logo className="h-8 w-8" /> : <Shield className="h-8 w-8 text-muted-foreground" />}
+              {match.awayTeam === 'Mbabane Highlanders' ? <Icons.logo className="h-8 w-8" /> : <Shield className="h-8 w-8 text-muted-foreground" />}
               <span className="font-bold hidden sm:inline">{match.awayTeam}</span>
               <span className="font-bold sm:hidden">{match.awayTeam.substring(0,3).toUpperCase()}</span>
           </div>
@@ -156,7 +157,7 @@ export default function MatchesPage() {
         <div className="text-center mb-12">
             <h1 className="text-4xl md:text-5xl font-headline font-bold">Match Center</h1>
             <p className="mt-4 text-lg text-muted-foreground">
-            Fixtures, results, and live updates. Everything you need to follow the Pirates.
+            Fixtures, results, and live updates. Everything you need to follow the Highlanders.
             </p>
         </div>
 

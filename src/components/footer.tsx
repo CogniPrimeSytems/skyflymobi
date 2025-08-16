@@ -71,7 +71,7 @@ export function Footer() {
          <div className="flex flex-col items-center text-center mb-8">
             <Link href="/" className="flex flex-col items-center gap-2 mb-4">
               <Icons.logo width={64} height={64} />
-              <span className="font-headline text-xl font-bold">Moneni Pirates FC</span>
+              <span className="font-headline text-xl font-bold">Mbabane Highlanders AM FC</span>
             </Link>
             <p className="text-lg font-bold text-primary">Once a Pirate Always a Pirate</p>
           </div>
@@ -125,7 +125,7 @@ export function Footer() {
             <a href="#" aria-label="Instagram"><Instagram className="h-5 w-5 hover:text-primary transition-colors" /></a>
             <a href="#" aria-label="YouTube"><Youtube className="h-5 w-5 hover:text-primary transition-colors" /></a>
           </div>
-           <p className="text-sm text-muted-foreground text-center">&copy; {new Date().getFullYear()} Moneni Pirates FC. {t('allRightsReserved')}</p>
+           <p className="text-sm text-muted-foreground text-center">&copy; {new Date().getFullYear()} Mbabane Highlanders AM FC. {t('allRightsReserved')}</p>
         </div>
       </div>
     </footer>
