@@ -6,8 +6,9 @@ import { Icons } from '@/components/icons';
 import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { ArrowRight, BarChart, Dribbble, DollarSign, ShoppingCart, Shield } from 'lucide-react';
+import { ArrowRight, BarChart, Dribbble, DollarSign, ShoppingCart, Shield, Zap, Users, Wallet } from 'lucide-react';
 import Link from 'next/link';
+import { InteractiveBackground } from '@/components/interactive-background';
 
 export default function Home() {
   const features = [
@@ -67,40 +68,59 @@ export default function Home() {
     },
   ];
 
+  const stats = [
+    { icon: <Wallet className="h-8 w-8 text-primary" />, value: "50K+", label: "Digital Wallets" },
+    { icon: <Users className="h-8 w-8 text-primary" />, value: "10K+", label: "Team Memberships" },
+    { icon: <Zap className="h-8 w-8 text-primary" />, value: "E1M+", label: "Transaction Volume" },
+  ]
+
+  const partners = [
+      { name: "EFA", logo: "/efa-logo.png", hint: "EFA logo" },
+      { name: "PLE", logo: "/ple-logo.png", hint: "PLE logo" },
+      { name: "InstaPay", logo: "/instapay-logo.png", hint: "Instapay logo" },
+      { name: "Skybet", logo: "/skybet-logo.png", hint: "Skybet logo" },
+  ]
+
   return (
     <div className="flex flex-col min-h-screen">
       <main className="flex-1">
         {/* Hero Section */}
-        <section className="relative h-[60vh] min-h-[400px] w-full flex items-center justify-center text-primary-foreground bg-gray-900">
-          <Image
-            src="https://picsum.photos/1200/800"
-            alt="Abstract digital background"
-            data-ai-hint="digital abstract"
-            fill
-            className="absolute inset-0 z-0 opacity-20 object-cover"
-          />
-          <div className="relative z-10 text-center p-4">
-            <div className="flex flex-col items-center justify-center mb-4">
-              <Icons.logo width={240} height={90} />
+        <section className="relative bg-background">
+           <InteractiveBackground className="interactive-spotlight-bg flex h-[70vh] min-h-[500px] w-full flex-col items-center justify-center">
+            <div className="relative z-10 text-center p-4">
+                <div className="flex flex-col items-center justify-center mb-4">
+                <Icons.logo width={240} height={90} />
+                </div>
+                <p className="mt-4 text-lg md:text-xl max-w-3xl mx-auto text-muted-foreground">
+                Eswatini's Premium Super E-commerce Hub for Football
+                Optimization, Digitization, and Monetization.
+                </p>
+                <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
+                <Button asChild size="lg">
+                    <Link href="/contact">Learn More</Link>
+                </Button>
+                </div>
             </div>
-            <p className="mt-4 text-lg md:text-xl max-w-3xl mx-auto text-white/80">
-              Eswatini's Premium Super E-commerce Hub for Football
-              Optimization, Digitization, and Monetization.
-            </p>
-            <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
-              <Button
-                asChild
-                size="lg"
-                variant="outline"
-                className="bg-transparent text-white border-white hover:bg-white hover:text-primary"
-              >
-                <Link href="/contact">Learn More</Link>
-              </Button>
-            </div>
-          </div>
+           </InteractiveBackground>
         </section>
 
-        <section className="py-12 md:py-24 bg-secondary/50">
+        {/* Stats Section */}
+        <section className="border-y bg-muted/50">
+            <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 text-center">
+                    {stats.map(stat => (
+                         <div key={stat.label} className="flex flex-col items-center gap-2">
+                             {stat.icon}
+                             <div className="text-4xl font-bold font-headline">{stat.value}</div>
+                             <p className="text-muted-foreground">{stat.label}</p>
+                         </div>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+
+        <section className="py-16 md:py-24 bg-background">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-16">
               <h2 className="text-3xl md:text-4xl font-headline font-bold">
@@ -134,10 +154,10 @@ export default function Home() {
                   value={feature.value}
                   className="mt-8"
                 >
-                  <Card className="shadow-lg bg-card">
+                  <Card className="shadow-lg bg-card overflow-hidden">
                     <div className="grid grid-cols-1 md:grid-cols-5 gap-0">
                       <div className="md:col-span-2">
-                        <div className="relative w-full h-64 md:h-full min-h-[250px] rounded-t-lg md:rounded-l-lg md:rounded-r-none overflow-hidden">
+                        <div className="relative w-full h-64 md:h-full min-h-[300px]">
                            <Image
                             src={feature.image}
                             alt={feature.title}
@@ -171,6 +191,67 @@ export default function Home() {
               ))}
             </Tabs>
           </div>
+        </section>
+
+         {/* How It Works Section */}
+        <section className="py-16 md:py-24 bg-muted/50">
+            <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="text-center mb-12">
+                    <h2 className="text-3xl md:text-4xl font-headline font-bold">From Vision to Value</h2>
+                    <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">A simple, powerful process to transform organizations.</p>
+                </div>
+                <div className="relative grid grid-cols-1 md:grid-cols-3 gap-8">
+                    {/* Dashed line connector for desktop */}
+                    <div className="hidden md:block absolute top-1/2 left-0 w-full h-px -translate-y-1/2">
+                        <svg width="100%" height="2">
+                            <line x1="0" y1="1" x2="100%" y2="1" strokeWidth="2" strokeDasharray="8 8" className="stroke-border" />
+                        </svg>
+                    </div>
+
+                    <div className="flex flex-col items-center text-center relative z-10">
+                        <div className="bg-primary text-primary-foreground rounded-full h-16 w-16 flex items-center justify-center text-2xl font-bold mb-4 border-4 border-background">1</div>
+                        <h3 className="text-xl font-semibold mb-2">Digitize</h3>
+                        <p className="text-muted-foreground">We build the digital infrastructure, from membership portals to e-commerce stores, bringing your operations online.</p>
+                    </div>
+                    <div className="flex flex-col items-center text-center relative z-10">
+                        <div className="bg-primary text-primary-foreground rounded-full h-16 w-16 flex items-center justify-center text-2xl font-bold mb-4 border-4 border-background">2</div>
+                        <h3 className="text-xl font-semibold mb-2">Analyze</h3>
+                        <p className="text-muted-foreground">Our platform collects data and provides powerful analytics, turning raw information into actionable insights for growth.</p>
+                    </div>
+                    <div className="flex flex-col items-center text-center relative z-10">
+                        <div className="bg-primary text-primary-foreground rounded-full h-16 w-16 flex items-center justify-center text-2xl font-bold mb-4 border-4 border-background">3</div>
+                        <h3 className="text-xl font-semibold mb-2">Monetize</h3>
+                        <p className="text-muted-foreground">We unlock new revenue streams through sponsorships, advertising, e-ticketing, and merchandise sales.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        {/* Partners Section */}
+        <section className="py-12 md:py-20">
+             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+                <h3 className="text-center text-lg font-semibold text-muted-foreground mb-8">Powering the future with our trusted partners</h3>
+                <div className="flex flex-wrap justify-center items-center gap-x-8 gap-y-4">
+                   {partners.map(partner => (
+                       <div key={partner.name} className="relative h-12 w-32 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all">
+                         <Image src={partner.logo} alt={partner.name} data-ai-hint={partner.hint} fill className="object-contain" />
+                       </div>
+                   ))}
+                </div>
+            </div>
+        </section>
+
+        {/* Final CTA Section */}
+        <section className="bg-primary/5 border-t">
+            <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center">
+                 <h2 className="text-3xl md:text-4xl font-headline font-bold">Ready to Transform Your Organization?</h2>
+                 <p className="mt-4 text-lg text-muted-foreground max-w-xl mx-auto">Join the digital revolution and unlock new opportunities with Skyfly.mobi.</p>
+                 <div className="mt-8">
+                     <Button asChild size="lg">
+                         <Link href="/contact">Get In Touch</Link>
+                     </Button>
+                 </div>
+            </div>
         </section>
       </main>
     </div>
