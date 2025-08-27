@@ -4,7 +4,7 @@
 import React, { useState, useMemo, useEffect, FormEvent, ChangeEvent } from 'react';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Activity, CreditCard, DollarSign, Users, PlusCircle, BarChart2, TrendingUp, TrendingDown, Minus, MoreVertical, CheckCircle, XCircle, AlertCircle, User, Edit, Star, Shield, BadgeCheck, Calendar, FileText, Eye, EyeOff, Send, Bot, MessageSquare, Upload, Newspaper, Globe, Trash2, View } from 'lucide-react';
+import { Activity, CreditCard, DollarSign, Users, PlusCircle, BarChart2, TrendingUp, TrendingDown, Minus, MoreVertical, CheckCircle, XCircle, AlertCircle, User, Edit, Star, Shield, BadgeCheck, Calendar, FileText, Eye, EyeOff, Send, Bot, MessageSquare, Upload, Newspaper, Globe, Trash2, View, Trophy, Flag, UserCheck, BarChart, HardHat, FilePieChart, Megaphone, CalendarDays, Ticket } from 'lucide-react';
 import {
   Table,
   TableBody,
@@ -15,7 +15,7 @@ import {
 } from "@/components/ui/table"
 import Image from 'next/image';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis, Tooltip } from 'recharts';
+import { Bar as RechartsBar, BarChart as RechartsBarChart, ResponsiveContainer, XAxis, YAxis, Tooltip } from 'recharts';
 import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
 import {
@@ -52,628 +52,315 @@ import {
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/hooks/use-auth';
-import { Icons } from '@/components/icons';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Skeleton } from '@/components/ui/skeleton';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
+import { allTeams } from '@/lib/placeholder-data';
 
-const generateSalesData = () => [
-  { name: "Jan", total: Math.floor(Math.random() * 5000) + 1000 },
-  { name: "Feb", total: Math.floor(Math.random() * 5000) + 1000 },
-  { name: "Mar", total: Math.floor(Math.random() * 5000) + 1000 },
-  { name: "Apr", total: Math.floor(Math.random() * 5000) + 1000 },
-  { name: "May", total: Math.floor(Math.random() * 5000) + 1000 },
-  { name: "Jun", total: Math.floor(Math.random() * 5000) + 1000 },
-  { name: "Jul", total: Math.floor(Math.random() * 5000) + 1000 },
-  { name: "Aug", total: Math.floor(Math.random() * 5000) + 1000 },
-  { name: "Sep", total: Math.floor(Math.random() * 5000) + 1000 },
-  { name: "Oct", total: Math.floor(Math.random() * 5000) + 1000 },
-  { name: "Nov", total: Math.floor(Math.random() * 5000) + 1000 },
-  { name: "Dec", total: Math.floor(Math.random() * 5000) + 1000 },
-];
-
-const recentSales = [
-    { name: "Sipho Dlamini", email: "s.dlamini@example.com", amount: "R1,200.00", type: "Season Ticket"},
-    { name: "Thabo Mkhize", email: "t.mkhize@example.com", amount: "R799.99", type: "Home Jersey"},
-    { name: "Nandi Zulu", email: "n.zulu@example.com", amount: "R80.00", type: "Match Ticket"},
-    { name: "Bongani Shongwe", email: "b.shongwe@example.com", amount: "R249.99", type: "Club Scarf"},
-    { name: "Lerato Mokoena", email: "l.mokoena@example.com", amount: "R80.00", type: "Match Ticket"},
-]
-
-const sampleNews = [
-    {id: 1, title: "Skyfly.mobi Launches New Digital Platform", author: "Admin", date: "2024-07-28", status: "Published"},
-    {id: 2, title: "EFA Partnership Announced", author: "Admin", date: "2024-07-25", status: "Published"},
-    {id: 3, title: "PLE Web App Goes Live", author: "Admin", date: "2024-07-22", status: "Published"},
-    {id: 4, title: "New Sponsorship Opportunities", author: "Admin", date: "2024-07-20", status: "Draft"},
-]
-
-const initialPleTeams = [
-    { id: 1, name: 'Mbabane Highlanders', city: 'Mbabane', members: 1250, status: 'Active' },
-    { id: 2, name: 'Mbabane Swallows', city: 'Mbabane', members: 1180, status: 'Active' },
-    { id: 3, name: 'Manzini Wanderers', city: 'Manzini', members: 980, status: 'Active' },
-    { id: 4, name: 'Green Mamba', city: 'Simunye', members: 850, status: 'Active' },
-    { id: 5, name: 'Royal Leopard', city: 'Simunye', members: 920, status: 'Active' },
-    { id: 6, name: 'Young Buffaloes', city: 'Mbabane', members: 760, status: 'Active' },
-    { id: 7, name: 'Moneni Pirates', city: 'Manzini', members: 650, status: 'Active' },
-    { id: 8, name: 'Nsingizini Hotspurs', city: 'Nsingizini', members: 550, status: 'Active' },
-    { id: 9, name: 'Manzini Sea Birds', city: 'Manzini', members: 480, status: 'Active' },
-    { id: 10, name: 'Tambuti FC', city: 'Big Bend', members: 450, status: 'Active' },
-    { id: 11, name: 'Denver Sundowns', city: 'Manzini', members: 430, status: 'Active' },
-    { id: 12, name: 'Madlenya FC', city: 'Siphofaneni', members: 390, status: 'Active' },
-    { id: 13, name: 'Illovo FC', city: 'Big Bend', members: 350, status: 'Inactive' },
-    { id: 14, name: 'Ezulwini United', city: 'Ezulwini', members: 410, status: 'Active' },
-    { id: 15, name: 'Rangers FC', city: 'Shiselweni', members: 320, status: 'Active' },
-    { id: 16, name: 'Lozitha Spurs FC', city: 'Lozitha', members: 300, status: 'Active' },
-];
-
-type Team = typeof initialPleTeams[0];
+type Team = typeof allTeams[0];
 
 
-const AdminDashboard = () => {
-  const [salesData, setSalesData] = useState<any[]>([]);
-  const [pleTeams, setPleTeams] = useState<Team[]>(initialPleTeams);
-  const [selectedTeam, setSelectedTeam] = useState<Team | null>(null);
-  const [isEditTeamDialogOpen, setEditTeamDialogOpen] = useState(false);
-  
-  const router = useRouter();
-
-  const handleEditTeam = (team: Team) => {
-    setSelectedTeam(team);
-    setEditTeamDialogOpen(true);
-  };
-  
-  const handleSaveTeam = (event: React.FormEvent<HTMLFormElement>) => {
-      event.preventDefault();
-      if (!selectedTeam) return;
-
-      const formData = new FormData(event.currentTarget);
-      const updatedTeam = {
-          ...selectedTeam,
-          name: formData.get('name') as string,
-          city: formData.get('city') as string,
-      };
-      
-      setPleTeams(pleTeams.map(t => t.id === updatedTeam.id ? updatedTeam : t));
-      setEditTeamDialogOpen(false);
-      setSelectedTeam(null);
-  }
-
-  const handleDeleteTeam = (teamId: number) => {
-    setPleTeams(pleTeams.filter(t => t.id !== teamId));
-  };
-  
-  const [isMounted, setIsMounted] = useState(false);
-  useEffect(() => {
-    setIsMounted(true);
-    setSalesData(generateSalesData());
-  }, []);
-
-
-  // Memoize computed values
-  const totalRevenue = useMemo(() => isMounted ? salesData.reduce((acc, curr) => acc + curr.total, 0).toLocaleString('en-ZA', { style: 'currency', currency: 'ZAR' }) : "R0.00", [isMounted, salesData]);
-  
-  if (!isMounted) {
+const EFADashboard = () => {
     return (
-        <div className="flex-1 space-y-4 p-4 sm:p-8 pt-6">
+        <>
             <div className="flex items-center justify-between space-y-2">
-                <h2 className="text-3xl font-bold tracking-tight">Dashboard</h2>
+              <h2 className="text-3xl font-bold tracking-tight flex items-center gap-2"><Shield className="h-8 w-8"/>EFA Dashboard</h2>
             </div>
-             <p>Loading...</p>
-        </div>
-    );
-  }
-  
-  return (
-    <>
-        <div className="flex items-center justify-between space-y-2">
-          <h2 className="text-3xl font-bold tracking-tight">Admin Dashboard</h2>
-        </div>
-
-        <Tabs defaultValue="overview" className="space-y-4">
-            <ScrollArea>
+            <Tabs defaultValue="overview" className="space-y-4">
                 <TabsList>
                     <TabsTrigger value="overview">Overview</TabsTrigger>
-                    <TabsTrigger value="content">Content</TabsTrigger>
-                    <TabsTrigger value="users">Users</TabsTrigger>
+                    <TabsTrigger value="registrations">Registrations</TabsTrigger>
+                    <TabsTrigger value="national_teams">National Teams</TabsTrigger>
+                    <TabsTrigger value="development">Development</TabsTrigger>
+                </TabsList>
+                <TabsContent value="overview" className="space-y-4">
+                    <Card>
+                        <CardHeader>
+                            <CardTitle>Welcome to the EFA Portal</CardTitle>
+                            <CardDescription>Oversee and manage the national football ecosystem of Eswatini.</CardDescription>
+                        </CardHeader>
+                        <CardContent className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+                             <Card>
+                                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                                    <CardTitle className="text-sm font-medium">Total Registered Players</CardTitle>
+                                    <Users className="h-4 w-4 text-muted-foreground"/>
+                                </CardHeader>
+                                <CardContent>
+                                    <div className="text-2xl font-bold">15,231</div>
+                                    <p className="text-xs text-muted-foreground">+1,200 since last season</p>
+                                </CardContent>
+                             </Card>
+                             <Card>
+                                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                                    <CardTitle className="text-sm font-medium">National Teams</CardTitle>
+                                    <Flag className="h-4 w-4 text-muted-foreground"/>
+                                </CardHeader>
+                                <CardContent>
+                                    <div className="text-2xl font-bold">5</div>
+                                    <p className="text-xs text-muted-foreground">Senior, U23, U20, U17, Women's</p>
+                                </CardContent>
+                             </Card>
+                             <Card>
+                                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                                    <CardTitle className="text-sm font-medium">Active Coaches</CardTitle>
+                                    <UserCheck className="h-4 w-4 text-muted-foreground"/>
+                                </CardHeader>
+                                <CardContent>
+                                    <div className="text-2xl font-bold">480</div>
+                                    <p className="text-xs text-muted-foreground">+25 certified this year</p>
+                                </CardContent>
+                             </Card>
+                             <Card>
+                                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                                    <CardTitle className="text-sm font-medium">Development Programs</CardTitle>
+                                    <BarChart className="h-4 w-4 text-muted-foreground"/>
+                                </CardHeader>
+                                <CardContent>
+                                    <div className="text-2xl font-bold">12</div>
+                                    <p className="text-xs text-muted-foreground">Across all regions</p>
+                                </CardContent>
+                             </Card>
+                        </CardContent>
+                    </Card>
+                </TabsContent>
+                 <TabsContent value="registrations">
+                     <Card>
+                         <CardHeader>
+                             <CardTitle>Player & Official Registrations</CardTitle>
+                             <CardDescription>Manage and verify all official registrations in the national database.</CardDescription>
+                         </CardHeader>
+                         <CardContent>
+                             <p>Registration management tools will be available here.</p>
+                         </CardContent>
+                     </Card>
+                </TabsContent>
+            </Tabs>
+        </>
+    );
+};
+
+const PLEDashboard = () => {
+    const [pleTeams, setPleTeams] = useState<Team[]>(allTeams);
+    const [selectedTeam, setSelectedTeam] = useState<Team | null>(null);
+    const [isEditTeamDialogOpen, setEditTeamDialogOpen] = useState(false);
+    
+    const router = useRouter();
+
+    const handleEditTeam = (team: Team) => {
+      setSelectedTeam(team);
+      setEditTeamDialogOpen(true);
+    };
+    
+    const handleSaveTeam = (event: React.FormEvent<HTMLFormElement>) => {
+        event.preventDefault();
+        if (!selectedTeam) return;
+
+        const formData = new FormData(event.currentTarget);
+        const updatedTeam = {
+            ...selectedTeam,
+            name: formData.get('name') as string,
+            city: formData.get('city') as string,
+        };
+        
+        setPleTeams(pleTeams.map(t => t.id === updatedTeam.id ? updatedTeam : t));
+        setEditTeamDialogOpen(false);
+        setSelectedTeam(null);
+    }
+
+    const handleDeleteTeam = (teamId: number) => {
+      setPleTeams(pleTeams.filter(t => t.id !== teamId));
+    };
+
+    return (
+        <>
+            <div className="flex items-center justify-between space-y-2">
+              <h2 className="text-3xl font-bold tracking-tight flex items-center gap-2"><Trophy className="h-8 w-8" />PLE Dashboard</h2>
+            </div>
+            <Tabs defaultValue="overview" className="space-y-4">
+                <TabsList>
+                    <TabsTrigger value="overview">Overview</TabsTrigger>
                     <TabsTrigger value="teams">Teams</TabsTrigger>
+                    <TabsTrigger value="fixtures">Fixtures</TabsTrigger>
                     <TabsTrigger value="sponsorships">Sponsorships</TabsTrigger>
                 </TabsList>
-            </ScrollArea>
-
-          <TabsContent value="overview" className="space-y-4">
-            <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-               <Dialog>
-                 <DialogTrigger asChild>
-                    <Card className="cursor-pointer hover:shadow-lg hover:border-primary transition-all">
-                      <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium">
-                          Total Revenue
-                        </CardTitle>
-                        <DollarSign className="h-4 w-4 text-muted-foreground" />
+                <TabsContent value="overview" className="space-y-4">
+                     <Card>
+                        <CardHeader>
+                            <CardTitle>Welcome to the PLE Portal</CardTitle>
+                            <CardDescription>Manage the Premier League of Eswatini, its teams, fixtures, and commercial activities.</CardDescription>
+                        </CardHeader>
+                        <CardContent className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+                             <Card>
+                                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                                    <CardTitle className="text-sm font-medium">League Revenue</CardTitle>
+                                    <DollarSign className="h-4 w-4 text-muted-foreground"/>
+                                </CardHeader>
+                                <CardContent>
+                                    <div className="text-2xl font-bold">R 12,450,000</div>
+                                    <p className="text-xs text-muted-foreground">+15% from last season</p>
+                                </CardContent>
+                             </Card>
+                             <Card>
+                                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                                    <CardTitle className="text-sm font-medium">Total Tickets Sold</CardTitle>
+                                    <Ticket className="h-4 w-4 text-muted-foreground"/>
+                                </CardHeader>
+                                <CardContent>
+                                    <div className="text-2xl font-bold">150,890</div>
+                                    <p className="text-xs text-muted-foreground">+22% from last season</p>
+                                </CardContent>
+                             </Card>
+                              <Card>
+                                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                                    <CardTitle className="text-sm font-medium">Active Sponsorships</CardTitle>
+                                    <Megaphone className="h-4 w-4 text-muted-foreground"/>
+                                </CardHeader>
+                                <CardContent>
+                                    <div className="text-2xl font-bold">8</div>
+                                    <p className="text-xs text-muted-foreground">2 new partners this season</p>
+                                </CardContent>
+                             </Card>
+                            <Card>
+                                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                                    <CardTitle className="text-sm font-medium">Upcoming Fixtures</CardTitle>
+                                    <CalendarDays className="h-4 w-4 text-muted-foreground"/>
+                                </CardHeader>
+                                <CardContent>
+                                    <div className="text-2xl font-bold">4</div>
+                                    <p className="text-xs text-muted-foreground">In the next 7 days</p>
+                                </CardContent>
+                             </Card>
+                        </CardContent>
+                    </Card>
+                </TabsContent>
+                <TabsContent value="teams" className="space-y-4">
+                    <Card>
+                      <CardHeader>
+                        <CardTitle>PLE Teams</CardTitle>
+                        <CardDescription>Manage Premier League of Eswatini teams.</CardDescription>
                       </CardHeader>
                       <CardContent>
-                        <div className="text-2xl font-bold">{totalRevenue}</div>
-                        <p className="text-xs text-muted-foreground">
-                          +20.1% from last month
-                        </p>
-                      </CardContent>
-                    </Card>
-                 </DialogTrigger>
-                 <DialogContent>
-                    <DialogHeader>
-                        <DialogTitle>Revenue Breakdown</DialogTitle>
-                        <DialogDescription>Details of revenue sources for the last month.</DialogDescription>
-                    </DialogHeader>
-                    <Table>
-                        <TableHeader>
-                            <TableRow>
-                                <TableHead>Source</TableHead>
-                                <TableHead className="text-right">Amount</TableHead>
-                            </TableRow>
-                        </TableHeader>
-                        <TableBody>
-                            <TableRow>
-                                <TableCell>Ticket Sales</TableCell>
-                                <TableCell className="text-right">R 125,430.00</TableCell>
-                            </TableRow>
-                             <TableRow>
-                                <TableCell>Merchandise</TableCell>
-                                <TableCell className="text-right">R 89,210.50</TableCell>
-                            </TableRow>
-                             <TableRow>
-                                <TableCell>Memberships</TableCell>
-                                <TableCell className="text-right">R 210,800.00</TableCell>
-                            </TableRow>
-                             <TableRow>
-                                <TableCell className="font-bold">Total</TableCell>
-                                <TableCell className="text-right font-bold">R 425,440.50</TableCell>
-                            </TableRow>
-                        </TableBody>
-                    </Table>
-                 </DialogContent>
-               </Dialog>
-                <Dialog>
-                  <DialogTrigger asChild>
-                    <Card className="cursor-pointer hover:shadow-lg hover:border-primary transition-all">
-                      <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium">
-                          Memberships
-                        </CardTitle>
-                        <Users className="h-4 w-4 text-muted-foreground" />
-                      </CardHeader>
-                      <CardContent>
-                        <div className="text-2xl font-bold">+2350</div>
-                        <p className="text-xs text-muted-foreground">
-                          +180.1% from last month
-                        </p>
-                      </CardContent>
-                    </Card>
-                  </DialogTrigger>
-                  <DialogContent>
-                    <DialogHeader>
-                        <DialogTitle>Membership Details</DialogTitle>
-                        <DialogDescription>New memberships in the last 30 days.</DialogDescription>
-                    </DialogHeader>
-                    <Table>
-                        <TableHeader>
-                            <TableRow>
-                                <TableHead>Tier</TableHead>
-                                <TableHead className="text-right">New Members</TableHead>
-                            </TableRow>
-                        </TableHeader>
-                        <TableBody>
-                            <TableRow>
-                                <TableCell>Gold</TableCell>
-                                <TableCell className="text-right">50</TableCell>
-                            </TableRow>
-                            <TableRow>
-                                <TableCell>Silver</TableCell>
-                                <TableCell className="text-right">250</TableCell>
-                            </TableRow>
-                             <TableRow>
-                                <TableCell>Bronze</TableCell>
-                                <TableCell className="text-right">2050</TableCell>
-                            </TableRow>
-                            <TableRow>
-                                <TableCell className="font-bold">Total</TableCell>
-                                <TableCell className="text-right font-bold">2350</TableCell>
-                            </TableRow>
-                        </TableBody>
-                    </Table>
-                  </DialogContent>
-                </Dialog>
-                <Dialog>
-                    <DialogTrigger asChild>
-                        <Card className="cursor-pointer hover:shadow-lg hover:border-primary transition-all">
-                          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                            <CardTitle className="text-sm font-medium">Ticket Sales</CardTitle>
-                            <CreditCard className="h-4 w-4 text-muted-foreground" />
-                          </CardHeader>
-                          <CardContent>
-                            <div className="text-2xl font-bold">+12,234</div>
-                            <p className="text-xs text-muted-foreground">
-                              +19% from last month
-                            </p>
-                          </CardContent>
-                        </Card>
-                    </DialogTrigger>
-                    <DialogContent>
-                        <DialogHeader>
-                            <DialogTitle>Ticket Sales Details</DialogTitle>
-                            <DialogDescription>Ticket sales for recent matches.</DialogDescription>
-                        </DialogHeader>
-                        <Table>
+                         <div className="text-right mb-4">
+                            <Button><PlusCircle className="mr-2 h-4 w-4" /> Add Team</Button>
+                         </div>
+                         <Table>
                             <TableHeader>
                                 <TableRow>
-                                    <TableHead>Match</TableHead>
-                                    <TableHead className="text-right">Tickets Sold</TableHead>
+                                    <TableHead>Team Name</TableHead>
+                                    <TableHead>City</TableHead>
+                                    <TableHead>Members</TableHead>
+                                    <TableHead>Status</TableHead>
+                                    <TableHead className="text-right">Actions</TableHead>
                                 </TableRow>
                             </TableHeader>
-                             <TableBody>
-                                <TableRow>
-                                    <TableCell>vs Manzini Wanderers</TableCell>
-                                    <TableCell className="text-right">5,432</TableCell>
-                                </TableRow>
-                                 <TableRow>
-                                    <TableCell>vs Green Mamba</TableCell>
-                                    <TableCell className="text-right">3,120</TableCell>
-                                </TableRow>
-                                 <TableRow>
-                                    <TableCell>vs Mbabane Swallows</TableCell>
-                                    <TableCell className="text-right">3,682</TableCell>
-                                </TableRow>
-                                <TableRow>
-                                    <TableCell className="font-bold">Total</TableCell>
-                                    <TableCell className="text-right font-bold">12,234</TableCell>
-                                </TableRow>
-                            </TableBody>
-                        </Table>
-                    </DialogContent>
-                </Dialog>
-                 <Dialog>
-                    <DialogTrigger asChild>
-                        <Card className="cursor-pointer hover:shadow-lg hover:border-primary transition-all">
-                          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                            <CardTitle className="text-sm font-medium">
-                              Online Activity
-                            </CardTitle>
-                            <Activity className="h-4 w-4 text-muted-foreground" />
-                          </CardHeader>
-                          <CardContent>
-                            <div className="text-2xl font-bold">+573</div>
-                            <p className="text-xs text-muted-foreground">
-                              +201 since last hour
-                            </p>
-                          </CardContent>
-                        </Card>
-                    </DialogTrigger>
-                    <DialogContent>
-                        <DialogHeader>
-                            <DialogTitle>Online Activity</DialogTitle>
-                            <DialogDescription>Website traffic and engagement.</DialogDescription>
-                        </DialogHeader>
-                         <ResponsiveContainer width="100%" height={250}>
-                             <BarChart data={[{name: 'Home', visits: 4300}, {name: 'News', visits: 2100}, {name: 'Store', visits: 1800}, {name: 'Team', visits: 3200}]}>
-                                <XAxis dataKey="name" stroke="#888888" fontSize={12} />
-                                <YAxis stroke="#888888" fontSize={12} />
-                                <Tooltip cursor={{ fill: 'hsl(var(--muted))' }} contentStyle={{ backgroundColor: 'hsl(var(--background))' }}/>
-                                <Bar dataKey="visits" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
-                            </BarChart>
-                        </ResponsiveContainer>
-                    </DialogContent>
-                 </Dialog>
-            </div>
-            <div className="grid gap-4 grid-cols-1 lg:grid-cols-7">
-                <Card className="lg:col-span-4">
-                  <CardHeader>
-                    <CardTitle>Overview</CardTitle>
-                  </CardHeader>
-                  <CardContent className="pl-2">
-                    <ResponsiveContainer width="100%" height={350}>
-                        <BarChart data={salesData}>
-                            <XAxis
-                            dataKey="name"
-                            stroke="#888888"
-                            fontSize={12}
-                            tickLine={false}
-                            axisLine={false}
-                            />
-                            <YAxis
-                            stroke="#888888"
-                            fontSize={12}
-                            tickLine={false}
-                            axisLine={false}
-                            tickFormatter={(value) => `R${value / 1000}k`}
-                            />
-                            <Tooltip
-                            cursor={{ fill: 'hsl(var(--muted))' }}
-                            contentStyle={{ backgroundColor: 'hsl(var(--background))', border: '1px solid hsl(var(--border))' }}
-                            />
-                            <Bar dataKey="total" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
-                        </BarChart>
-                    </ResponsiveContainer>
-                  </CardContent>
-                </Card>
-                <Card className="lg:col-span-3">
-                  <CardHeader>
-                    <CardTitle>Recent Sales</CardTitle>
-                    <CardDescription>
-                      You made 265 sales this month.
-                    </CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <Table>
-                      <TableHeader>
-                        <TableRow>
-                          <TableHead>Customer</TableHead>
-                          <TableHead>Type</TableHead>
-                          <TableHead className="text-right">Amount</TableHead>
-                        </TableRow>
-                      </TableHeader>
-                      <TableBody>
-                        {recentSales.map((sale) => (
-                           <TableRow key={sale.email}>
-                            <TableCell>
-                              <div className="font-medium">{sale.name}</div>
-                              <div className="text-sm text-muted-foreground">
-                                {sale.email}
-                              </div>
-                            </TableCell>
-                            <TableCell>{sale.type}</TableCell>
-                            <TableCell className="text-right">{sale.amount}</TableCell>
-                          </TableRow>
-                        ))}
-                      </TableBody>
-                    </Table>
-                  </CardContent>
-                </Card>
-            </div>
-          </TabsContent>
-
-          <TabsContent value="content" className="space-y-4">
-            <Tabs defaultValue="news" className="w-full">
-              <TabsList>
-                <TabsTrigger value="news">News & Articles</TabsTrigger>
-                <TabsTrigger value="site">Website Content</TabsTrigger>
-              </TabsList>
-              <TabsContent value="news" className="mt-4">
-                <Card>
-                  <CardHeader>
-                    <CardTitle>News & Articles</CardTitle>
-                    <CardDescription>Create, edit, and manage news articles.</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="text-right mb-4">
-                      <Dialog>
-                        <DialogTrigger asChild>
-                          <Button><PlusCircle className="mr-2" />Add New Article</Button>
-                        </DialogTrigger>
-                        <DialogContent>
-                          <DialogHeader>
-                            <DialogTitle>Add New Article</DialogTitle>
-                            <DialogDescription>Fill in the details for the new article.</DialogDescription>
-                          </DialogHeader>
-                          <div className="grid gap-4 py-4">
-                            <Input placeholder="Article Title" />
-                            <Textarea placeholder="Article content... Supports Markdown." rows={10} />
-                            <Input type="file" />
-                          </div>
-                          <DialogFooter>
-                            <DialogClose asChild><Button variant="outline">Cancel</Button></DialogClose>
-                            <Button>Save as Draft</Button>
-                            <Button>Publish</Button>
-                          </DialogFooter>
-                        </DialogContent>
-                      </Dialog>
-                    </div>
-                    <Table>
-                        <TableHeader>
-                            <TableRow>
-                                <TableHead>Title</TableHead>
-                                <TableHead>Author</TableHead>
-                                <TableHead>Date</TableHead>
-                                <TableHead>Status</TableHead>
-                                <TableHead className="text-right">Actions</TableHead>
-                            </TableRow>
-                        </TableHeader>
-                        <TableBody>
-                          {sampleNews.map(article => (
-                            <TableRow key={article.id}>
-                                <TableCell>{article.title}</TableCell>
-                                <TableCell>{article.author}</TableCell>
-                                <TableCell>{article.date}</TableCell>
-                                <TableCell><Badge variant={article.status === 'Published' ? 'default' : 'secondary'}>{article.status}</Badge></TableCell>
-                                <TableCell className="text-right">
-                                    <Button variant="ghost" size="icon"><Edit className="h-4 w-4" /></Button>
-                                    <Button variant="ghost" size="icon"><Trash2 className="h-4 w-4" /></Button>
-                                </TableCell>
-                            </TableRow>
-                          ))}
-                        </TableBody>
-                    </Table>
-                  </CardContent>
-                </Card>
-              </TabsContent>
-              <TabsContent value="site" className="mt-4">
-                <Card>
-                  <CardHeader>
-                    <CardTitle>Website Content</CardTitle>
-                    <CardDescription>Edit content for the main website pages.</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-4">
-                      <div className="border p-4 rounded-lg">
-                        <div className="flex justify-between items-center">
-                          <div>
-                            <h3 className="font-semibold">Homepage Hero Section</h3>
-                            <p className="text-sm text-muted-foreground">The main text on the landing page.</p>
-                          </div>
-                          <Dialog>
-                            <DialogTrigger asChild><Button variant="outline">Edit</Button></DialogTrigger>
-                             <DialogContent>
-                              <DialogHeader>
-                                <DialogTitle>Edit Homepage Hero</DialogTitle>
-                                <DialogDescription>Update the title and subtitle.</DialogDescription>
-                              </DialogHeader>
-                              <div className="grid gap-4 py-4">
-                                <Label htmlFor="hero-title">Title</Label>
-                                <Input id="hero-title" defaultValue="Skyfly.mobi" />
-                                <Label htmlFor="hero-subtitle">Subtitle</Label>
-                                <Textarea id="hero-subtitle" defaultValue="Eswatini's Premium Super E-commerce Hub for Football Optimization, Digitization, and Monetization." />
-                              </div>
-                              <DialogFooter>
-                                <DialogClose asChild><Button variant="outline">Cancel</Button></DialogClose>
-                                <Button>Save Changes</Button>
-                              </DialogFooter>
-                            </DialogContent>
-                          </Dialog>
-                        </div>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-              </TabsContent>
-            </Tabs>
-          </TabsContent>
-          
-          <TabsContent value="users" className="space-y-4">
-            <Card>
-                <CardHeader>
-                    <CardTitle>Users</CardTitle>
-                    <CardDescription>View and manage website users.</CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <Table>
-                        <TableHeader>
-                            <TableRow>
-                                <TableHead>Name</TableHead>
-                                <TableHead className="hidden sm:table-cell">Email</TableHead>
-                                <TableHead>Role</TableHead>
-                                <TableHead className="text-right">Actions</TableHead>
-                            </TableRow>
-                        </TableHeader>
-                        <TableBody>
-                            <TableRow>
-                                <TableCell>Admin User</TableCell>
-                                <TableCell className="hidden sm:table-cell">admin@example.com</TableCell>
-                                <TableCell><Badge>Admin</Badge></TableCell>
-                                <TableCell className="text-right">
-                                    <Button variant="ghost" size="sm">Edit</Button>
-                                </TableCell>
-                            </TableRow>
-                             <TableRow>
-                                <TableCell>Sipho Dlamini</TableCell>
-                                <TableCell className="hidden sm:table-cell">s.dlamini@example.com</TableCell>
-                                <TableCell><Badge variant="secondary">User</Badge></TableCell>
-                                <TableCell className="text-right">
-                                    <Button variant="ghost" size="sm">Edit</Button>
-                                </TableCell>
-                            </TableRow>
-                        </TableBody>
-                    </Table>
-                </CardContent>
-            </Card>
-          </TabsContent>
-          
-          <TabsContent value="teams" className="space-y-4">
-            <Card>
-              <CardHeader>
-                <CardTitle>PLE Teams</CardTitle>
-                <CardDescription>Manage Premier League of Eswatini teams.</CardDescription>
-              </CardHeader>
-              <CardContent>
-                 <div className="text-right mb-4">
-                    <Button><PlusCircle className="mr-2 h-4 w-4" /> Add Team</Button>
-                 </div>
-                 <Table>
-                    <TableHeader>
-                        <TableRow>
-                            <TableHead>Team Name</TableHead>
-                            <TableHead>City</TableHead>
-                            <TableHead>Members</TableHead>
-                            <TableHead>Status</TableHead>
-                            <TableHead className="text-right">Actions</TableHead>
-                        </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {pleTeams.map(team => (
-                        <TableRow key={team.id}>
-                            <TableCell className="font-medium">{team.name}</TableCell>
-                            <TableCell>{team.city}</TableCell>
-                            <TableCell>{team.members.toLocaleString()}</TableCell>
-                            <TableCell>
-                                <Badge variant={team.status === 'Active' ? 'default' : 'destructive'}>{team.status}</Badge>
-                            </TableCell>
-                            <TableCell className="text-right">
-                                <DropdownMenu>
-                                    <DropdownMenuTrigger asChild>
-                                        <Button variant="ghost" className="h-8 w-8 p-0">
-                                            <span className="sr-only">Open menu</span>
-                                            <MoreVertical className="h-4 w-4" />
-                                        </Button>
-                                    </DropdownMenuTrigger>
-                                    <DropdownMenuContent align="end">
-                                        <DropdownMenuItem onSelect={() => router.push(`/dashboard/teams/${team.id}`)}>
-                                            <View className="mr-2 h-4 w-4" />View Details
-                                        </DropdownMenuItem>
-                                        <DropdownMenuItem onSelect={() => handleEditTeam(team)}>
-                                            <Edit className="mr-2 h-4 w-4" />Edit Team
-                                        </DropdownMenuItem>
-                                         <AlertDialog>
-                                            <AlertDialogTrigger asChild>
-                                                <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="text-destructive">
-                                                    <Trash2 className="mr-2 h-4 w-4" />Delete Team
+                            <TableBody>
+                              {pleTeams.map(team => (
+                                <TableRow key={team.id}>
+                                    <TableCell className="font-medium">{team.name}</TableCell>
+                                    <TableCell>{team.city}</TableCell>
+                                    <TableCell>{team.members.toLocaleString()}</TableCell>
+                                    <TableCell>
+                                        <Badge variant={team.status === 'Active' ? 'default' : 'destructive'}>{team.status}</Badge>
+                                    </TableCell>
+                                    <TableCell className="text-right">
+                                        <DropdownMenu>
+                                            <DropdownMenuTrigger asChild>
+                                                <Button variant="ghost" className="h-8 w-8 p-0">
+                                                    <span className="sr-only">Open menu</span>
+                                                    <MoreVertical className="h-4 w-4" />
+                                                </Button>
+                                            </DropdownMenuTrigger>
+                                            <DropdownMenuContent align="end">
+                                                <DropdownMenuItem onSelect={() => router.push(`/dashboard/teams/${team.id}`)}>
+                                                    <View className="mr-2 h-4 w-4" />View Details
                                                 </DropdownMenuItem>
-                                            </AlertDialogTrigger>
-                                            <AlertDialogContent>
-                                                <AlertDialogHeader>
-                                                    <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-                                                    <AlertDialogDescription>
-                                                        This action cannot be undone. This will permanently delete the team {team.name}.
-                                                    </AlertDialogDescription>
-                                                </AlertDialogHeader>
-                                                <AlertDialogFooter>
-                                                    <AlertDialogCancel>Cancel</AlertDialogCancel>
-                                                    <AlertDialogAction onClick={() => handleDeleteTeam(team.id)}>Delete</AlertDialogAction>
-                                                </AlertDialogFooter>
-                                            </AlertDialogContent>
-                                        </AlertDialog>
-                                    </DropdownMenuContent>
-                                </DropdownMenu>
-                            </TableCell>
-                        </TableRow>
-                      ))}
-                    </TableBody>
-                 </Table>
-              </CardContent>
-            </Card>
-             <Dialog open={isEditTeamDialogOpen} onOpenChange={setEditTeamDialogOpen}>
-              <DialogContent>
-                <DialogHeader>
-                  <DialogTitle>Edit Team: {selectedTeam?.name}</DialogTitle>
-                </DialogHeader>
-                <form onSubmit={handleSaveTeam}>
-                    <div className="grid gap-4 py-4">
-                        <div className="grid grid-cols-4 items-center gap-4">
-                            <Label htmlFor="name" className="text-right">Name</Label>
-                            <Input id="name" name="name" defaultValue={selectedTeam?.name} className="col-span-3" />
-                        </div>
-                        <div className="grid grid-cols-4 items-center gap-4">
-                            <Label htmlFor="city" className="text-right">City</Label>
-                            <Input id="city" name="city" defaultValue={selectedTeam?.city} className="col-span-3" />
-                        </div>
-                    </div>
-                    <DialogFooter>
-                        <DialogClose asChild><Button variant="outline">Cancel</Button></DialogClose>
-                        <Button type="submit">Save Changes</Button>
-                    </DialogFooter>
-                </form>
-              </DialogContent>
-            </Dialog>
-          </TabsContent>
-        </Tabs>
-    </>
-  )
+                                                <DropdownMenuItem onSelect={() => handleEditTeam(team)}>
+                                                    <Edit className="mr-2 h-4 w-4" />Edit Team
+                                                </DropdownMenuItem>
+                                                 <AlertDialog>
+                                                    <AlertDialogTrigger asChild>
+                                                        <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="text-destructive">
+                                                            <Trash2 className="mr-2 h-4 w-4" />Delete Team
+                                                        </DropdownMenuItem>
+                                                    </AlertDialogTrigger>
+                                                    <AlertDialogContent>
+                                                        <AlertDialogHeader>
+                                                            <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                                                            <AlertDialogDescription>
+                                                                This action cannot be undone. This will permanently delete the team {team.name}.
+                                                            </AlertDialogDescription>
+                                                        </AlertDialogHeader>
+                                                        <AlertDialogFooter>
+                                                            <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                                            <AlertDialogAction onClick={() => handleDeleteTeam(team.id)}>Delete</AlertDialogAction>
+                                                        </AlertDialogFooter>
+                                                    </AlertDialogContent>
+                                                </AlertDialog>
+                                            </DropdownMenuContent>
+                                        </DropdownMenu>
+                                    </TableCell>
+                                </TableRow>
+                              ))}
+                            </TableBody>
+                         </Table>
+                      </CardContent>
+                    </Card>
+                     <Dialog open={isEditTeamDialogOpen} onOpenChange={setEditTeamDialogOpen}>
+                      <DialogContent>
+                        <DialogHeader>
+                          <DialogTitle>Edit Team: {selectedTeam?.name}</DialogTitle>
+                        </DialogHeader>
+                        <form onSubmit={handleSaveTeam}>
+                            <div className="grid gap-4 py-4">
+                                <div className="grid grid-cols-4 items-center gap-4">
+                                    <Label htmlFor="name" className="text-right">Name</Label>
+                                    <Input id="name" name="name" defaultValue={selectedTeam?.name} className="col-span-3" />
+                                </div>
+                                <div className="grid grid-cols-4 items-center gap-4">
+                                    <Label htmlFor="city" className="text-right">City</Label>
+                                    <Input id="city" name="city" defaultValue={selectedTeam?.city} className="col-span-3" />
+                                </div>
+                            </div>
+                            <DialogFooter>
+                                <DialogClose asChild><Button variant="outline">Cancel</Button></DialogClose>
+                                <Button type="submit">Save Changes</Button>
+                            </DialogFooter>
+                        </form>
+                      </DialogContent>
+                    </Dialog>
+                  </TabsContent>
+            </Tabs>
+        </>
+    );
+};
+
+const PLEWebAppDashboard = () => {
+    return (
+        <>
+            <div className="flex items-center justify-between space-y-2">
+              <h2 className="text-3xl font-bold tracking-tight flex items-center gap-2"><Newspaper className="h-8 w-8"/>PLE Web App CMS</h2>
+            </div>
+            <Tabs defaultValue="news" className="space-y-4">
+                <TabsList>
+                    <TabsTrigger value="news">News & Articles</TabsTrigger>
+                    <TabsTrigger value="site_content">Site Content</TabsTrigger>
+                    <TabsTrigger value="analytics">Analytics</TabsTrigger>
+                </TabsList>
+                <TabsContent value="news">
+                    <Card>
+                        <CardHeader>
+                            <CardTitle>News Management</CardTitle>
+                            <CardDescription>Create, edit, and publish articles for the PLE Web App.</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <div className="text-right mb-4">
+                                <Button><PlusCircle className="mr-2 h-4 w-4"/>Add New Article</Button>
+                            </div>
+                            <p>News article management table will be here.</p>
+                        </CardContent>
+                    </Card>
+                </TabsContent>
+            </Tabs>
+        </>
+    )
 }
 
 const UserDashboard = () => {
@@ -888,10 +575,60 @@ const UserDashboard = () => {
     )
 }
 
-export default function DashboardPage() {
-    const { user, loading } = useAuth();
+const DashboardContent = () => {
+    const searchParams = useSearchParams();
+    const portal = searchParams.get('portal');
+    const { user } = useAuth();
+    
+    // Default to user dashboard if not an admin or no specific portal
+    if (user?.email !== 'admin@example.com') {
+        return <UserDashboard />;
+    }
 
-    if (loading) {
+    switch(portal) {
+        case 'efa':
+            return <EFADashboard />;
+        case 'ple':
+            return <PLEDashboard />;
+        case 'ple-webapp':
+            return <PLEWebAppDashboard />;
+        default:
+            // A generic admin dashboard or a selection screen can be shown here
+             return (
+                <div>
+                    <h2 className="text-3xl font-bold tracking-tight">Admin Portal</h2>
+                    <p className="text-muted-foreground">Please select a portal to manage.</p>
+                     <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <Link href="/dashboard?portal=efa">
+                            <Card className="hover:bg-muted">
+                                <CardHeader><CardTitle>EFA Dashboard</CardTitle></CardHeader>
+                            </Card>
+                        </Link>
+                         <Link href="/dashboard?portal=ple">
+                            <Card className="hover:bg-muted">
+                                <CardHeader><CardTitle>PLE Dashboard</CardTitle></CardHeader>
+                            </Card>
+                        </Link>
+                         <Link href="/dashboard?portal=ple-webapp">
+                            <Card className="hover:bg-muted">
+                                <CardHeader><CardTitle>PLE Web App CMS</CardTitle></CardHeader>
+                            </Card>
+                        </Link>
+                    </div>
+                </div>
+            );
+    }
+}
+
+export default function DashboardPage() {
+    const { loading } = useAuth();
+    const [isMounted, setIsMounted] = useState(false);
+    
+    useEffect(() => {
+        setIsMounted(true);
+    }, []);
+
+    if (loading || !isMounted) {
         return (
             <div className="flex-1 space-y-4 p-4 sm:p-8 pt-6">
                 <div className="flex items-center justify-between space-y-2">
@@ -902,14 +639,15 @@ export default function DashboardPage() {
         );
     }
   
-    const isAdmin = user?.email === 'admin@example.com';
-  
     return (
         <div className="flex-1 space-y-4 p-4 sm:p-8 pt-6">
-            {isAdmin ? <AdminDashboard /> : <UserDashboard />}
+            <React.Suspense fallback={<p>Loading dashboard...</p>}>
+                <DashboardContent />
+            </React.Suspense>
         </div>
     );
 }
     
 
     
+

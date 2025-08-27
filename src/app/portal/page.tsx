@@ -42,12 +42,22 @@ const PortalLoginForm = ({ title, description, portalType }: { title: string, de
 
   const onSubmit = async (data: LoginFormValues) => {
     try {
-      await signInWithEmail(data.email, data.password);
-      router.push("/dashboard");
-      toast({
-        title: "Login Successful",
-        description: `Welcome to the ${title}.`,
-      });
+      // For admin, the portal type is passed to the dashboard
+      if (data.email === 'admin@example.com') {
+        await signInWithEmail(data.email, data.password);
+        router.push(`/dashboard?portal=${portalType}`);
+        toast({
+          title: "Login Successful",
+          description: `Welcome to the ${title}.`,
+        });
+      } else {
+        await signInWithEmail(data.email, data.password);
+        router.push("/dashboard");
+         toast({
+          title: "Login Successful",
+          description: "Welcome back!",
+        });
+      }
     } catch (error: any) {
       toast({
         variant: "destructive",
@@ -73,7 +83,7 @@ const PortalLoginForm = ({ title, description, portalType }: { title: string, de
                 <FormItem>
                   <FormLabel>Email</FormLabel>
                   <FormControl>
-                    <Input placeholder="m@example.com" {...field} />
+                    <Input placeholder="admin@example.com" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -136,3 +146,4 @@ export default function PortalPage() {
     </div>
   );
 }
+

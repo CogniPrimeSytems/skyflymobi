@@ -9,6 +9,7 @@ import { AuthProvider } from '@/hooks/use-auth';
 import { LocalizationProvider } from '@/hooks/use-localization';
 import { ScrollToTop } from '@/components/scroll-to-top';
 import { WhatsAppChat } from '@/components/whatsapp-chat';
+import { Suspense } from 'react';
 
 export const metadata: Metadata = {
   title: 'Skyfly.mobi - Eswatini Super E-commerce Hub',
@@ -35,7 +36,7 @@ export default function RootLayout({
         <AuthProvider>
           <LocalizationProvider>
             <Header />
-            <main className="flex-1">{children}</main>
+            <main className="flex-1"><Suspense>{children}</Suspense></main>
             <Footer />
             <Toaster />
             <ScrollToTop />
