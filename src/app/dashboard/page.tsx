@@ -55,6 +55,7 @@ import { useAuth } from '@/hooks/use-auth';
 import { Icons } from '@/components/icons';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Skeleton } from '@/components/ui/skeleton';
+import { useRouter } from 'next/navigation';
 
 const generateSalesData = () => [
   { name: "Jan", total: Math.floor(Math.random() * 5000) + 1000 },
@@ -86,7 +87,7 @@ const sampleNews = [
     {id: 4, title: "New Sponsorship Opportunities", author: "Admin", date: "2024-07-20", status: "Draft"},
 ]
 
-const pleTeams = [
+const initialPleTeams = [
     { id: 1, name: 'Mbabane Highlanders', city: 'Mbabane', members: 1250, status: 'Active' },
     { id: 2, name: 'Mbabane Swallows', city: 'Mbabane', members: 1180, status: 'Active' },
     { id: 3, name: 'Manzini Wanderers', city: 'Manzini', members: 980, status: 'Active' },
@@ -105,8 +106,41 @@ const pleTeams = [
     { id: 16, name: 'Lozitha Spurs FC', city: 'Lozitha', members: 300, status: 'Active' },
 ];
 
+type Team = typeof initialPleTeams[0];
+
+
 const AdminDashboard = () => {
   const [salesData, setSalesData] = useState<any[]>([]);
+  const [pleTeams, setPleTeams] = useState<Team[]>(initialPleTeams);
+  const [selectedTeam, setSelectedTeam] = useState<Team | null>(null);
+  const [isEditTeamDialogOpen, setEditTeamDialogOpen] = useState(false);
+  
+  const router = useRouter();
+
+  const handleEditTeam = (team: Team) => {
+    setSelectedTeam(team);
+    setEditTeamDialogOpen(true);
+  };
+  
+  const handleSaveTeam = (event: React.FormEvent<HTMLFormElement>) => {
+      event.preventDefault();
+      if (!selectedTeam) return;
+
+      const formData = new FormData(event.currentTarget);
+      const updatedTeam = {
+          ...selectedTeam,
+          name: formData.get('name') as string,
+          city: formData.get('city') as string,
+      };
+      
+      setPleTeams(pleTeams.map(t => t.id === updatedTeam.id ? updatedTeam : t));
+      setEditTeamDialogOpen(false);
+      setSelectedTeam(null);
+  }
+
+  const handleDeleteTeam = (teamId: number) => {
+    setPleTeams(pleTeams.filter(t => t.id !== teamId));
+  };
   
   const [isMounted, setIsMounted] = useState(false);
   useEffect(() => {
@@ -579,9 +613,31 @@ const AdminDashboard = () => {
                                         </Button>
                                     </DropdownMenuTrigger>
                                     <DropdownMenuContent align="end">
-                                        <DropdownMenuItem><View className="mr-2 h-4 w-4" />View Details</DropdownMenuItem>
-                                        <DropdownMenuItem><Edit className="mr-2 h-4 w-4" />Edit Team</DropdownMenuItem>
-                                        <DropdownMenuItem className="text-destructive"><Trash2 className="mr-2 h-4 w-4" />Delete Team</DropdownMenuItem>
+                                        <DropdownMenuItem onSelect={() => router.push(`/dashboard/teams/${team.id}`)}>
+                                            <View className="mr-2 h-4 w-4" />View Details
+                                        </DropdownMenuItem>
+                                        <DropdownMenuItem onSelect={() => handleEditTeam(team)}>
+                                            <Edit className="mr-2 h-4 w-4" />Edit Team
+                                        </DropdownMenuItem>
+                                         <AlertDialog>
+                                            <AlertDialogTrigger asChild>
+                                                <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="text-destructive">
+                                                    <Trash2 className="mr-2 h-4 w-4" />Delete Team
+                                                </DropdownMenuItem>
+                                            </AlertDialogTrigger>
+                                            <AlertDialogContent>
+                                                <AlertDialogHeader>
+                                                    <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                                                    <AlertDialogDescription>
+                                                        This action cannot be undone. This will permanently delete the team {team.name}.
+                                                    </AlertDialogDescription>
+                                                </AlertDialogHeader>
+                                                <AlertDialogFooter>
+                                                    <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                                    <AlertDialogAction onClick={() => handleDeleteTeam(team.id)}>Delete</AlertDialogAction>
+                                                </AlertDialogFooter>
+                                            </AlertDialogContent>
+                                        </AlertDialog>
                                     </DropdownMenuContent>
                                 </DropdownMenu>
                             </TableCell>
@@ -591,6 +647,29 @@ const AdminDashboard = () => {
                  </Table>
               </CardContent>
             </Card>
+             <Dialog open={isEditTeamDialogOpen} onOpenChange={setEditTeamDialogOpen}>
+              <DialogContent>
+                <DialogHeader>
+                  <DialogTitle>Edit Team: {selectedTeam?.name}</DialogTitle>
+                </DialogHeader>
+                <form onSubmit={handleSaveTeam}>
+                    <div className="grid gap-4 py-4">
+                        <div className="grid grid-cols-4 items-center gap-4">
+                            <Label htmlFor="name" className="text-right">Name</Label>
+                            <Input id="name" name="name" defaultValue={selectedTeam?.name} className="col-span-3" />
+                        </div>
+                        <div className="grid grid-cols-4 items-center gap-4">
+                            <Label htmlFor="city" className="text-right">City</Label>
+                            <Input id="city" name="city" defaultValue={selectedTeam?.city} className="col-span-3" />
+                        </div>
+                    </div>
+                    <DialogFooter>
+                        <DialogClose asChild><Button variant="outline">Cancel</Button></DialogClose>
+                        <Button type="submit">Save Changes</Button>
+                    </DialogFooter>
+                </form>
+              </DialogContent>
+            </Dialog>
           </TabsContent>
         </Tabs>
     </>
