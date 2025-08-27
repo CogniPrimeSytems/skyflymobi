@@ -23,7 +23,7 @@ export default function Home() {
     {
       value: 'ecommerce',
       icon: <ShoppingCart className="h-5 w-5 mr-2" />,
-      title: 'E-commerce Marketplace',
+      title: 'e-commerce Marketplace',
       description: 'A central place for teams to sell merchandise and for merchants to reach fans.',
       content: 'The Skyfly.mobi marketplace empowers teams to monetize their brand by selling official merchandise directly to their supporters. We provide a full-featured e-commerce platform, from storefront setup to secure payment processing, allowing teams to generate new revenue streams and fans to proudly wear their colors.',
       image: 'https://picsum.photos/600/401',
@@ -88,11 +88,6 @@ export default function Home() {
               Optimization, Digitization, and Monetization.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
-              <Button asChild size="lg">
-                <Link href="/dashboard">
-                  Access Portal <ArrowRight className="ml-2" />
-                </Link>
-              </Button>
               <Button
                 asChild
                 size="lg"

@@ -44,7 +44,7 @@ const navLinks = [
     {
         label: 'Services',
         sublinks: [
-             { href: '/ecommerce', label: 'E-commerce' },
+             { href: '/ecommerce', label: 'e-commerce' },
              { href: '/finance', label: 'Finance & Insurance' },
              { href: '/wallet', label: 'In App Wallet' },
              { href: '/transport', label: 'Transport' },

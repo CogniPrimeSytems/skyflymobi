@@ -32,7 +32,7 @@ export function Footer() {
           <div>
             <h4 className="font-headline font-semibold mb-4">Services</h4>
             <ul className="space-y-2 text-sm">
-              <li><Link href="/ecommerce" className="hover:text-primary transition-colors">E-commerce</Link></li>
+              <li><Link href="/ecommerce" className="hover:text-primary transition-colors">e-commerce</Link></li>
               <li><Link href="/finance" className="hover:text-primary transition-colors">Finance & Insurance</Link></li>
               <li><Link href="/wallet" className="hover:text-primary transition-colors">In-App Wallet</Link></li>
               <li><Link href="/transport" className="hover:text-primary transition-colors">Transport</Link></li>
