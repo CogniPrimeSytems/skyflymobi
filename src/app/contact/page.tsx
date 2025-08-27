@@ -48,7 +48,7 @@ export default function ContactPage() {
       <div className="text-center mb-12">
         <h1 className="text-4xl md:text-5xl font-headline font-bold">Contact Us</h1>
         <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-          Have a question or a comment? We'd love to hear from you.
+          Whether you are a potential partner, a merchant, or a user with a question, we are here to help. Reach out to learn more about how we are revolutionizing Eswatini's digital ecosystem.
         </p>
       </div>
 
@@ -59,7 +59,7 @@ export default function ContactPage() {
               <CardTitle className="font-headline text-2xl flex items-center gap-2">
                 <Send className="h-6 w-6" /> Send Us a Message
               </CardTitle>
-               <CardDescription>Fill out the form below and we will get back to you as soon as possible.</CardDescription>
+               <CardDescription>Have a question, feedback, or a partnership inquiry? Fill out the form below and our team will get back to you as soon as possible.</CardDescription>
             </CardHeader>
             <CardContent>
               <Form {...form}>
@@ -99,7 +99,7 @@ export default function ContactPage() {
                       <FormItem>
                         <FormLabel>Subject</FormLabel>
                         <FormControl>
-                          <Input placeholder="Regarding your tickets..." {...field} />
+                          <Input placeholder="Partnership Opportunity" {...field} />
                         </FormControl>
                         <FormMessage />
                       </FormItem>

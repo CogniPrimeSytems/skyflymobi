@@ -12,80 +12,91 @@ export default function PrivacyPolicyPage() {
             Privacy Policy
           </h1>
           <p className="mt-4 text-lg text-muted-foreground">
-            Your privacy is important to us.
+            Your privacy is important to us. This policy outlines how we handle your data across our services.
           </p>
         </div>
 
         <Card className="shadow-lg">
           <CardContent className="p-8 space-y-8">
             <div className="space-y-4">
-              <h2 className="text-2xl font-headline font-semibold">Introduction</h2>
+              <h2 className="text-2xl font-headline font-semibold">1. Introduction</h2>
               <p className="text-muted-foreground">
-                Skyfly.mobi ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website, use our mobile application, or engage with our services.
+                Skyfly.mobi ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our website, mobile applications, and integrated services (collectively, the "Services"). We are compliant with the data protection laws of Eswatini and international best practices.
               </p>
             </div>
 
              <div className="space-y-4">
-              <h2 className="text-2xl font-headline font-semibold">Information We Collect</h2>
+              <h2 className="text-2xl font-headline font-semibold">2. Information We Collect</h2>
               <p className="text-muted-foreground">
-                We may collect personal information from you in a variety of ways, including when you register for an account, purchase tickets or merchandise, subscribe to our newsletter, or participate in fan surveys. The types of personal information we may collect include:
+                We collect information that you provide directly to us, information we collect automatically, and information we collect from other sources.
               </p>
+              <h3 className="font-semibold">Information You Provide:</h3>
               <ul className="list-disc list-inside text-muted-foreground space-y-2">
-                <li>Personal identification information (Name, email address, phone number, etc.)</li>
-                <li>Demographic information (age, gender, etc.)</li>
-                <li>Transactional information (purchase history, payment details)</li>
-                <li>Technical data (IP address, browser type, etc.)</li>
+                <li><b>Personal and Contact Information:</b> Name, email address, phone number, date of birth, physical address, National ID/Passport number when you register for a membership or an account.</li>
+                <li><b>Financial Information:</b> In-app wallet details, transaction history, and payment information for e-ticketing and e-commerce purchases, processed securely through our payment partners.</li>
+                <li><b>Demographic Information:</b> Occupation, gender, and region for analytics and personalized services.</li>
+              </ul>
+               <h3 className="font-semibold mt-4">Information We Collect Automatically:</h3>
+               <ul className="list-disc list-inside text-muted-foreground space-y-2">
+                <li><b>Usage Data:</b> We collect data on your interactions with our Services, such as pages visited, features used, time spent, and links clicked.</li>
+                <li><b>Device and Technical Data:</b> IP address, browser type, operating system, device identifiers, and other technical information.</li>
+                <li><b>Location Data:</b> We may collect your approximate location based on your IP address or more precise location if you grant us permission.</li>
               </ul>
             </div>
 
              <div className="space-y-4">
-              <h2 className="text-2xl font-headline font-semibold">How We Use Your Information</h2>
+              <h2 className="text-2xl font-headline font-semibold">3. How We Use Your Information</h2>
               <p className="text-muted-foreground">
-                We use the information we collect to:
+                We use the information we collect for various purposes, including to:
               </p>
                <ul className="list-disc list-inside text-muted-foreground space-y-2">
-                <li>Provide, operate, and maintain our website and services.</li>
-                <li>Improve, personalize, and expand our services.</li>
-                <li>Understand and analyze how you use our services.</li>
-                <li>Process your transactions and manage your orders.</li>
-                <li>Communicate with you, either directly or through one of our partners, including for customer service, to provide you with updates and other information relating to the website, and for marketing and promotional purposes.</li>
-                <li>Send you emails and newsletters.</li>
-                <li>Find and prevent fraud.</li>
+                <li>Provide, operate, and maintain our Services, including processing transactions and managing memberships.</li>
+                <li>Improve, personalize, and expand our Services by understanding user behavior and preferences.</li>
+                <li>Develop new products, services, features, and functionality.</li>
+                <li>Communicate with you for customer service, to provide updates, and for marketing and promotional purposes, based on your communication preferences.</li>
+                <li>Provide anonymized data and analytics to partners like the EFA and PLE for strategic planning, fan engagement, and sponsorship management.</li>
+                <li>Detect and prevent fraud, and ensure the security of our platform.</li>
               </ul>
             </div>
             
              <div className="space-y-4">
-              <h2 className="text-2xl font-headline font-semibold">Information Sharing</h2>
+              <h2 className="text-2xl font-headline font-semibold">4. Information Sharing and Disclosure</h2>
               <p className="text-muted-foreground">
-                We do not sell, trade, or otherwise transfer to outside parties your Personally Identifiable Information unless we provide users with advance notice. This does not include website hosting partners and other parties who assist us in operating our website, conducting our business, or serving our users, so long as those parties agree to keep this information confidential.
+                We do not sell your personal information. We may share your information in the following situations:
               </p>
+               <ul className="list-disc list-inside text-muted-foreground space-y-2">
+                <li><b>With Service Providers:</b> We share information with third-party vendors and service providers that perform services on our behalf, such as payment processing, data analysis, and hosting.</li>
+                <li><b>With Partners (EFA/PLE):</b> Anonymized and aggregated demographic and spending data is shared with our core football partners to help them grow and manage the sport.</li>
+                <li><b>For Legal Reasons:</b> We may disclose your information if required to do so by law or in response to valid requests by public authorities.</li>
+                <li><b>Business Transfers:</b> In connection with any merger, sale of company assets, or acquisition of all or a portion of our business by another company.</li>
+              </ul>
             </div>
 
              <div className="space-y-4">
-              <h2 className="text-2xl font-headline font-semibold">Data Security</h2>
+              <h2 className="text-2xl font-headline font-semibold">5. Data Security</h2>
               <p className="text-muted-foreground">
-                We have implemented a variety of security measures to maintain the safety of your personal information. Your personal information is contained behind secured networks and is only accessible by a limited number of persons who have special access rights to such systems, and are required to keep the information confidential.
+                We implement a variety of security measures, including encryption and access controls, to maintain the safety of your personal information. Your data is stored on secure servers with both on-site and cloud-based backups to ensure its integrity and availability.
               </p>
             </div>
 
             <div className="space-y-4">
-              <h2 className="text-2xl font-headline font-semibold">Your Rights</h2>
+              <h2 className="text-2xl font-headline font-semibold">6. Your Data Rights</h2>
               <p className="text-muted-foreground">
-                You have the right to access, correct, or delete your personal data. You can also object to or restrict the processing of your data. To exercise these rights, please contact us using the contact information below.
+                You have the right to access, correct, or delete your personal data. You can manage your information through your dashboard or by contacting us directly. You can also opt-out of marketing communications at any time.
               </p>
             </div>
 
             <div className="space-y-4">
-              <h2 className="text-2xl font-headline font-semibold">Changes to This Policy</h2>
+              <h2 className="text-2xl font-headline font-semibold">7. Changes to This Privacy Policy</h2>
               <p className="text-muted-foreground">
-                We may update this Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page. You are advised to review this Privacy Policy periodically for any changes.
+                We may update this Privacy Policy from time to time. We will notify you of any changes by posting the new policy on this page and updating the "Last updated" date. We encourage you to review this policy periodically.
               </p>
             </div>
 
              <div className="space-y-4">
-              <h2 className="text-2xl font-headline font-semibold">Contact Us</h2>
+              <h2 className="text-2xl font-headline font-semibold">8. Contact Us</h2>
               <p className="text-muted-foreground">
-                If you have any questions about this Privacy Policy, please contact us at <a href="mailto:info@skyfly.mobi" className="text-primary hover:underline">info@skyfly.mobi</a>.
+                If you have any questions about this Privacy Policy, please contact our Data Protection Officer at <a href="mailto:privacy@skyfly.mobi" className="text-primary hover:underline">privacy@skyfly.mobi</a>.
               </p>
             </div>
           </CardContent>

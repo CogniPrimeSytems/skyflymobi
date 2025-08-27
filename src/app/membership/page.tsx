@@ -81,10 +81,10 @@ export default function MembershipPage() {
         <div className="text-center mb-12">
           <h1 className="text-4xl md:text-5xl font-headline font-bold flex items-center justify-center gap-3">
             <Star className="h-10 w-10 text-primary" />
-            Join the Family
+            Join the Skyfly.mobi Ecosystem
           </h1>
           <p className="mt-4 text-lg text-muted-foreground">
-            Become an official member and enjoy exclusive benefits.
+            Become an official member to unlock exclusive access to our integrated digital world. Choose the tier that best fits your needs.
           </p>
         </div>
 
@@ -93,39 +93,46 @@ export default function MembershipPage() {
                <Card className="bg-primary text-primary-foreground border-yellow-400 border-2 shadow-lg">
                   <CardHeader>
                     <CardTitle className="flex items-center gap-2"><Star className="h-6 w-6"/> Gold Tier</CardTitle>
-                    <CardDescription className="text-primary-foreground/80">The ultimate fan experience.</CardDescription>
+                    <CardDescription className="text-primary-foreground/80">The ultimate fan and power-user experience.</CardDescription>
                   </CardHeader>
                   <CardContent>
                      <p className="text-3xl font-bold mb-4">R2000.00 <span className="text-sm font-normal">/year</span></p>
                      <ul className="space-y-2 text-sm">
-                        <li>✔️ Season Pass for all home games</li>
-                        <li>✔️ Exclusive signed merchandise</li>
-                        <li>✔️ Meet & Greet with players</li>
-                         <li>✔️ 15% Store Discount</li>
+                        <li>✔️ Full access to PLE TV with live match streaming.</li>
+                        <li>✔️ Exclusive signed digital and physical merchandise.</li>
+                        <li>✔️ Priority access to e-ticketing and events.</li>
+                        <li>✔️ Enhanced in-app wallet features and rewards.</li>
+                        <li>✔️ 15% discount across the e-commerce marketplace.</li>
                      </ul>
                   </CardContent>
                 </Card>
                  <Card>
                   <CardHeader>
                     <CardTitle>Silver Tier</CardTitle>
-                  </CardHeader>
+                    <CardDescription>For the dedicated supporter and savvy user.</CardDescription>
+                  </Header>
                   <CardContent>
                      <p className="text-2xl font-bold mb-2">R1200.00 <span className="text-sm font-normal">/year</span></p>
                      <ul className="space-y-1 text-sm text-muted-foreground">
-                        <li>✔️ Season Pass for all home games</li>
-                        <li>✔️ 10% Store Discount</li>
+                        <li>✔️ Access to match highlights and analysis on PLE TV.</li>
+                        <li>✔️ Early access to new merchandise drops.</li>
+                        <li>✔️ Standard in-app wallet and e-ticketing.</li>
+                        <li>✔️ 10% discount across the e-commerce marketplace.</li>
                      </ul>
                   </CardContent>
                 </Card>
                  <Card>
                   <CardHeader>
                     <CardTitle>Bronze Tier</CardTitle>
-                  </CardHeader>
+                    <CardDescription>The essential package to get you started.</CardDescription>
+                  </Header>
                   <CardContent>
                     <p className="text-2xl font-bold mb-2">R500.00 <span className="text-sm font-normal">/year</span></p>
                      <ul className="space-y-1 text-sm text-muted-foreground">
-                        <li>✔️ 5 free home game tickets</li>
-                        <li>✔️ 5% Store Discount</li>
+                        <li>✔️ Access to basic team and league information.</li>
+                        <li>✔️ Standard e-ticketing for matches.</li>
+                        <li>✔️ Activate your secure in-app wallet.</li>
+                        <li>✔️ 5% discount on select merchandise.</li>
                      </ul>
                   </CardContent>
                 </Card>
@@ -134,7 +141,7 @@ export default function MembershipPage() {
               <Card className="shadow-2xl">
                 <CardHeader>
                   <CardTitle className="font-headline text-2xl">Membership Registration</CardTitle>
-                  <CardDescription>Fill out the form below to become a member.</CardDescription>
+                  <CardDescription>Fill out the form below to join our digital ecosystem and unlock your benefits.</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <Form {...form}>
@@ -324,7 +331,7 @@ export default function MembershipPage() {
                             </FormControl>
                             <div className="space-y-1 leading-none">
                               <FormLabel>
-                                Accept terms and conditions
+                                I agree to the <Link href="/privacy-policy" className="text-primary hover:underline">terms and conditions</Link>.
                               </FormLabel>
                               <FormMessage />
                             </div>
