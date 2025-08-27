@@ -14,6 +14,7 @@
     "merchantsPortal": "Merchants Portal",
     "marketing": "Marketing & Advertising",
     "membership": "Membership",
+    "store": "Store",
     "dashboard": "Dashboard",
     "login": "Login",
     "logout": "Log out",
@@ -55,3 +56,5 @@
     "signupFailed": "Sign-up Failed",
     "googleSignupFailed": "Google Sign-Up Failed"
 }
+
+    

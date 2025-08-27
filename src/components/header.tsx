@@ -3,7 +3,7 @@
 
 import Link from 'next/link';
 import React, { useState, useEffect } from 'react';
-import { Menu, Search, X, Globe, Bell, LogOut, LayoutDashboard, ArrowRight } from 'lucide-react';
+import { Menu, Search, X, Globe, Bell, LogOut, LayoutDashboard, ArrowRight, ShoppingCart } from 'lucide-react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Icons } from './icons';
@@ -41,6 +41,7 @@ const navLinks = [
             { href: '/football/ple-webapp', label: 'PLE Web App' },
         ]
     },
+     { href: '/store', label: 'Store' },
     {
         label: 'Services',
         sublinks: [
@@ -317,6 +318,10 @@ export function Header() {
             <div className='hidden md:flex'>
               <LanguageSwitcher />
             </div>
+            
+            <Button variant="ghost" size="icon" asChild>
+                <Link href="/store"><ShoppingCart className="h-5 w-5"/></Link>
+            </Button>
 
             <div className="hidden md:flex items-center gap-2">
               <UserProfile />
@@ -327,3 +332,5 @@ export function Header() {
     </header>
   );
 }
+
+    
