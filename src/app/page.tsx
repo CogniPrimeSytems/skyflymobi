@@ -6,7 +6,7 @@ import { Icons } from '@/components/icons';
 import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { ArrowRight, BarChart, Dribbble, DollarSign, ShoppingCart, Shield, Zap, Users, Wallet } from 'lucide-react';
+import { ArrowRight, BarChart, Dribbble, DollarSign, ShoppingCart, Shield, Zap, Users, Wallet, ScanLine, Waypoints, Target } from 'lucide-react';
 import Link from 'next/link';
 import { InteractiveBackground } from '@/components/interactive-background';
 
@@ -67,6 +67,24 @@ export default function Home() {
       imageHint: 'city network',
     },
   ];
+
+  const visionSteps = [
+    { 
+        icon: <ScanLine className="h-10 w-10 text-primary mb-4" />, 
+        title: "Digitize", 
+        description: "We build the digital infrastructure, from membership portals to e-commerce stores, bringing your operations online." 
+    },
+    { 
+        icon: <Waypoints className="h-10 w-10 text-primary mb-4" />, 
+        title: "Analyze", 
+        description: "Our platform collects data and provides powerful analytics, turning raw information into actionable insights for growth." 
+    },
+    { 
+        icon: <Target className="h-10 w-10 text-primary mb-4" />, 
+        title: "Monetize", 
+        description: "We unlock new revenue streams through sponsorships, advertising, e-ticketing, and merchandise sales." 
+    },
+  ]
 
   const stats = [
     { icon: <Wallet className="h-8 w-8 text-primary" />, value: "50K+", label: "Digital Wallets" },
@@ -200,29 +218,14 @@ export default function Home() {
                     <h2 className="text-3xl md:text-4xl font-headline font-bold">From Vision to Value</h2>
                     <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">A simple, powerful process to transform organizations.</p>
                 </div>
-                <div className="relative grid grid-cols-1 md:grid-cols-3 gap-8">
-                    {/* Dashed line connector for desktop */}
-                    <div className="hidden md:block absolute top-1/2 left-0 w-full h-px -translate-y-1/2">
-                        <svg width="100%" height="2">
-                            <line x1="0" y1="1" x2="100%" y2="1" strokeWidth="2" strokeDasharray="8 8" className="stroke-border" />
-                        </svg>
-                    </div>
-
-                    <div className="flex flex-col items-center text-center relative z-10">
-                        <div className="bg-primary text-primary-foreground rounded-full h-16 w-16 flex items-center justify-center text-2xl font-bold mb-4 border-4 border-background">1</div>
-                        <h3 className="text-xl font-semibold mb-2">Digitize</h3>
-                        <p className="text-muted-foreground">We build the digital infrastructure, from membership portals to e-commerce stores, bringing your operations online.</p>
-                    </div>
-                    <div className="flex flex-col items-center text-center relative z-10">
-                        <div className="bg-primary text-primary-foreground rounded-full h-16 w-16 flex items-center justify-center text-2xl font-bold mb-4 border-4 border-background">2</div>
-                        <h3 className="text-xl font-semibold mb-2">Analyze</h3>
-                        <p className="text-muted-foreground">Our platform collects data and provides powerful analytics, turning raw information into actionable insights for growth.</p>
-                    </div>
-                    <div className="flex flex-col items-center text-center relative z-10">
-                        <div className="bg-primary text-primary-foreground rounded-full h-16 w-16 flex items-center justify-center text-2xl font-bold mb-4 border-4 border-background">3</div>
-                        <h3 className="text-xl font-semibold mb-2">Monetize</h3>
-                        <p className="text-muted-foreground">We unlock new revenue streams through sponsorships, advertising, e-ticketing, and merchandise sales.</p>
-                    </div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    {visionSteps.map((step, index) => (
+                        <div key={index} className="animated-border-card bg-card rounded-lg p-8 flex flex-col items-center text-center">
+                            {step.icon}
+                            <h3 className="text-xl font-semibold mb-2 font-headline">{step.title}</h3>
+                            <p className="text-muted-foreground">{step.description}</p>
+                        </div>
+                    ))}
                 </div>
             </div>
         </section>
