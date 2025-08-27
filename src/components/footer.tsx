@@ -1,69 +1,15 @@
 
-
 'use client';
 
 import Link from 'next/link';
 import { Icons } from './icons';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
-import { Twitter, Facebook, Instagram, Youtube, ChevronDown } from 'lucide-react';
+import { Twitter, Facebook, Instagram, Youtube } from 'lucide-react';
 import { useLocalization } from '@/hooks/use-localization';
-import { useIsMobile } from '@/hooks/use-mobile';
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from './ui/accordion';
 
 export function Footer() {
   const { t } = useLocalization();
-  const isMobile = useIsMobile();
-
-  const quickLinks = (
-    <ul className="space-y-2 text-sm">
-      <li><Link
-        href="/news"
-        className="hover:text-primary transition-colors"
-        >{t('news')}</Link></li>
-      <li><Link
-        href="/matches"
-        className="hover:text-primary transition-colors"
-        >{t('matches')}</Link></li>
-      <li><Link
-        href="/team"
-        className="hover:text-primary transition-colors"
-        >{t('team')}</Link></li>
-      <li><Link
-        href="/tickets"
-        className="hover:text-primary transition-colors"
-        >{t('tickets')}</Link></li>
-    </ul>
-  );
-
-  const moreLinks = (
-     <ul className="space-y-2 text-sm">
-        <li><Link
-          href="/history"
-          className="hover:text-primary transition-colors"
-          >{t('clubHistory')}</Link></li>
-        <li><Link
-          href="/fan-zone"
-          className="hover:text-primary transition-colors"
-          >{t('fanZone')}</Link></li>
-        <li><Link
-          href="/membership"
-          className="hover:text-primary transition-colors"
-          >{t('membership')}</Link></li>
-        <li><Link
-          href="/store"
-          className="hover:text-primary transition-colors"
-          >{t('store')}</Link></li>
-        <li><Link
-          href="/contact"
-          className="hover:text-primary transition-colors"
-          >{t('contactUs')}</Link></li>
-        <li><Link
-          href="/privacy-policy"
-          className="hover:text-primary transition-colors"
-          >{t('privacyPolicy')}</Link></li>
-    </ul>
-  );
 
   return (
     <footer className="bg-card text-card-foreground border-t">
@@ -71,52 +17,45 @@ export function Footer() {
          <div className="flex flex-col items-center text-center mb-8">
             <Link href="/" className="flex flex-col items-center gap-2 mb-4">
               <Icons.logo width={64} height={64} />
-              <span className="font-headline text-xl font-bold">Mbabane Highlanders AM FC</span>
+              <span className="font-headline text-xl font-bold">Skyfly.mobi</span>
             </Link>
-            <p className="text-lg font-bold text-primary">Once a Pirate Always a Pirate</p>
           </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          
-          {/* {isMobile ? (
-             <Accordion type="multiple" className="w-full md:col-span-3">
-                 <AccordionItem value="quick-links">
-                     <AccordionTrigger className="py-2">
-                         <h4 className="font-headline font-semibold">{t('quickLinks')}</h4>
-                     </AccordionTrigger>
-                     <AccordionContent className="pt-2">
-                         {quickLinks}
-                     </AccordionContent>
-                 </AccordionItem>
-                 <AccordionItem value="more">
-                     <AccordionTrigger className="py-2">
-                         <h4 className="font-headline font-semibold">{t('more')}</h4>
-                     </AccordionTrigger>
-                     <AccordionContent className="pt-2">
-                         {moreLinks}
-                     </AccordionContent>
-                 </AccordionItem>
-             </Accordion>
-          ) : (
-            <>
-              <div className="text-center md:text-left">
-                <h4 className="font-headline font-semibold mb-4">{t('quickLinks')}</h4>
-                {quickLinks}
-              </div>
-              <div className="text-center md:text-left">
-                <h4 className="font-headline font-semibold mb-4">{t('more')}</h4>
-                {moreLinks}
-              </div>
-            </>
-          )}
-
-          <div className="md:col-span-2 lg:col-span-2">
-            <h4 className="font-headline font-semibold mb-4 text-center md:text-left">{t('newsletter')}</h4>
-            <p className="text-sm text-muted-foreground mb-2 text-center md:text-left">{t('newsletterSub')}</p>
+          <div>
+            <h4 className="font-headline font-semibold mb-4">Eswatini Football</h4>
+            <ul className="space-y-2 text-sm">
+              <li><Link href="/football/efa" className="hover:text-primary transition-colors">EFA Portal</Link></li>
+              <li><Link href="/football/ple" className="hover:text-primary transition-colors">PLE Portal</Link></li>
+              <li><Link href="/tickets" className="hover:text-primary transition-colors">E-Ticketing</Link></li>
+              <li><Link href="/betting" className="hover:text-primary transition-colors">Skybet</Link></li>
+            </ul>
+          </div>
+          <div>
+            <h4 className="font-headline font-semibold mb-4">Services</h4>
+            <ul className="space-y-2 text-sm">
+              <li><Link href="/ecommerce" className="hover:text-primary transition-colors">E-commerce</Link></li>
+              <li><Link href="/finance" className="hover:text-primary transition-colors">Finance & Insurance</Link></li>
+              <li><Link href="/wallet" className="hover:text-primary transition-colors">In-App Wallet</Link></li>
+              <li><Link href="/transport" className="hover:text-primary transition-colors">Transport</Link></li>
+            </ul>
+          </div>
+          <div>
+            <h4 className="font-headline font-semibold mb-4">Company</h4>
+            <ul className="space-y-2 text-sm">
+              <li><Link href="/about" className="hover:text-primary transition-colors">About Us</Link></li>
+              <li><Link href="/contact" className="hover:text-primary transition-colors">Contact Us</Link></li>
+              <li><Link href="/privacy-policy" className="hover:text-primary transition-colors">Privacy Policy</Link></li>
+              <li><Link href="/merchants" className="hover:text-primary transition-colors">Merchants Portal</Link></li>
+            </ul>
+          </div>
+          <div className="md:col-span-2 lg:col-span-1">
+            <h4 className="font-headline font-semibold mb-4">Newsletter</h4>
+            <p className="text-sm text-muted-foreground mb-2">Subscribe for the latest updates.</p>
             <form className="flex flex-col sm:flex-row gap-2">
-              <Input type="email" placeholder={t('yourEmail')} className="bg-background" />
-              <Button type="submit" variant="destructive" className="flex-shrink-0">{t('subscribe')}</Button>
+              <Input type="email" placeholder="Your email" className="bg-background" />
+              <Button type="submit" variant="destructive">Subscribe</Button>
             </form>
-          </div> */}
+          </div>
         </div>
         <div className="mt-8 pt-8 border-t flex flex-col items-center gap-4">
           <div className="flex gap-4">
@@ -125,7 +64,7 @@ export function Footer() {
             <a href="#" aria-label="Instagram"><Instagram className="h-5 w-5 hover:text-primary transition-colors" /></a>
             <a href="#" aria-label="YouTube"><Youtube className="h-5 w-5 hover:text-primary transition-colors" /></a>
           </div>
-           <p className="text-sm text-muted-foreground text-center">&copy; {new Date().getFullYear()} Mbabane Highlanders AM FC. {t('allRightsReserved')}</p>
+           <p className="text-sm text-muted-foreground text-center">&copy; {new Date().getFullYear()} Skyfly.mobi. All rights reserved.</p>
         </div>
       </div>
     </footer>

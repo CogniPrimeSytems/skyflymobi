@@ -15,7 +15,6 @@ import {
 } from "@/components/ui/table"
 import Image from 'next/image';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { news as initialNews, matches as initialMatches, players as initialPlayers } from '@/lib/placeholder-data';
 import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis, Tooltip } from 'recharts';
 import { Badge } from '@/components/ui/badge';
 import Link from 'next/link';
@@ -56,7 +55,6 @@ import { useAuth } from '@/hooks/use-auth';
 import { Icons } from '@/components/icons';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Skeleton } from '@/components/ui/skeleton';
-import { fanzoneChat, FanzoneChatInput } from '@/ai/flows/fanzone-chat-flow';
 
 const generateSalesData = () => [
   { name: "Jan", total: Math.floor(Math.random() * 5000) + 1000 },
@@ -83,9 +81,6 @@ const recentSales = [
 
 
 const AdminDashboard = () => {
-  const [news, setNews] = useState(initialNews);
-  const [matches, setMatches] = useState(initialMatches);
-  const [players, setPlayers] = useState(initialPlayers);
   const [salesData, setSalesData] = useState<any[]>([]);
   
   const [isMounted, setIsMounted] = useState(false);
@@ -94,113 +89,9 @@ const AdminDashboard = () => {
     setSalesData(generateSalesData());
   }, []);
 
-  const [editingArticle, setEditingArticle] = useState<any>(null);
-  const [editingMatch, setEditingMatch] = useState<any>(null);
-  const [editingPlayer, setEditingPlayer] = useState<any>(null);
-
-  const [isAddNewsOpen, setAddNewsOpen] = useState(false);
-  const [isAddMatchOpen, setAddMatchOpen] = useState(false);
-  const [isAddPlayerOpen, setAddPlayerOpen] = useState(false);
 
   // Memoize computed values
   const totalRevenue = useMemo(() => isMounted ? salesData.reduce((acc, curr) => acc + curr.total, 0).toLocaleString('en-ZA', { style: 'currency', currency: 'ZAR' }) : "R0.00", [isMounted, salesData]);
-
-  const handleSaveNews = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    const newArticle = {
-        id: editingArticle ? editingArticle.id : Date.now(),
-        title: formData.get('title') as string,
-        category: formData.get('category') as string,
-        date: new Date().toISOString(),
-        summary: formData.get('summary') as string,
-        content: '',
-        slug: (formData.get('title') as string).toLowerCase().replace(/\s+/g, '-'),
-        imageUrl: 'https://placehold.co/800x600.png',
-        imageHint: 'soccer action'
-    };
-    if (editingArticle) {
-        setNews(news.map(n => n.id === newArticle.id ? newArticle : n));
-    } else {
-        setNews([newArticle, ...news]);
-    }
-    setEditingArticle(null);
-    setAddNewsOpen(false);
-  };
-  
-  const handleEditNews = (article: any) => {
-    setEditingArticle(article);
-    setAddNewsOpen(true);
-  }
-
-  const handleDeleteNews = (id: number) => {
-    setNews(news.filter(n => n.id !== id));
-  }
-
-  const handleSaveMatch = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    const newMatch = {
-        id: editingMatch ? editingMatch.id : Date.now(),
-        homeTeam: formData.get('homeTeam') as string,
-        awayTeam: formData.get('awayTeam') as string,
-        date: new Date(formData.get('date') as string).toISOString(),
-        venue: formData.get('venue') as string,
-        status: formData.get('status') as string,
-        score: formData.get('status') === 'Upcoming' ? 'TBC' : (formData.get('score') as string)
-    };
-    if (editingMatch) {
-        setMatches(matches.map(m => m.id === newMatch.id ? newMatch : m));
-    } else {
-        setMatches([newMatch, ...matches]);
-    }
-    setEditingMatch(null);
-    setAddMatchOpen(false);
-  };
-  
-  const handleEditMatch = (match: any) => {
-    setEditingMatch(match);
-    setAddMatchOpen(true);
-  }
-
-  const handleDeleteMatch = (id: number) => {
-    setMatches(matches.filter(m => m.id !== id));
-  }
-
-  const handleSavePlayer = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    const newPlayer = {
-      ...editingPlayer,
-      id: editingPlayer ? editingPlayer.id : Date.now(),
-      name: formData.get('name') as string,
-      position: formData.get('position') as string,
-      number: parseInt(formData.get('number') as string),
-      bio: formData.get('bio') as string,
-      imageUrl: editingPlayer?.imageUrl || 'https://placehold.co/400x400.png',
-      imageHint: editingPlayer?.imageHint || 'player portrait',
-      stats: editingPlayer?.stats || {},
-      form: editingPlayer?.form || [],
-      matchHistory: editingPlayer?.matchHistory || [],
-      registrationStatus: formData.get('registrationStatus') as string,
-    };
-    if (editingPlayer) {
-        setPlayers(players.map(p => p.id === newPlayer.id ? newPlayer : p));
-    } else {
-        setPlayers([newPlayer, ...players]);
-    }
-    setEditingPlayer(null);
-    setAddPlayerOpen(false);
-  };
-
-  const handleEditPlayer = (player: any) => {
-    setEditingPlayer(player);
-    setAddPlayerOpen(true);
-  }
-
-  const handleDeletePlayer = (id: number) => {
-    setPlayers(players.filter(p => p.id !== id));
-  }
   
   if (!isMounted) {
     return (
@@ -211,12 +102,6 @@ const AdminDashboard = () => {
              <p>Loading...</p>
         </div>
     );
-  }
-
-  const getMatchName = (matchId: number | null) => {
-      if (!matchId) return 'N/A';
-      const match = initialMatches.find(m => m.id === matchId);
-      return match ? `${match.homeTeam} vs ${match.awayTeam}` : 'Unknown Match';
   }
   
   return (
@@ -229,10 +114,9 @@ const AdminDashboard = () => {
             <ScrollArea>
                 <TabsList>
                     <TabsTrigger value="overview">Overview</TabsTrigger>
-                    <TabsTrigger value="news">News</TabsTrigger>
-                    <TabsTrigger value="matches">Matches</TabsTrigger>
-                    <TabsTrigger value="players">Players</TabsTrigger>
                     <TabsTrigger value="users">Users</TabsTrigger>
+                    <TabsTrigger value="teams">Teams</TabsTrigger>
+                    <TabsTrigger value="sponsorships">Sponsorships</TabsTrigger>
                 </TabsList>
             </ScrollArea>
 
@@ -486,324 +370,6 @@ const AdminDashboard = () => {
             </div>
           </TabsContent>
           
-          <TabsContent value="news" className="space-y-4">
-            <Card>
-                <CardHeader className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                    <div>
-                        <CardTitle>News Articles</CardTitle>
-                        <CardDescription>Manage your news articles here.</CardDescription>
-                    </div>
-                    <Dialog open={isAddNewsOpen} onOpenChange={setAddNewsOpen}>
-                        <DialogTrigger asChild>
-                            <Button onClick={() => setEditingArticle(null)} className="w-full sm:w-auto">
-                                <PlusCircle className="mr-2" />
-                                Add New Article
-                            </Button>
-                        </DialogTrigger>
-                        <DialogContent>
-                            <DialogHeader>
-                                <DialogTitle>{editingArticle ? 'Edit Article' : 'Add New Article'}</DialogTitle>
-                            </DialogHeader>
-                            <form onSubmit={handleSaveNews}>
-                                <div className="grid gap-4 py-4">
-                                    <div className="grid grid-cols-4 items-center gap-4">
-                                        <Label htmlFor="title" className="text-right">Title</Label>
-                                        <Input id="title" name="title" defaultValue={editingArticle?.title} className="col-span-3" />
-                                    </div>
-                                    <div className="grid grid-cols-4 items-center gap-4">
-                                        <Label htmlFor="category" className="text-right">Category</Label>
-                                        <Input id="category" name="category" defaultValue={editingArticle?.category} className="col-span-3" />
-                                    </div>
-                                     <div className="grid grid-cols-4 items-center gap-4">
-                                        <Label htmlFor="summary" className="text-right">Summary</Label>
-                                        <Textarea id="summary" name="summary" defaultValue={editingArticle?.summary} className="col-span-3" />
-                                    </div>
-                                </div>
-                                <DialogFooter>
-                                    <Button type="submit">Save</Button>
-                                </DialogFooter>
-                            </form>
-                        </DialogContent>
-                    </Dialog>
-                </CardHeader>
-                <CardContent>
-                    <Table>
-                        <TableHeader>
-                            <TableRow>
-                                <TableHead>Title</TableHead>
-                                <TableHead className="hidden sm:table-cell">Category</TableHead>
-                                <TableHead className="hidden md:table-cell">Date</TableHead>
-                                <TableHead className="text-right">Actions</TableHead>
-                            </TableRow>
-                        </TableHeader>
-                        <TableBody>
-                            {news.map(article => (
-                                <TableRow key={article.id}>
-                                    <TableCell className="font-medium">{article.title}</TableCell>
-                                    <TableCell className="hidden sm:table-cell">
-                                        <Badge variant="outline">{article.category}</Badge>
-                                    </TableCell>
-                                    <TableCell className="hidden md:table-cell">{new Date(article.date).toLocaleDateString()}</TableCell>
-                                    <TableCell className="text-right">
-                                       <Button variant="ghost" size="sm" onClick={() => handleEditNews(article)}>Edit</Button>
-                                        <AlertDialog>
-                                          <AlertDialogTrigger asChild>
-                                            <Button variant="ghost" size="sm" className="text-destructive hover:text-destructive">Delete</Button>
-                                          </AlertDialogTrigger>
-                                          <AlertDialogContent>
-                                            <AlertDialogHeader><AlertDialogTitle>Are you sure?</AlertDialogTitle></AlertDialogHeader>
-                                            <AlertDialogDescription>This will permanently delete the article.</AlertDialogDescription>
-                                            <AlertDialogFooter>
-                                              <AlertDialogCancel>Cancel</AlertDialogCancel>
-                                              <AlertDialogAction onClick={() => handleDeleteNews(article.id)}>Delete</AlertDialogAction>
-                                            </AlertDialogFooter>
-                                          </AlertDialogContent>
-                                        </AlertDialog>
-                                    </TableCell>
-                                </TableRow>
-                            ))}
-                        </TableBody>
-                    </Table>
-                </CardContent>
-            </Card>
-          </TabsContent>
-
-          <TabsContent value="matches" className="space-y-4">
-             <Card>
-                <CardHeader className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                    <div>
-                        <CardTitle>Matches</CardTitle>
-                        <CardDescription>Manage match fixtures and results.</CardDescription>
-                    </div>
-                     <Dialog open={isAddMatchOpen} onOpenChange={setAddMatchOpen}>
-                        <DialogTrigger asChild>
-                            <Button onClick={() => setEditingMatch(null)} className="w-full sm:w-auto">
-                                <PlusCircle className="mr-2" />
-                                Add New Match
-                            </Button>
-                        </DialogTrigger>
-                        <DialogContent>
-                            <DialogHeader>
-                                <DialogTitle>{editingMatch ? 'Edit Match' : 'Add New Match'}</DialogTitle>
-                            </DialogHeader>
-                            <form onSubmit={handleSaveMatch}>
-                                <div className="grid gap-4 py-4">
-                                     <div className="grid grid-cols-4 items-center gap-4">
-                                        <Label htmlFor="homeTeam" className="text-right">Home Team</Label>
-                                        <Input id="homeTeam" name="homeTeam" defaultValue={editingMatch?.homeTeam} className="col-span-3" />
-                                    </div>
-                                    <div className="grid grid-cols-4 items-center gap-4">
-                                        <Label htmlFor="awayTeam" className="text-right">Away Team</Label>
-                                        <Input id="awayTeam" name="awayTeam" defaultValue={editingMatch?.awayTeam} className="col-span-3" />
-                                    </div>
-                                    <div className="grid grid-cols-4 items-center gap-4">
-                                        <Label htmlFor="date" className="text-right">Date</Label>
-                                        <Input id="date" name="date" type="datetime-local" defaultValue={editingMatch ? new Date(editingMatch.date).toISOString().substring(0, 16) : ''} className="col-span-3" />
-                                    </div>
-                                    <div className="grid grid-cols-4 items-center gap-4">
-                                        <Label htmlFor="venue" className="text-right">Venue</Label>
-                                        <Input id="venue" name="venue" defaultValue={editingMatch?.venue} className="col-span-3" />
-                                    </div>
-                                     <div className="grid grid-cols-4 items-center gap-4">
-                                        <Label htmlFor="status" className="text-right">Status</Label>
-                                        <Input id="status" name="status" defaultValue={editingMatch?.status} className="col-span-3" />
-                                    </div>
-                                    <div className="grid grid-cols-4 items-center gap-4">
-                                        <Label htmlFor="score" className="text-right">Score</Label>
-                                        <Input id="score" name="score" defaultValue={editingMatch?.score} className="col-span-3" />
-                                    </div>
-                                </div>
-                                <DialogFooter>
-                                    <Button type="submit">Save</Button>
-                                </DialogFooter>
-                            </form>
-                        </DialogContent>
-                    </Dialog>
-                </CardHeader>
-                <CardContent>
-                    <Table>
-                        <TableHeader>
-                            <TableRow>
-                                <TableHead>Match</TableHead>
-                                <TableHead>Status</TableHead>
-                                <TableHead className="hidden md:table-cell">Date</TableHead>
-                                <TableHead className="text-right">Actions</TableHead>
-                            </TableRow>
-                        </TableHeader>
-                        <TableBody>
-                            {matches.map(match => (
-                                <TableRow key={match.id}>
-                                    <TableCell className="font-medium">{match.homeTeam} vs {match.awayTeam}</TableCell>
-                                    <TableCell>
-                                        <Badge variant={match.status === 'Upcoming' ? 'default' : 'secondary'}>{match.status}</Badge>
-                                    </TableCell>
-                                    <TableCell className="hidden md:table-cell">{new Date(match.date).toLocaleString()}</TableCell>
-                                    <TableCell className="text-right">
-                                        <Button variant="ghost" size="sm" onClick={() => handleEditMatch(match)}>Edit</Button>
-                                        <AlertDialog>
-                                          <AlertDialogTrigger asChild>
-                                            <Button variant="ghost" size="sm" className="text-destructive hover:text-destructive">Delete</Button>
-                                          </AlertDialogTrigger>
-                                          <AlertDialogContent>
-                                            <AlertDialogHeader><AlertDialogTitle>Are you sure?</AlertDialogTitle></AlertDialogHeader>
-                                            <AlertDialogDescription>This will permanently delete the match.</AlertDialogDescription>
-                                            <AlertDialogFooter>
-                                              <AlertDialogCancel>Cancel</AlertDialogCancel>
-                                              <AlertDialogAction onClick={() => handleDeleteMatch(match.id)}>Delete</AlertDialogAction>
-                                            </AlertDialogFooter>
-                                          </AlertDialogContent>
-                                        </AlertDialog>
-                                    </TableCell>
-                                </TableRow>
-                            ))}
-                        </TableBody>
-                    </Table>
-                </CardContent>
-            </Card>
-          </TabsContent>
-
-          <TabsContent value="players" className="space-y-4">
-             <Card>
-                <CardHeader className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                    <div>
-                        <CardTitle>Players</CardTitle>
-                        <CardDescription>Manage player profiles, registration, and match assignments.</CardDescription>
-                    </div>
-                    <Dialog open={isAddPlayerOpen} onOpenChange={setAddPlayerOpen}>
-                        <DialogTrigger asChild>
-                             <Button onClick={() => setEditingPlayer(null)} className="w-full sm:w-auto">
-                                <PlusCircle className="mr-2" />
-                                Add New Player
-                            </Button>
-                        </DialogTrigger>
-                        <DialogContent>
-                            <DialogHeader>
-                                <DialogTitle>{editingPlayer ? 'Edit Player' : 'Add New Player'}</DialogTitle>
-                            </DialogHeader>
-                           <form onSubmit={handleSavePlayer}>
-                                <div className="grid gap-4 py-4">
-                                    <div className="grid grid-cols-4 items-center gap-4">
-                                        <Label htmlFor="name" className="text-right">Name</Label>
-                                        <Input id="name" name="name" defaultValue={editingPlayer?.name} className="col-span-3" />
-                                    </div>
-                                    <div className="grid grid-cols-4 items-center gap-4">
-                                        <Label htmlFor="position" className="text-right">Position</Label>
-                                        <Input id="position" name="position" defaultValue={editingPlayer?.position} className="col-span-3" />
-                                    </div>
-                                    <div className="grid grid-cols-4 items-center gap-4">
-                                        <Label htmlFor="number" className="text-right">Number</Label>
-                                        <Input id="number" name="number" type="number" defaultValue={editingPlayer?.number} className="col-span-3" />
-                                    </div>
-                                    <div className="grid grid-cols-4 items-center gap-4">
-                                        <Label htmlFor="bio" className="text-right">Bio</Label>
-                                        <Textarea id="bio" name="bio" defaultValue={editingPlayer?.bio} className="col-span-3" />
-                                    </div>
-                                     <div className="grid grid-cols-4 items-center gap-4">
-                                        <Label htmlFor="registrationStatus" className="text-right">Registration</Label>
-                                        <Input id="registrationStatus" name="registrationStatus" defaultValue={editingPlayer?.registrationStatus} className="col-span-3" />
-                                    </div>
-                                </div>
-                                <DialogFooter>
-                                    <Button type="submit">Save</Button>
-                                </DialogFooter>
-                            </form>
-                        </DialogContent>
-                    </Dialog>
-                </CardHeader>
-                <CardContent>
-                   <Table>
-                        <TableHeader>
-                            <TableRow>
-                                <TableHead>Player</TableHead>
-                                <TableHead>Position</TableHead>
-                                <TableHead>Registration Status</TableHead>
-                                <TableHead>Current Match</TableHead>
-                                <TableHead>Upcoming</TableHead>
-                                <TableHead className="text-right">Actions</TableHead>
-                            </TableRow>
-                        </TableHeader>
-                        <TableBody>
-                            {players.map(player => (
-                                <TableRow key={player.id}>
-                                    <TableCell className="font-medium">
-                                      <div className="flex items-center gap-3">
-                                        <div className="relative h-10 w-10">
-                                            <Image src={player.imageUrl} alt={player.name} layout="fill" objectFit="cover" className="rounded-full"/>
-                                        </div>
-                                        <div>
-                                          <p>{player.name}</p>
-                                          <p className="text-sm text-muted-foreground">#{player.number}</p>
-                                        </div>
-                                      </div>
-                                    </TableCell>
-                                    <TableCell>{player.position}</TableCell>
-                                    <TableCell>
-                                        <Badge variant="outline" className={cn(
-                                          player.registrationStatus === 'Approved' && 'bg-green-100 text-green-800 border-green-300',
-                                          player.registrationStatus === 'Pending' && 'bg-yellow-100 text-yellow-800 border-yellow-300',
-                                          player.registrationStatus === 'Not Registered' && 'bg-red-100 text-red-800 border-red-300'
-                                        )}>
-                                          {player.registrationStatus === 'Approved' && <CheckCircle className="mr-1 h-3 w-3" />}
-                                          {player.registrationStatus === 'Pending' && <AlertCircle className="mr-1 h-3 w-3" />}
-                                          {player.registrationStatus === 'Not Registered' && <XCircle className="mr-1 h-3 w-3" />}
-                                          {player.registrationStatus}
-                                        </Badge>
-                                    </TableCell>
-                                    <TableCell>{getMatchName(player.currentMatch)}</TableCell>
-                                    <TableCell>
-                                        <div className="flex flex-col gap-1">
-                                            {player.upcomingMatches.map(id => (
-                                                <Badge key={id} variant="secondary">{getMatchName(id)}</Badge>
-                                            ))}
-                                        </div>
-                                    </TableCell>
-                                     <TableCell className="text-right">
-                                        <DropdownMenu>
-                                          <DropdownMenuTrigger asChild>
-                                            <Button variant="ghost" size="icon" className="h-8 w-8">
-                                              <MoreVertical className="h-4 w-4" />
-                                            </Button>
-                                          </DropdownMenuTrigger>
-                                          <DropdownMenuContent align="end">
-                                            <DropdownMenuItem onClick={() => handleEditPlayer(player)}>
-                                              Edit
-                                            </DropdownMenuItem>
-                                             <DropdownMenuItem asChild>
-                                                <Link href={`/team/${player.id}`}>View Profile</Link>
-                                            </DropdownMenuItem>
-                                            <AlertDialog>
-                                              <AlertDialogTrigger asChild>
-                                                <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="text-destructive">
-                                                  Delete
-                                                </DropdownMenuItem>
-                                              </AlertDialogTrigger>
-                                              <AlertDialogContent>
-                                                <AlertDialogHeader>
-                                                  <AlertDialogTitle>Are you sure?</AlertDialogTitle>
-                                                  <AlertDialogDescription>
-                                                    This action cannot be undone. This will permanently delete the player profile.
-                                                  </AlertDialogDescription>
-                                                </AlertDialogHeader>
-                                                <AlertDialogFooter>
-                                                  <AlertDialogCancel>Cancel</AlertDialogCancel>
-                                                  <AlertDialogAction onClick={() => handleDeletePlayer(player.id)} className="bg-destructive hover:bg-destructive/90">
-                                                    Delete
-                                                  </AlertDialogAction>
-                                                </AlertDialogFooter>
-                                              </AlertDialogContent>
-                                            </AlertDialog>
-                                          </DropdownMenuContent>
-                                        </DropdownMenu>
-                                    </TableCell>
-                                </TableRow>
-                            ))}
-                        </TableBody>
-                   </Table>
-                </CardContent>
-            </Card>
-          </TabsContent>
-
-
           <TabsContent value="users" className="space-y-4">
             <Card>
                 <CardHeader>
@@ -1044,7 +610,7 @@ const UserDashboard = () => {
                     <h3 className="text-xl font-bold tracking-tight mb-2">My Digital Card</h3>
                     <div className="aspect-[85.6/54] w-full">
                         <div className="relative h-full w-full">
-                           <Image src="/plaincard.png" alt="Moneni Pirates Club Card" layout="fill" objectFit="contain" className="h-full w-full" />
+                           <Image src="/plaincard.png" alt="Skyfly Club Card" layout="fill" objectFit="contain" className="h-full w-full" />
                             <div className="absolute bottom-[23%] right-[8%] w-3/5 text-right">
                                 <div className="leading-tight text-black font-semibold">{(nickname || user?.displayName || 'CARD HOLDER').toUpperCase()}</div>
                             </div>
@@ -1081,26 +647,4 @@ export default function DashboardPage() {
         </div>
     );
 }
-    
-
-    
-
-    
-
-    
-
-
-
-
-
-    
-
-    
-
-    
-
-    
-
-    
-
     

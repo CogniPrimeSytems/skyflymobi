@@ -9,8 +9,8 @@ import { LocalizationProvider } from '@/hooks/use-localization';
 import { ScrollToTop } from '@/components/scroll-to-top';
 
 export const metadata: Metadata = {
-  title: 'Mbabane Highlanders AM FC',
-  description: 'The official website for Mbabane Highlanders AM FC',
+  title: 'Skyfly.mobi - Eswatini Super E-commerce Hub',
+  description: 'The premium super e-commerce hub for Eswatini Football Optimization, Digitization, and Monetization.',
 };
 
 export default function RootLayout({

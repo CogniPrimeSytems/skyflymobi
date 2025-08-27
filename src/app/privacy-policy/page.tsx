@@ -21,7 +21,7 @@ export default function PrivacyPolicyPage() {
             <div className="space-y-4">
               <h2 className="text-2xl font-headline font-semibold">Introduction</h2>
               <p className="text-muted-foreground">
-                Mbabane Highlanders AM FC ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website, use our mobile application, or engage with our services.
+                Skyfly.mobi ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website, use our mobile application, or engage with our services.
               </p>
             </div>
 
@@ -85,7 +85,7 @@ export default function PrivacyPolicyPage() {
              <div className="space-y-4">
               <h2 className="text-2xl font-headline font-semibold">Contact Us</h2>
               <p className="text-muted-foreground">
-                If you have any questions about this Privacy Policy, please contact us at <a href="mailto:info@mbabanehighlanders.co.sz" className="text-primary hover:underline">info@mbabanehighlanders.co.sz</a>.
+                If you have any questions about this Privacy Policy, please contact us at <a href="mailto:info@skyfly.mobi" className="text-primary hover:underline">info@skyfly.mobi</a>.
               </p>
             </div>
           </CardContent>

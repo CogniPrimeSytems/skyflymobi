@@ -3,7 +3,7 @@
 
 import Link from 'next/link';
 import React, { useState, useEffect } from 'react';
-import { Menu, Search, X, Globe, Bell, LogOut, LayoutDashboard, ArrowRight, Newspaper, Ticket, Gallery } from 'lucide-react';
+import { Menu, Search, X, Globe, Bell, LogOut, LayoutDashboard, ArrowRight } from 'lucide-react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Icons } from './icons';
@@ -21,7 +21,6 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useAuth } from '@/hooks/use-auth';
 import { Avatar, AvatarFallback, AvatarImage } from './ui/avatar';
 import { useLocalization } from '@/hooks/use-localization';
-import { notifications } from '@/lib/placeholder-data';
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -33,30 +32,32 @@ import {
 } from "@/components/ui/navigation-menu";
 
 const navLinks = [
-    { href: '/', labelKey: 'home' },
+    { href: '/', label: 'Home' },
     {
-        labelKey: 'ourClub',
+        label: 'Eswatini Football',
         sublinks: [
-            { href: '/history', labelKey: 'clubHistory' },
-            { href: '/board-of-directors', labelKey: 'boardOfDirectors' },
-            { href: '/management', labelKey: 'management' },
-            { href: '/ambassadors', labelKey: 'ambassadors' },
-            { href: '/royal-ranch', labelKey: 'royalRanch' },
-            { href: '/highlanders-cares', labelKey: 'highlandersCares' },
+            { href: '/football/efa', label: 'EFA Portal' },
+            { href: '/football/ple', label: 'PLE Portal' },
+            { href: '/football/ple-webapp', label: 'PLE Web App' },
         ]
     },
-    { href: '/team', labelKey: 'ourTeam' },
-    { href: '/matches', labelKey: 'fixturesResults' },
     {
-        labelKey: 'community',
+        label: 'Services',
         sublinks: [
-             { href: '/fan-zone', labelKey: 'fanZone' },
-             { href: '/gallery', labelKey: 'gallery' },
-             { href: '/news', labelKey: 'news' },
+             { href: '/ecommerce', label: 'E-commerce' },
+             { href: '/finance', label: 'Finance & Insurance' },
+             { href: '/wallet', label: 'In App Wallet' },
+             { href: '/transport', label: 'Transport' },
         ]
     },
-    { href: '/store', labelKey: 'shop' },
-    { href: '/contact', labelKey: 'contactUs' },
+    {
+        label: 'Portals',
+        sublinks: [
+             { href: '/merchants', label: 'Merchants Portal' },
+             { href: '/marketing', label: 'Marketing & Advertising' },
+        ]
+    },
+    { href: '/membership', label: 'Membership' },
 ];
 
 
@@ -80,7 +81,6 @@ const UserProfile = () => {
   if (loading) {
     return (
       <div className="w-full flex items-center justify-center p-2">
-        {/* You can use a spinner or a skeleton loader here */}
       </div>
     );
   }
@@ -108,19 +108,19 @@ const UserProfile = () => {
         <DropdownMenuItem asChild>
           <Link href="/dashboard">
             <LayoutDashboard className="mr-2 h-4 w-4" />
-            <span>{t('dashboard')}</span>
+            <span>Dashboard</span>
           </Link>
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem onClick={handleLogout}>
           <LogOut className="mr-2 h-4 w-4" />
-          <span>{t('logout')}</span>
+          <span>Log out</span>
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   ) : (
     <Button asChild variant="outline" size="sm">
-      <Link href="/login">{t('login')}</Link>
+      <Link href="/login">Login</Link>
     </Button>
   );
 };
@@ -138,50 +138,10 @@ const LanguageSwitcher = () => {
         <DropdownMenuItem onSelect={() => setLocale('en')}>English {locale === 'en' && ' (Active)'}</DropdownMenuItem>
         <DropdownMenuItem onSelect={() => setLocale('ss')}>siSwati {locale === 'ss' && ' (Active)'}</DropdownMenuItem>
         <DropdownMenuItem onSelect={() => setLocale('zu')}>Zulu {locale === 'zu' && ' (Active)'}</DropdownMenuItem>
-        <DropdownMenuItem onSelect={() => setLocale('fr')}>Français {locale === 'fr' && ' (Active)'}</DropdownMenuItem>
-        <DropdownMenuItem onSelect={() => setLocale('es')}>Español {locale === 'es' && ' (Active)'}</DropdownMenuItem>
-        <DropdownMenuItem onSelect={() => setLocale('de')}>Deutsch {locale === 'de' && ' (Active)'}</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
   );
 };
-
-const Notifications = () => (
-  <DropdownMenu>
-    <DropdownMenuTrigger asChild>
-      <Button variant="ghost" size="icon" className="relative" aria-label="Notifications">
-        <Bell className="h-5 w-5" />
-        <span className="absolute top-1 right-1 h-2 w-2 rounded-full bg-primary animate-pulse" />
-      </Button>
-    </DropdownMenuTrigger>
-    <DropdownMenuContent className="w-80" align="end">
-      <DropdownMenuLabel>Notifications</DropdownMenuLabel>
-      <DropdownMenuSeparator />
-      {notifications.map(notification => (
-        <DropdownMenuItem key={notification.id} className="flex items-start gap-2">
-          <div className="flex-shrink-0">
-            {notification.icon === 'goal' && <Icons.logo className="h-6 w-6" />}
-            {notification.icon === 'ticket' && <Ticket className="h-6 w-6 text-primary" />}
-            {notification.icon === 'news' && <Newspaper className="h-6 w-6 text-primary" />}
-          </div>
-          <div className="flex-1">
-            <p className="text-sm font-medium whitespace-normal">{notification.message}</p>
-            <p className="text-xs text-muted-foreground">{notification.time}</p>
-          </div>
-        </DropdownMenuItem>
-      ))}
-      <DropdownMenuSeparator />
-      <DropdownMenuItem asChild>
-        <Link
-          href="#"
-          className="flex items-center justify-center text-sm text-primary"
-          >
-          View all notifications <ArrowRight className="ml-2 h-4 w-4" />
-        </Link>
-      </DropdownMenuItem>
-    </DropdownMenuContent>
-  </DropdownMenu>
-);
 
 const ListItem = React.forwardRef<
   React.ElementRef<"a">,
@@ -214,7 +174,6 @@ export function Header() {
   const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
   const { user } = useAuth();
-  const { t } = useLocalization();
   const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
@@ -226,7 +185,6 @@ export function Header() {
       <header className="sticky top-0 z-50 w-full border-b bg-card text-card-foreground shadow-sm">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex h-16 items-center justify-between">
-            {/* Placeholder for server render */}
           </div>
         </div>
       </header>
@@ -246,7 +204,7 @@ export function Header() {
                   </SheetTrigger>
                   <SheetContent side="left" className="w-full sm:w-[320px] bg-card p-0 flex flex-col">
                     <SheetHeader className="p-4 border-b">
-                      <SheetTitle className="sr-only">{t('menu')}</SheetTitle>
+                      <SheetTitle className="sr-only">Menu</SheetTitle>
                       <div className="flex items-center justify-between">
                         <Link href="/" onClick={() => setMobileMenuOpen(false)}>
                           <Icons.logo width={32} height={32} />
@@ -259,27 +217,15 @@ export function Header() {
                     <div className="p-4">
                       <div className="relative">
                         <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
-                        <Input placeholder={t('search')} className="pl-8" />
+                        <Input placeholder="Search" className="pl-8" />
                       </div>
                     </div>
                     <nav className="flex-1 flex flex-col p-4 space-y-2 overflow-y-auto">
-                      {user && (
-                        <Link
-                          href="/dashboard"
-                          onClick={() => setMobileMenuOpen(false)}
-                          className={cn(
-                            'px-3 py-2 rounded-md text-base font-medium transition-colors hover:bg-muted',
-                            pathname.startsWith('/dashboard') ? 'bg-muted text-primary' : 'text-foreground'
-                          )}
-                          >
-                          {t('dashboard')}
-                        </Link>
-                      )}
                       {navLinks.map((link) => {
                         if (link.sublinks) {
                           return (
-                            <div key={link.labelKey} className="px-3 py-2">
-                              <h3 className="font-semibold">{t(link.labelKey as any)}</h3>
+                            <div key={link.label} className="px-3 py-2">
+                              <h3 className="font-semibold">{link.label}</h3>
                               <div className="flex flex-col space-y-2 mt-2">
                                 {link.sublinks.map(sublink => (
                                   <Link
@@ -291,7 +237,7 @@ export function Header() {
                                       pathname.startsWith(sublink.href) && sublink.href !== '/' ? 'bg-muted text-primary' : 'text-foreground'
                                     )}
                                     >
-                                    {t(sublink.labelKey as any)}
+                                    {sublink.label}
                                   </Link>
                                 ))}
                               </div>
@@ -308,14 +254,13 @@ export function Header() {
                               pathname === link.href ? 'bg-muted text-primary' : 'text-foreground'
                             )}
                             >
-                            {t(link.labelKey as any)}
+                            {link.label}
                           </Link>
                         );
                       })}
                     </nav>
                     <div className="p-4 border-t mt-auto">
                       <div className="flex items-center justify-around">
-                        <Notifications />
                         <LanguageSwitcher />
                         <UserProfile />
                       </div>
@@ -330,11 +275,11 @@ export function Header() {
           <NavigationMenu className="hidden md:flex justify-center flex-1">
             <NavigationMenuList>
               {navLinks.map((link) => (
-                <NavigationMenuItem key={link.labelKey}>
+                <NavigationMenuItem key={link.label}>
                   {link.sublinks ? (
                     <>
                       <NavigationMenuTrigger>
-                        {t(link.labelKey as any)}
+                        {link.label}
                       </NavigationMenuTrigger>
                       <NavigationMenuContent>
                         <ul className="grid w-[400px] gap-3 p-4 md:w-[250px] lg:w-[300px] ">
@@ -342,7 +287,7 @@ export function Header() {
                             <ListItem
                               key={sublink.href}
                               href={sublink.href}
-                              title={t(sublink.labelKey as any)}
+                              title={sublink.label}
                             />
                           ))}
                         </ul>
@@ -351,7 +296,7 @@ export function Header() {
                   ) : (
                     <Link href={link.href!} passHref>
                       <NavigationMenuLink asChild className={cn(navigationMenuTriggerStyle(), pathname === link.href ? "bg-accent text-accent-foreground" : "")}>
-                         <span>{t(link.labelKey as any)}</span>
+                         <span>{link.label}</span>
                       </NavigationMenuLink>
                     </Link>
                   )}
@@ -362,14 +307,10 @@ export function Header() {
 
           <div className="flex items-center justify-end gap-2 md:gap-4 ml-auto">
             <div className="hidden md:flex items-center gap-2 border rounded-md p-1">
-              <Input type="search" placeholder={t('search')} className="h-8 border-none focus-visible:ring-0" />
+              <Input type="search" placeholder="Search" className="h-8 border-none focus-visible:ring-0" />
               <Button variant="ghost" size="icon" className="h-7 w-7">
                 <Search className="h-4 w-4" />
               </Button>
-            </div>
-
-            <div className='hidden md:flex'>
-              <Notifications />
             </div>
 
             <div className='hidden md:flex'>
