@@ -1,3 +1,4 @@
+
 import type { Metadata } from 'next';
 import './globals.css';
 import { cn } from '@/lib/utils';
@@ -7,6 +8,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { AuthProvider } from '@/hooks/use-auth';
 import { LocalizationProvider } from '@/hooks/use-localization';
 import { ScrollToTop } from '@/components/scroll-to-top';
+import { WhatsAppChat } from '@/components/whatsapp-chat';
 
 export const metadata: Metadata = {
   title: 'Skyfly.mobi - Eswatini Super E-commerce Hub',
@@ -37,6 +39,7 @@ export default function RootLayout({
             <Footer />
             <Toaster />
             <ScrollToTop />
+            <WhatsAppChat />
           </LocalizationProvider>
         </AuthProvider>
       </body>
