@@ -133,12 +133,6 @@ export default function PortalPage() {
                 portalType="ple-webapp"
             />
         </div>
-         <div className="mt-8 text-center text-sm text-white/90">
-            Don&apos;t have an account?{" "}
-            <Link href="/signup" className="underline font-bold">
-            Sign up
-            </Link>
-        </div>
     </div>
   );
 }
