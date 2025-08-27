@@ -4,7 +4,7 @@
 import React, { useState, useMemo, useEffect, FormEvent, ChangeEvent } from 'react';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Activity, CreditCard, DollarSign, Users, PlusCircle, BarChart2, TrendingUp, TrendingDown, Minus, MoreVertical, CheckCircle, XCircle, AlertCircle, User, Edit, Star, Shield, BadgeCheck, Calendar, FileText, Eye, EyeOff, Send, Bot, MessageSquare, Upload } from 'lucide-react';
+import { Activity, CreditCard, DollarSign, Users, PlusCircle, BarChart2, TrendingUp, TrendingDown, Minus, MoreVertical, CheckCircle, XCircle, AlertCircle, User, Edit, Star, Shield, BadgeCheck, Calendar, FileText, Eye, EyeOff, Send, Bot, MessageSquare, Upload, Newspaper, Globe, Trash2 } from 'lucide-react';
 import {
   Table,
   TableBody,
@@ -79,6 +79,12 @@ const recentSales = [
     { name: "Lerato Mokoena", email: "l.mokoena@example.com", amount: "R80.00", type: "Match Ticket"},
 ]
 
+const sampleNews = [
+    {id: 1, title: "Skyfly.mobi Launches New Digital Platform", author: "Admin", date: "2024-07-28", status: "Published"},
+    {id: 2, title: "EFA Partnership Announced", author: "Admin", date: "2024-07-25", status: "Published"},
+    {id: 3, title: "PLE Web App Goes Live", author: "Admin", date: "2024-07-22", status: "Published"},
+    {id: 4, title: "New Sponsorship Opportunities", author: "Admin", date: "2024-07-20", status: "Draft"},
+]
 
 const AdminDashboard = () => {
   const [salesData, setSalesData] = useState<any[]>([]);
@@ -114,6 +120,7 @@ const AdminDashboard = () => {
             <ScrollArea>
                 <TabsList>
                     <TabsTrigger value="overview">Overview</TabsTrigger>
+                    <TabsTrigger value="content">Content</TabsTrigger>
                     <TabsTrigger value="users">Users</TabsTrigger>
                     <TabsTrigger value="teams">Teams</TabsTrigger>
                     <TabsTrigger value="sponsorships">Sponsorships</TabsTrigger>
@@ -368,6 +375,112 @@ const AdminDashboard = () => {
                   </CardContent>
                 </Card>
             </div>
+          </TabsContent>
+
+          <TabsContent value="content" className="space-y-4">
+            <Tabs defaultValue="news" className="w-full">
+              <TabsList>
+                <TabsTrigger value="news">News & Articles</TabsTrigger>
+                <TabsTrigger value="site">Website Content</TabsTrigger>
+              </TabsList>
+              <TabsContent value="news" className="mt-4">
+                <Card>
+                  <CardHeader>
+                    <CardTitle>News & Articles</CardTitle>
+                    <CardDescription>Create, edit, and manage news articles.</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-right mb-4">
+                      <Dialog>
+                        <DialogTrigger asChild>
+                          <Button><PlusCircle className="mr-2" />Add New Article</Button>
+                        </DialogTrigger>
+                        <DialogContent>
+                          <DialogHeader>
+                            <DialogTitle>Add New Article</DialogTitle>
+                            <DialogDescription>Fill in the details for the new article.</DialogDescription>
+                          </DialogHeader>
+                          <div className="grid gap-4 py-4">
+                            <Input placeholder="Article Title" />
+                            <Textarea placeholder="Article content... Supports Markdown." rows={10} />
+                            <Input type="file" />
+                          </div>
+                          <DialogFooter>
+                            <DialogClose asChild><Button variant="outline">Cancel</Button></DialogClose>
+                            <Button>Save as Draft</Button>
+                            <Button>Publish</Button>
+                          </DialogFooter>
+                        </DialogContent>
+                      </Dialog>
+                    </div>
+                    <Table>
+                        <TableHeader>
+                            <TableRow>
+                                <TableHead>Title</TableHead>
+                                <TableHead>Author</TableHead>
+                                <TableHead>Date</TableHead>
+                                <TableHead>Status</TableHead>
+                                <TableHead className="text-right">Actions</TableHead>
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                          {sampleNews.map(article => (
+                            <TableRow key={article.id}>
+                                <TableCell>{article.title}</TableCell>
+                                <TableCell>{article.author}</TableCell>
+                                <TableCell>{article.date}</TableCell>
+                                <TableCell><Badge variant={article.status === 'Published' ? 'default' : 'secondary'}>{article.status}</Badge></TableCell>
+                                <TableCell className="text-right">
+                                    <Button variant="ghost" size="icon"><Edit className="h-4 w-4" /></Button>
+                                    <Button variant="ghost" size="icon"><Trash2 className="h-4 w-4" /></Button>
+                                </TableCell>
+                            </TableRow>
+                          ))}
+                        </TableBody>
+                    </Table>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+              <TabsContent value="site" className="mt-4">
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Website Content</CardTitle>
+                    <CardDescription>Edit content for the main website pages.</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      <div className="border p-4 rounded-lg">
+                        <div className="flex justify-between items-center">
+                          <div>
+                            <h3 className="font-semibold">Homepage Hero Section</h3>
+                            <p className="text-sm text-muted-foreground">The main text on the landing page.</p>
+                          </div>
+                          <Dialog>
+                            <DialogTrigger asChild><Button variant="outline">Edit</Button></DialogTrigger>
+                             <DialogContent>
+                              <DialogHeader>
+                                <DialogTitle>Edit Homepage Hero</DialogTitle>
+                                <DialogDescription>Update the title and subtitle.</DialogDescription>
+                              </DialogHeader>
+                              <div className="grid gap-4 py-4">
+                                <Label htmlFor="hero-title">Title</Label>
+                                <Input id="hero-title" defaultValue="Skyfly.mobi" />
+                                <Label htmlFor="hero-subtitle">Subtitle</Label>
+                                <Textarea id="hero-subtitle" defaultValue="Eswatini's Premium Super E-commerce Hub for Football Optimization, Digitization, and Monetization." />
+                              </div>
+                              <DialogFooter>
+                                <DialogClose asChild><Button variant="outline">Cancel</Button></DialogClose>
+                                <Button>Save Changes</Button>
+                              </DialogFooter>
+                            </DialogContent>
+                          </Dialog>
+                        </div>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+            </Tabs>
           </TabsContent>
           
           <TabsContent value="users" className="space-y-4">
