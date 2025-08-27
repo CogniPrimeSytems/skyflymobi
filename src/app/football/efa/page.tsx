@@ -60,11 +60,6 @@ export default function EfaPortalPage() {
             <p className="mt-4 text-lg md:text-xl max-w-3xl mx-auto text-muted-foreground">
               The official governing body of football in the Kingdom of Eswatini. Our mission is to develop, promote, and regulate the beautiful game at all levels.
             </p>
-             <div className="mt-8 flex gap-4 justify-center">
-              <Button asChild size="lg">
-                <Link href="/portal">Admin Portal</Link>
-              </Button>
-            </div>
           </div>
         </section>
 
