@@ -4,7 +4,7 @@
 import React, { useState, useMemo, useEffect, FormEvent, ChangeEvent } from 'react';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Activity, CreditCard, DollarSign, Users, PlusCircle, BarChart2, TrendingUp, TrendingDown, Minus, MoreVertical, CheckCircle, XCircle, AlertCircle, User, Edit, Star, Shield, BadgeCheck, Calendar, FileText, Eye, EyeOff, Send, Bot, MessageSquare, Upload, Newspaper, Globe, Trash2 } from 'lucide-react';
+import { Activity, CreditCard, DollarSign, Users, PlusCircle, BarChart2, TrendingUp, TrendingDown, Minus, MoreVertical, CheckCircle, XCircle, AlertCircle, User, Edit, Star, Shield, BadgeCheck, Calendar, FileText, Eye, EyeOff, Send, Bot, MessageSquare, Upload, Newspaper, Globe, Trash2, View } from 'lucide-react';
 import {
   Table,
   TableBody,
@@ -85,6 +85,25 @@ const sampleNews = [
     {id: 3, title: "PLE Web App Goes Live", author: "Admin", date: "2024-07-22", status: "Published"},
     {id: 4, title: "New Sponsorship Opportunities", author: "Admin", date: "2024-07-20", status: "Draft"},
 ]
+
+const pleTeams = [
+    { id: 1, name: 'Mbabane Highlanders', city: 'Mbabane', members: 1250, status: 'Active' },
+    { id: 2, name: 'Mbabane Swallows', city: 'Mbabane', members: 1180, status: 'Active' },
+    { id: 3, name: 'Manzini Wanderers', city: 'Manzini', members: 980, status: 'Active' },
+    { id: 4, name: 'Green Mamba', city: 'Simunye', members: 850, status: 'Active' },
+    { id: 5, name: 'Royal Leopard', city: 'Simunye', members: 920, status: 'Active' },
+    { id: 6, name: 'Young Buffaloes', city: 'Mbabane', members: 760, status: 'Active' },
+    { id: 7, name: 'Moneni Pirates', city: 'Manzini', members: 650, status: 'Active' },
+    { id: 8, name: 'Nsingizini Hotspurs', city: 'Nsingizini', members: 550, status: 'Active' },
+    { id: 9, name: 'Manzini Sea Birds', city: 'Manzini', members: 480, status: 'Active' },
+    { id: 10, name: 'Tambuti FC', city: 'Big Bend', members: 450, status: 'Active' },
+    { id: 11, name: 'Denver Sundowns', city: 'Manzini', members: 430, status: 'Active' },
+    { id: 12, name: 'Madlenya FC', city: 'Siphofaneni', members: 390, status: 'Active' },
+    { id: 13, name: 'Illovo FC', city: 'Big Bend', members: 350, status: 'Inactive' },
+    { id: 14, name: 'Ezulwini United', city: 'Ezulwini', members: 410, status: 'Active' },
+    { id: 15, name: 'Rangers FC', city: 'Shiselweni', members: 320, status: 'Active' },
+    { id: 16, name: 'Lozitha Spurs FC', city: 'Lozitha', members: 300, status: 'Active' },
+];
 
 const AdminDashboard = () => {
   const [salesData, setSalesData] = useState<any[]>([]);
@@ -521,6 +540,58 @@ const AdminDashboard = () => {
                 </CardContent>
             </Card>
           </TabsContent>
+          
+          <TabsContent value="teams" className="space-y-4">
+            <Card>
+              <CardHeader>
+                <CardTitle>PLE Teams</CardTitle>
+                <CardDescription>Manage Premier League of Eswatini teams.</CardDescription>
+              </CardHeader>
+              <CardContent>
+                 <div className="text-right mb-4">
+                    <Button><PlusCircle className="mr-2 h-4 w-4" /> Add Team</Button>
+                 </div>
+                 <Table>
+                    <TableHeader>
+                        <TableRow>
+                            <TableHead>Team Name</TableHead>
+                            <TableHead>City</TableHead>
+                            <TableHead>Members</TableHead>
+                            <TableHead>Status</TableHead>
+                            <TableHead className="text-right">Actions</TableHead>
+                        </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                      {pleTeams.map(team => (
+                        <TableRow key={team.id}>
+                            <TableCell className="font-medium">{team.name}</TableCell>
+                            <TableCell>{team.city}</TableCell>
+                            <TableCell>{team.members.toLocaleString()}</TableCell>
+                            <TableCell>
+                                <Badge variant={team.status === 'Active' ? 'default' : 'destructive'}>{team.status}</Badge>
+                            </TableCell>
+                            <TableCell className="text-right">
+                                <DropdownMenu>
+                                    <DropdownMenuTrigger asChild>
+                                        <Button variant="ghost" className="h-8 w-8 p-0">
+                                            <span className="sr-only">Open menu</span>
+                                            <MoreVertical className="h-4 w-4" />
+                                        </Button>
+                                    </DropdownMenuTrigger>
+                                    <DropdownMenuContent align="end">
+                                        <DropdownMenuItem><View className="mr-2 h-4 w-4" />View Details</DropdownMenuItem>
+                                        <DropdownMenuItem><Edit className="mr-2 h-4 w-4" />Edit Team</DropdownMenuItem>
+                                        <DropdownMenuItem className="text-destructive"><Trash2 className="mr-2 h-4 w-4" />Delete Team</DropdownMenuItem>
+                                    </DropdownMenuContent>
+                                </DropdownMenu>
+                            </TableCell>
+                        </TableRow>
+                      ))}
+                    </TableBody>
+                 </Table>
+              </CardContent>
+            </Card>
+          </TabsContent>
         </Tabs>
     </>
   )
@@ -760,4 +831,6 @@ export default function DashboardPage() {
         </div>
     );
 }
+    
+
     
