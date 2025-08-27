@@ -16,15 +16,11 @@ import {
 } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
+import { allTeams, storeProducts } from '@/lib/placeholder-data';
 
 const teams = [
   { id: 'all', name: 'All Teams' },
-  { id: 1, name: 'Mbabane Highlanders' },
-  { id: 2, name: 'Mbabane Swallows' },
-  { id: 3, name: 'Manzini Wanderers' },
-  { id: 4, name: 'Green Mamba' },
-  { id: 5, name: 'Royal Leopard' },
-  { id: 6, name: 'Young Buffaloes' },
+  ...allTeams.map(t => ({ id: t.id.toString(), name: t.name })),
 ];
 
 const categories = [
@@ -32,90 +28,10 @@ const categories = [
     {id: 'jersey', name: 'Jerseys'},
     {id: 'scarf', name: 'Scarves'},
     {id: 'fan-gear', name: 'Fan Gear'},
+    {id: 'accessory', name: 'Accessories'},
 ];
 
-const products = [
-  {
-    id: 1,
-    teamId: 1,
-    name: 'Highlanders Home Jersey 23/24',
-    price: 799.99,
-    image: 'https://picsum.photos/400/400?random=1',
-    imageHint: 'soccer jersey',
-    category: 'jersey',
-    tags: ['new-arrival', 'home'],
-  },
-  {
-    id: 2,
-    teamId: 2,
-    name: 'Swallows Away Jersey 23/24',
-    price: 799.99,
-    image: 'https://picsum.photos/400/400?random=2',
-    imageHint: 'red jersey',
-    category: 'jersey',
-    tags: ['away'],
-  },
-  {
-    id: 3,
-    teamId: 3,
-    name: 'Wanderers Classic Scarf',
-    price: 249.99,
-    image: 'https://picsum.photos/400/400?random=3',
-    imageHint: 'team scarf',
-    category: 'scarf',
-    tags: ['fan-favorite'],
-  },
-  {
-    id: 4,
-    teamId: 1,
-    name: 'Highlanders Training Top',
-    price: 499.99,
-    image: 'https://picsum.photos/400/400?random=4',
-    imageHint: 'training shirt',
-    category: 'jersey',
-    tags: [],
-  },
-  {
-    id: 5,
-    teamId: 4,
-    name: 'Green Mamba Home Jersey',
-    price: 750.00,
-    image: 'https://picsum.photos/400/400?random=5',
-    imageHint: 'green jersey',
-    category: 'jersey',
-    tags: ['home'],
-  },
-  {
-    id: 6,
-    teamId: 5,
-    name: 'Royal Leopard Supporters Cap',
-    price: 199.99,
-    image: 'https://picsum.photos/400/400?random=6',
-    imageHint: 'baseball cap',
-    category: 'fan-gear',
-    tags: [],
-  },
-   {
-    id: 7,
-    teamId: 2,
-    name: 'Swallows Fan Scarf',
-    price: 249.99,
-    image: 'https://picsum.photos/400/400?random=7',
-    imageHint: 'red scarf',
-    category: 'scarf',
-    tags: ['fan-favorite'],
-  },
-  {
-    id: 8,
-    teamId: 3,
-    name: 'Wanderers Home Jersey 23/24',
-    price: 799.99,
-    image: 'https://picsum.photos/400/400?random=8',
-    imageHint: 'maroon jersey',
-    category: 'jersey',
-    tags: ['new-arrival', 'home'],
-  },
-];
+const products = storeProducts;
 
 export default function StorePage() {
   const [filteredProducts, setFilteredProducts] = useState(products);
@@ -247,7 +163,7 @@ export default function StorePage() {
                     <div className="p-4 flex flex-col flex-grow">
                       <h3 className={cn("font-semibold", layout === 'grid' ? 'text-base' : 'text-lg')}>{product.name}</h3>
                       <p className={cn("text-sm text-muted-foreground", layout === 'list' ? 'mb-4' : '')}>
-                        {teams.find(t => t.id === product.teamId)?.name}
+                        {teams.find(t => t.id === product.teamId.toString())?.name}
                       </p>
                       {layout === 'grid' && (
                         <div className="flex-grow" />
@@ -274,5 +190,3 @@ export default function StorePage() {
     </div>
   );
 }
-
-    

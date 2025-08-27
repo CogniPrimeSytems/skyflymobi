@@ -1,3 +1,102 @@
-// This file is cleared to provide a clean slate for the new Skyfly.mobi system.
-// You can add new placeholder data here as you build out your features.
-export {};
+
+export const allTeams = [
+    { id: 1, name: 'Mbabane Highlanders', city: 'Mbabane', members: 1250, status: 'Active', logo: '/mbabane-highlanders-logo.png', performance: 'W-L-D: 15-5-2', rank: '2nd', history: 'Founded in 1952, Mbabane Highlanders is one of the oldest and most successful clubs in Eswatini, known for its strong community roots.', mission: 'To be a symbol of excellence and unity, developing talent and competing for honors at the highest level.' },
+    { id: 2, name: 'Mbabane Swallows', city: 'Mbabane', members: 1180, status: 'Active', logo: '/mbabane-swallows-logo.png', performance: 'W-L-D: 16-3-3', rank: '1st', history: 'The "Beautiful Birds" were founded in 1948 and have a rich history of league championships and a passionate fanbase.', mission: 'To play attractive, winning football that inspires and unites our supporters across the nation.' },
+    { id: 3, name: 'Manzini Wanderers', city: 'Manzini', members: 980, status: 'Active', logo: '/manzini-wanderers-logo.png', performance: 'W-L-D: 12-6-4', rank: '4th', history: 'The "Weslians" are a powerhouse from Manzini, established in 1957, with a reputation for their resilience and vibrant supporter culture.', mission: 'To cultivate a spirit of determination and community, striving for success on and off the pitch.' },
+    { id: 4, name: 'Green Mamba', city: 'Simunye', members: 850, status: 'Active', logo: '/green-mamba-logo.png', performance: 'W-L-D: 13-5-4', rank: '3rd', history: 'The Correctional Services team, founded in 1987, is known for its disciplined approach and has become a consistent title contender.', mission: 'To uphold discipline and professionalism, achieving success through strategy and hard work.' },
+    { id: 5, name: 'Royal Leopard', city: 'Simunye', members: 920, status: 'Active', logo: '/royal-leopard-logo.png', performance: 'W-L-D: 11-7-4', rank: '5th', history: 'The police service team has a strong track record of success, representing Eswatini in continental competitions multiple times.', mission: 'To maintain a high standard of performance and sportsmanship, serving as role models in the community.' },
+    { id: 6, name: 'Young Buffaloes', city: 'Mbabane', members: 760, status: 'Active', logo: '/young-buffaloes-logo.png', performance: 'W-L-D: 10-7-5', rank: '6th', history: 'The army team is renowned for its physical fitness and disciplined style of play, consistently producing strong results.', mission: 'To foster discipline, fitness, and teamwork to compete at the highest level of Eswatini football.' },
+    { id: 7, name: 'Moneni Pirates', city: 'Manzini', members: 650, status: 'Active', logo: '/moneni-pirates-logo.png', performance: 'W-L-D: 9-9-4', rank: '7th', history: 'The "Sea Robbers of Moneni" have a loyal following and a history of playing entertaining, attacking football.', mission: 'To play with flair and passion, entertaining our fans and nurturing local talent.' },
+    { id: 8, name: 'Nsingizini Hotspurs', city: 'Nsingizini', members: 550, status: 'Active', logo: '/nsingizini-hotspurs-logo.png', performance: 'W-L-D: 8-10-4', rank: '8th', history: 'A relatively new but ambitious club, making a name for itself with strong community backing.', mission: 'To build a competitive and sustainable club that represents the Nsingizini region with pride.' },
+    { id: 9, name: 'Manzini Sea Birds', city: 'Manzini', members: 480, status: 'Active', logo: '/manzini-sea-birds-logo.png', performance: 'W-L-D: 7-11-4', rank: '9th', history: 'Known for their fighting spirit, Sea Birds are a competitive side that always puts up a challenge.', mission: 'To compete with determination and sportsmanship, developing players to their full potential.' },
+    { id: 10, name: 'Tambuti FC', city: 'Big Bend', members: 450, status: 'Active', logo: '/tambuti-fc-logo.png', performance: 'W-L-D: 6-12-4', rank: '11th', history: 'Hailing from the sugar belt, Tambuti FC has a strong connection to its local community.', mission: 'To represent the Lubombo region with honor and develop football from the grassroots level.' },
+    { id: 11, name: 'Denver Sundowns', city: 'Manzini', members: 430, status: 'Active', logo: '/denver-sundowns-logo.png', performance: 'W-L-D: 7-10-5', rank: '10th', history: 'With a history of producing talented players, the Sundowns are focused on youth development.', mission: 'To be a leading force in youth development, creating opportunities for young players to shine.' },
+    { id: 12, name: 'Madlenya FC', city: 'Siphofaneni', members: 390, status: 'Active', logo: '/madlenya-fc-logo.png', performance: 'W-L-D: 5-13-4', rank: '13th', history: 'A community-based team known for its passionate support and resilience.', mission: 'To unite the Madlenya community through football and compete with integrity.' },
+    { id: 13, name: 'Illovo FC', city: 'Big Bend', members: 350, status: 'Inactive', logo: '/illovo-fc-logo.png', performance: 'W-L-D: 4-15-3', rank: '15th', history: 'Another team from the sugar belt, currently rebuilding to return to its former competitive status.', mission: 'To rebuild and return to the top flight, fostering local talent and community spirit.' },
+    { id: 14, name: 'Ezulwini United', city: 'Ezulwini', members: 410, status: 'Active', logo: '/ezulwini-united-logo.png', performance: 'W-L-D: 6-11-5', rank: '12th', history: 'Representing the tourism hub of Eswatini, this team is focused on professional growth.', mission: 'To build a professional and ambitious football club that represents the spirit of Ezulwini.' },
+    { id: 15, name: 'Rangers FC', city: 'Shiselweni', members: 320, status: 'Active', logo: '/rangers-fc-logo.png', performance: 'W-L-D: 4-14-4', rank: '14th', history: 'A proud club from the Shiselweni region, committed to developing local talent.', mission: 'To provide a platform for players from the Shiselweni region to compete at a national level.' },
+    { id: 16, name: 'Lozitha Spurs FC', city: 'Lozitha', members: 300, status: 'Active', logo: '/lozitha-spurs-fc-logo.png', performance: 'W-L-D: 3-16-3', rank: '16th', history: 'A developing team with a focus on building a strong foundation for future success.', mission: 'To grow a competitive team from the ground up, focusing on sustainable development.' },
+];
+
+export const allPlayers: Record<number, { id: number, name: string, position: string, number: number, goals: number }[]> = {
+    1: [ // Mbabane Highlanders
+        { id: 101, name: 'Khanyakwezwe Shabalala', position: 'Goalkeeper', number: 1, goals: 0 },
+        { id: 102, name: 'Simphiwe Manana', position: 'Defender', number: 5, goals: 1 },
+        { id: 103, name: 'Tony 'TT' Tsabedze', position: 'Midfielder', number: 10, goals: 8 },
+        { id: 104, name: 'Musa Dlamini', position: 'Forward', number: 9, goals: 14 },
+        { id: 105, name: 'Menzi Sithole', position: 'Midfielder', number: 8, goals: 4 },
+    ],
+    2: [ // Mbabane Swallows
+        { id: 201, name: 'Sandanezwe Mathabela', position: 'Goalkeeper', number: 1, goals: 0 },
+        { id: 202, name: 'Kinglsey Kwakyi', position: 'Defender', number: 4, goals: 2 },
+        { id: 203, name: 'Felix Badenhorst', position: 'Midfielder', number: 12, goals: 10 },
+        { id: 204, name: 'Ayanda Gadlela', position: 'Forward', number: 11, goals: 11 },
+        { id: 205, name: 'Banele 'Pupu' Sikhondze', position: 'Midfielder', number: 7, goals: 6 },
+    ],
+    3: [ // Manzini Wanderers
+        { id: 301, name: 'Sibusiso Dlamini', position: 'Goalkeeper', number: 16, goals: 0 },
+        { id: 302, name: 'Mthunzi Motsa', position: 'Defender', number: 6, goals: 0 },
+        { id: 303, name: 'Thembumenzi 'Zidane' Mayisela', position: 'Midfielder', number: 8, goals: 3 },
+        { id: 304, name: 'Siphamandla Dhlamini', position: 'Forward', number: 17, goals: 9 },
+        { id: 305, name: 'Menzi 'Mega' Mamba', position: 'Midfielder', number: 18, goals: 2 },
+    ],
+    4: [ // Green Mamba
+        { id: 401, name: 'Xolani Gama', position: 'Goalkeeper', number: 1, goals: 0 },
+        { id: 402, name: 'Banele Dlamini', position: 'Defender', number: 5, goals: 1 },
+        { id: 403, name: 'Mxolisi Mkhontfo', position: 'Midfielder', number: 10, goals: 5 },
+        { id: 404, name: 'Sabelo 'Sikhali' Ndzinisa', position: 'Forward', number: 9, goals: 15 },
+        { id: 405, name: 'Njabulo Tfwala', position: 'Midfielder', number: 6, goals: 4 },
+    ],
+    5: [ // Royal Leopard
+        { id: 501, name: 'Ncanawe Ndlandla', position: 'Goalkeeper', number: 1, goals: 0 },
+        { id: 502, name: 'Mlamuli Msibi', position: 'Defender', number: 4, goals: 2 },
+        { id: 503, name: 'Sifiso Matse', position: 'Midfielder', number: 8, goals: 7 },
+        { id: 504, name: 'Lungelo Tsabedze', position: 'Forward', number: 11, goals: 10 },
+        { id: 505, name: 'Junior Magagula', position: 'Midfielder', number: 7, goals: 5 },
+    ],
+    6: [ // Young Buffaloes
+        { id: 601, name: 'Phumlani Ngobese', position: 'Goalkeeper', number: 22, goals: 0 },
+        { id: 602, name: 'Siboniso Mamba', position: 'Defender', number: 3, goals: 1 },
+        { id: 603, name: 'Sandile 'Saviola' Gamedze', position: 'Midfielder', number: 10, goals: 9 },
+        { id: 604, name: 'Fanelo 'Order' Mamba', position: 'Forward', number: 9, goals: 12 },
+        { id: 605, name: 'Ali Matse', position: 'Midfielder', number: 8, goals: 6 },
+    ],
+     7: [ // Moneni Pirates
+        { id: 701, name: 'Bhekisisa Dlamini', position: 'Goalkeeper', number: 1, goals: 0 },
+        { id: 702, name: 'Menzi 'Deco' Simelane', position: 'Defender', number: 5, goals: 2 },
+        { id: 703, name: 'Lizwe 'Kanu' Maziya', position: 'Midfielder', number: 10, goals: 6 },
+        { id: 704, name: 'Mphumuzo 'Mbazo' Sangweni', position: 'Forward', number: 9, goals: 8 },
+        { id: 705, name: 'Samkelo 'Cece' Mkhwanazi', position: 'Midfielder', number: 8, goals: 3 },
+    ],
+    8: [ // Nsingizini Hotspurs
+        { id: 801, name: 'Sibusiso 'Baraba' Dlamini', position: 'Goalkeeper', number: 1, goals: 0 },
+        { id: 802, name: 'Mncedisi 'Sikidi' Dlamini', position: 'Defender', number: 4, goals: 1 },
+        { id: 803, name: 'Thubelihle 'Bebe' Mavuso', position: 'Midfielder', number: 7, goals: 5 },
+        { id: 804, name: 'Pius 'General' Baffour', position: 'Forward', number: 19, goals: 7 },
+        { id: 805, name: 'Mayibongwe 'Suarez' Mncina', position: 'Midfielder', number: 11, goals: 4 },
+    ],
+    // Add more players for other teams...
+    9: [], 10: [], 11: [], 12: [], 13: [], 14: [], 15: [], 16: [],
+};
+
+
+export const storeProducts = [
+  { id: 1, teamId: 1, name: 'Highlanders Home Jersey 23/24', price: 799.99, image: 'https://picsum.photos/400/400?random=1', imageHint: 'soccer jersey', category: 'jersey', tags: ['new-arrival', 'home'] },
+  { id: 2, teamId: 2, name: 'Swallows Away Jersey 23/24', price: 799.99, image: 'https://picsum.photos/400/400?random=2', imageHint: 'red jersey', category: 'jersey', tags: ['away'] },
+  { id: 3, teamId: 3, name: 'Wanderers Classic Scarf', price: 249.99, image: 'https://picsum.photos/400/400?random=3', imageHint: 'team scarf', category: 'scarf', tags: ['fan-favorite'] },
+  { id: 4, teamId: 1, name: 'Highlanders Training Top', price: 499.99, image: 'https://picsum.photos/400/400?random=4', imageHint: 'training shirt', category: 'jersey', tags: [] },
+  { id: 5, teamId: 4, name: 'Green Mamba Home Jersey', price: 750.00, image: 'https://picsum.photos/400/400?random=5', imageHint: 'green jersey', category: 'jersey', tags: ['home'] },
+  { id: 6, teamId: 5, name: 'Royal Leopard Supporters Cap', price: 199.99, image: 'https://picsum.photos/400/400?random=6', imageHint: 'baseball cap', category: 'fan-gear', tags: [] },
+  { id: 7, teamId: 2, name: 'Swallows Fan Scarf', price: 249.99, image: 'https://picsum.photos/400/400?random=7', imageHint: 'red scarf', category: 'scarf', tags: ['fan-favorite'] },
+  { id: 8, teamId: 3, name: 'Wanderers Home Jersey 23/24', price: 799.99, image: 'https://picsum.photos/400/400?random=8', imageHint: 'maroon jersey', category: 'jersey', tags: ['new-arrival', 'home'] },
+  { id: 9, teamId: 6, name: 'Young Buffaloes Home Jersey', price: 750.00, image: 'https://picsum.photos/400/400?random=9', imageHint: 'army green jersey', category: 'jersey', tags: ['home'] },
+  { id: 10, teamId: 7, name: 'Moneni Pirates Beanie', price: 180.00, image: 'https://picsum.photos/400/400?random=10', imageHint: 'black beanie', category: 'fan-gear', tags: [] },
+  { id: 11, teamId: 8, name: 'Nsingizini Hotspurs Away Kit', price: 720.00, image: 'https://picsum.photos/400/400?random=11', imageHint: 'white soccer kit', category: 'jersey', tags: ['away'] },
+  { id: 12, teamId: 9, name: 'Manzini Sea Birds Mug', price: 120.00, image: 'https://picsum.photos/400/400?random=12', imageHint: 'coffee mug', category: 'accessory', tags: [] },
+  { id: 13, teamId: 10, name: 'Tambuti FC Home Jersey', price: 699.00, image: 'https://picsum.photos/400/400?random=13', imageHint: 'yellow jersey', category: 'jersey', tags: ['home'] },
+  { id: 14, teamId: 11, name: 'Denver Sundowns Scarf', price: 220.00, image: 'https://picsum.photos/400/400?random=14', imageHint: 'blue scarf', category: 'scarf', tags: [] },
+  { id: 15, teamId: 12, name: 'Madlenya FC Keyring', price: 80.00, image: 'https://picsum.photos/400/400?random=15', imageHint: 'metal keyring', category: 'accessory', tags: ['fan-favorite'] },
+  { id: 16, teamId: 14, name: 'Ezulwini United Home Jersey', price: 710.00, image: 'https://picsum.photos/400/400?random=16', imageHint: 'light blue jersey', category: 'jersey', tags: ['new-arrival'] },
+  { id: 17, teamId: 15, name: 'Rangers FC Cap', price: 190.00, image: 'https://picsum.photos/400/400?random=17', imageHint: 'trucker cap', category: 'fan-gear', tags: [] },
+  { id: 18, teamId: 16, name: 'Lozitha Spurs FC Water Bottle', price: 150.00, image: 'https://picsum.photos/400/400?random=18', imageHint: 'sports bottle', category: 'accessory', tags: [] },
+];
