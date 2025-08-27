@@ -36,8 +36,8 @@ const navLinks = [
     {
         label: 'Eswatini Football',
         sublinks: [
-            { href: '/football/efa', label: 'EFA Portal' },
-            { href: '/football/ple', label: 'PLE Portal' },
+            { href: '/football/efa', label: 'EFA' },
+            { href: '/football/ple', label: 'PLE' },
             { href: '/football/ple-webapp', label: 'PLE Web App' },
         ]
     },
@@ -332,5 +332,3 @@ export function Header() {
     </header>
   );
 }
-
-    
