@@ -4,7 +4,7 @@
 import React, { useState, useMemo, useEffect, FormEvent, ChangeEvent } from 'react';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Activity, CreditCard, DollarSign, Users, PlusCircle, BarChart2, TrendingUp, TrendingDown, Minus, MoreVertical, CheckCircle, XCircle, AlertCircle, User, Edit, Star, Shield, BadgeCheck, Calendar, FileText, Eye, EyeOff, Send, Bot, MessageSquare, Upload, Newspaper, Globe, Trash2, View, Trophy, Flag, UserCheck, BarChart, HardHat, FilePieChart, Megaphone, CalendarDays, Ticket } from 'lucide-react';
+import { Activity, CreditCard, DollarSign, Users, PlusCircle, BarChart2, TrendingUp, TrendingDown, Minus, MoreVertical, CheckCircle, XCircle, AlertCircle, User, Edit, Star, Shield, BadgeCheck, Calendar, FileText, Eye, EyeOff, Send, Bot, MessageSquare, Upload, Newspaper, Globe, Trash2, View, Trophy, Flag, UserCheck, BarChart, HardHat, FilePieChart, Megaphone, CalendarDays, Ticket, UserPlus, FileUp } from 'lucide-react';
 import {
   Table,
   TableBody,
@@ -55,11 +55,28 @@ import { useAuth } from '@/hooks/use-auth';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { allTeams } from '@/lib/placeholder-data';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 type Team = typeof allTeams[0];
 
-
 const EFADashboard = () => {
+    const [isRegistrationOpen, setRegistrationOpen] = useState(false);
+
+    const nationalTeams = [
+        { name: "Sihlangu Semnikati (Senior Men's)", players: 25, upcoming: 2, logo: '/sihlangu-logo.png' },
+        { name: "Senior Women's National Team", players: 25, upcoming: 1, logo: '/efa-logo.png' },
+        { name: "U-23 National Team", players: 30, upcoming: 3, logo: '/efa-logo.png' },
+        { name: "U-20 National Team", players: 30, upcoming: 4, logo: '/efa-logo.png' },
+        { name: "U-17 National Team", players: 30, upcoming: 2, logo: '/efa-logo.png' },
+    ];
+
+    const developmentPrograms = [
+        { id: 1, name: "U15 Youth League - Hhohho", region: "Hhohho", participants: 250, status: "Active" },
+        { id: 2, name: "Schools Football Program", region: "National", participants: 5000, status: "Active" },
+        { id: 3, name: "Women's Football Development", region: "Manzini", participants: 150, status: "Planning" },
+        { id: 4, name: "Coaching Certification Course", region: "National", participants: 50, status: "Completed" },
+    ]
+
     return (
         <>
             <div className="flex items-center justify-between space-y-2">
@@ -129,9 +146,136 @@ const EFADashboard = () => {
                              <CardDescription>Manage and verify all official registrations in the national database.</CardDescription>
                          </CardHeader>
                          <CardContent>
-                             <p>Registration management tools will be available here.</p>
+                             <div className="text-right mb-4">
+                                <Dialog open={isRegistrationOpen} onOpenChange={setRegistrationOpen}>
+                                    <DialogTrigger asChild>
+                                        <Button><UserPlus className="mr-2 h-4 w-4" /> New Registration</Button>
+                                    </DialogTrigger>
+                                    <DialogContent className="sm:max-w-[625px]">
+                                        <DialogHeader>
+                                            <DialogTitle>New Official Registration</DialogTitle>
+                                            <DialogDescription>Fill in the details to register a new player or official.</DialogDescription>
+                                        </DialogHeader>
+                                        <div className="grid gap-4 py-4">
+                                            <div className="grid grid-cols-2 gap-4">
+                                                <div className="space-y-2">
+                                                    <Label htmlFor="firstName">First Name</Label>
+                                                    <Input id="firstName" placeholder="John" />
+                                                </div>
+                                                <div className="space-y-2">
+                                                    <Label htmlFor="lastName">Last Name</Label>
+                                                    <Input id="lastName" placeholder="Doe" />
+                                                </div>
+                                            </div>
+                                             <div className="space-y-2">
+                                                <Label htmlFor="dob">Date of Birth</Label>
+                                                <Input id="dob" type="date" />
+                                            </div>
+                                            <div className="grid grid-cols-2 gap-4">
+                                                <div className="space-y-2">
+                                                    <Label htmlFor="role">Role</Label>
+                                                    <Select>
+                                                        <SelectTrigger><SelectValue placeholder="Select a role" /></SelectTrigger>
+                                                        <SelectContent>
+                                                            <SelectItem value="player">Player</SelectItem>
+                                                            <SelectItem value="coach">Coach</SelectItem>
+                                                            <SelectItem value="official">Official</SelectItem>
+                                                            <SelectItem value="medic">Medic</SelectItem>
+                                                        </SelectContent>
+                                                    </Select>
+                                                </div>
+                                                 <div className="space-y-2">
+                                                    <Label htmlFor="team">Team / Association</Label>
+                                                    <Select>
+                                                        <SelectTrigger><SelectValue placeholder="Select a team" /></SelectTrigger>
+                                                        <SelectContent>
+                                                            {allTeams.map(team => <SelectItem key={team.id} value={team.id.toString()}>{team.name}</SelectItem>)}
+                                                        </SelectContent>
+                                                    </Select>
+                                                </div>
+                                            </div>
+                                            <div className="space-y-2">
+                                                <Label htmlFor="id-doc">ID Document Scan</Label>
+                                                <Input id="id-doc" type="file" />
+                                            </div>
+                                        </div>
+                                        <DialogFooter>
+                                            <DialogClose asChild><Button variant="outline">Cancel</Button></DialogClose>
+                                            <Button type="submit">Save Registration</Button>
+                                        </DialogFooter>
+                                    </DialogContent>
+                                </Dialog>
+                             </div>
+                             <p>Registration management table will be available here, showing recent registrations.</p>
                          </CardContent>
                      </Card>
+                </TabsContent>
+                <TabsContent value="national_teams">
+                    <Card>
+                        <CardHeader>
+                            <CardTitle>National Teams Management</CardTitle>
+                            <CardDescription>Manage squads, fixtures, and performance for all national teams.</CardDescription>
+                        </CardHeader>
+                        <CardContent className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                           {nationalTeams.map(team => (
+                               <Card key={team.name} className="flex flex-col">
+                                   <CardHeader className="flex flex-row items-center gap-4">
+                                       <Image src={team.logo} alt={team.name} width={48} height={48} />
+                                       <div>
+                                           <CardTitle>{team.name}</CardTitle>
+                                       </div>
+                                   </CardHeader>
+                                   <CardContent className="flex-grow">
+                                       <div className="text-sm text-muted-foreground space-y-2">
+                                           <p className="flex justify-between"><span>Squad Size:</span> <b>{team.players}</b></p>
+                                           <p className="flex justify-between"><span>Upcoming Matches:</span> <b>{team.upcoming}</b></p>
+                                       </div>
+                                   </CardContent>
+                                   <CardFooter className="flex gap-2">
+                                       <Button variant="outline" className="w-full">Manage Squad</Button>
+                                       <Button className="w-full">View Details</Button>
+                                   </CardFooter>
+                               </Card>
+                           ))}
+                        </CardContent>
+                    </Card>
+                </TabsContent>
+                <TabsContent value="development">
+                    <Card>
+                        <CardHeader>
+                             <CardTitle>Development Programs</CardTitle>
+                             <CardDescription>Oversee all national football development initiatives.</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <div className="text-right mb-4">
+                                <Button><PlusCircle className="mr-2 h-4 w-4" /> Add Program</Button>
+                            </div>
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead>Program Name</TableHead>
+                                        <TableHead>Region</TableHead>
+                                        <TableHead>Participants</TableHead>
+                                        <TableHead>Status</TableHead>
+                                        <TableHead className="text-right">Actions</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {developmentPrograms.map(program => (
+                                        <TableRow key={program.id}>
+                                            <TableCell className="font-medium">{program.name}</TableCell>
+                                            <TableCell>{program.region}</TableCell>
+                                            <TableCell>{program.participants}</TableCell>
+                                            <TableCell><Badge>{program.status}</Badge></TableCell>
+                                            <TableCell className="text-right">
+                                                <Button variant="ghost" size="icon"><MoreVertical className="h-4 w-4" /></Button>
+                                            </TableCell>
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                        </CardContent>
+                    </Card>
                 </TabsContent>
             </Tabs>
         </>
@@ -652,3 +796,6 @@ export default function DashboardPage() {
 
     
 
+
+
+    
