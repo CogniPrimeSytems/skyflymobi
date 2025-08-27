@@ -314,6 +314,23 @@ const PLEDashboard = () => {
       setPleTeams(pleTeams.filter(t => t.id !== teamId));
     };
 
+    const upcomingFixtures = [
+        { id: 1, week: 23, homeTeam: 'Mbabane Swallows', awayTeam: 'Mbabane Highlanders', venue: 'Somhlolo National Stadium', date: '2024-08-24 15:00' },
+        { id: 2, week: 23, homeTeam: 'Manzini Wanderers', awayTeam: 'Green Mamba', venue: 'Mavuso Sports Centre', date: '2024-08-25 15:00' },
+        { id: 3, week: 23, homeTeam: 'Royal Leopard', awayTeam: 'Young Buffaloes', venue: 'Mayaluka Stadium', date: '2024-08-25 15:00' },
+    ];
+
+    const recentResults = [
+        { id: 1, week: 22, homeTeam: 'Moneni Pirates', awayTeam: 'Nsingizini Hotspurs', score: '1-1' },
+        { id: 2, week: 22, homeTeam: 'Denver Sundowns', awayTeam: 'Madlenya FC', score: '2-0' },
+    ];
+
+    const sponsors = [
+        { id: 1, name: 'InstaPay', logo: '/instapay-logo.png', tier: 'Title Sponsor', joined: '2023' },
+        { id: 2, name: 'Eswatini Mobile', logo: 'https://placehold.co/128x64.png?text=EswatiniMobile', tier: 'Official Partner', joined: '2022' },
+        { id: 3, name: 'Puma', logo: 'https://placehold.co/128x64.png?text=Puma', tier: 'Official Supplier', joined: '2024' },
+    ]
+
     return (
         <>
             <div className="flex items-center justify-between space-y-2">
@@ -359,7 +376,7 @@ const PLEDashboard = () => {
                                     <Megaphone className="h-4 w-4 text-muted-foreground"/>
                                 </CardHeader>
                                 <CardContent>
-                                    <div className="text-2xl font-bold">8</div>
+                                    <div className="text-2xl font-bold">{sponsors.length}</div>
                                     <p className="text-xs text-muted-foreground">2 new partners this season</p>
                                 </CardContent>
                              </Card>
@@ -369,7 +386,7 @@ const PLEDashboard = () => {
                                     <CalendarDays className="h-4 w-4 text-muted-foreground"/>
                                 </CardHeader>
                                 <CardContent>
-                                    <div className="text-2xl font-bold">4</div>
+                                    <div className="text-2xl font-bold">{upcomingFixtures.length}</div>
                                     <p className="text-xs text-muted-foreground">In the next 7 days</p>
                                 </CardContent>
                              </Card>
@@ -471,7 +488,122 @@ const PLEDashboard = () => {
                         </form>
                       </DialogContent>
                     </Dialog>
-                  </TabsContent>
+                </TabsContent>
+                <TabsContent value="fixtures" className="space-y-4">
+                    <Card>
+                         <CardHeader>
+                            <CardTitle>Fixtures & Results</CardTitle>
+                            <CardDescription>Manage the league schedule and enter match results.</CardDescription>
+                         </CardHeader>
+                         <CardContent className="space-y-6">
+                            <div className="text-right">
+                                <Button><PlusCircle className="mr-2 h-4 w-4"/> Generate Fixtures</Button>
+                            </div>
+                            <div>
+                                <h3 className="text-lg font-semibold mb-2">Upcoming Fixtures (Week {upcomingFixtures[0].week})</h3>
+                                <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead>Home Team</TableHead>
+                                            <TableHead>Away Team</TableHead>
+                                            <TableHead>Venue</TableHead>
+                                            <TableHead>Date & Time</TableHead>
+                                            <TableHead className="text-right">Actions</TableHead>
+                                        </TableRow>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {upcomingFixtures.map(f => (
+                                            <TableRow key={f.id}>
+                                                <TableCell>{f.homeTeam}</TableCell>
+                                                <TableCell>{f.awayTeam}</TableCell>
+                                                <TableCell>{f.venue}</TableCell>
+                                                <TableCell>{f.date}</TableCell>
+                                                <TableCell className="text-right"><Button variant="outline" size="sm">Manage</Button></TableCell>
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                            </div>
+                             <div>
+                                <h3 className="text-lg font-semibold mb-2">Recent Results (Week {recentResults[0].week})</h3>
+                                <Table>
+                                    <TableHeader>
+                                        <TableRow>
+                                            <TableHead>Home Team</TableHead>
+                                            <TableHead>Score</TableHead>
+                                            <TableHead>Away Team</TableHead>
+                                            <TableHead className="text-right">Actions</TableHead>
+                                        </TableRow>
+                                    </TableHeader>
+                                    <TableBody>
+                                        {recentResults.map(r => (
+                                            <TableRow key={r.id}>
+                                                <TableCell>{r.homeTeam}</TableCell>
+                                                <TableCell className="font-bold">{r.score}</TableCell>
+                                                <TableCell>{r.awayTeam}</TableCell>
+                                                <TableCell className="text-right"><Button variant="outline" size="sm">View Report</Button></TableCell>
+                                            </TableRow>
+                                        ))}
+                                    </TableBody>
+                                </Table>
+                            </div>
+                         </CardContent>
+                    </Card>
+                </TabsContent>
+                <TabsContent value="sponsorships" className="space-y-4">
+                    <Card>
+                        <CardHeader>
+                            <CardTitle>Sponsorship Management</CardTitle>
+                            <CardDescription>Oversee league partnerships and commercial rights.</CardDescription>
+                        </CardHeader>
+                        <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div className="space-y-4">
+                                {sponsors.map(sponsor => (
+                                     <Card key={sponsor.id}>
+                                         <CardHeader className="flex flex-row items-center gap-4">
+                                            <Image src={sponsor.logo} alt={sponsor.name} width={96} height={48} className="object-contain" />
+                                             <div>
+                                                 <CardTitle className="text-xl">{sponsor.name}</CardTitle>
+                                                 <Badge>{sponsor.tier}</Badge>
+                                             </div>
+                                         </CardHeader>
+                                         <CardFooter>
+                                             <Button variant="outline" size="sm" className="w-full">Manage Sponsor</Button>
+                                         </CardFooter>
+                                     </Card>
+                                ))}
+                            </div>
+                            <Card>
+                                <CardHeader>
+                                    <CardTitle>Add New Sponsor</CardTitle>
+                                    <CardDescription>Onboard a new commercial partner.</CardDescription>
+                                </CardHeader>
+                                <CardContent className="space-y-4">
+                                    <div className="space-y-2">
+                                        <Label htmlFor="sponsor-name">Sponsor Name</Label>
+                                        <Input id="sponsor-name" placeholder="e.g. Eswatini Beverages"/>
+                                    </div>
+                                    <div className="space-y-2">
+                                        <Label htmlFor="sponsor-tier">Sponsorship Tier</Label>
+                                        <Select>
+                                            <SelectTrigger><SelectValue placeholder="Select a tier" /></SelectTrigger>
+                                            <SelectContent>
+                                                <SelectItem value="title">Title Sponsor</SelectItem>
+                                                <SelectItem value="partner">Official Partner</SelectItem>
+                                                <SelectItem value="supplier">Official Supplier</SelectItem>
+                                            </SelectContent>
+                                        </Select>
+                                    </div>
+                                    <div className="space-y-2">
+                                        <Label htmlFor="sponsor-logo">Sponsor Logo</Label>
+                                        <Input id="sponsor-logo" type="file" />
+                                    </div>
+                                    <Button className="w-full">Save Sponsor</Button>
+                                </CardContent>
+                            </Card>
+                        </CardContent>
+                    </Card>
+                </TabsContent>
             </Tabs>
         </>
     );
