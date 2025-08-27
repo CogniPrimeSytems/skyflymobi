@@ -54,6 +54,7 @@ import { cn } from '@/lib/utils';
 import { useAuth } from '@/hooks/use-auth';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { allTeams } from '@/lib/placeholder-data';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 type Team = typeof allTeams[0];
 
