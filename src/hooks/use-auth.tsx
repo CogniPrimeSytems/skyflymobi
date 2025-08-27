@@ -78,12 +78,12 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     // setUser(mockUser);
     setLoading(false);
 
-    // const unsubscribe = onAuthStateChanged(auth, (user) => {
-    //   setUser(user);
-    //   setLoading(false);
-    // });
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      setUser(user);
+      setLoading(false);
+    });
 
-    // return () => unsubscribe();
+    return () => unsubscribe();
   }, []);
 
   const signUpWithEmail = async (email: string, pass: string, displayName?: string) => {
@@ -116,9 +116,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   };
 
   const logout = async () => {
-    console.log("Mock logout");
+    await signOut(auth);
     setUser(null);
-    return Promise.resolve();
   };
 
   const updateUser = (updatedUser: User) => {

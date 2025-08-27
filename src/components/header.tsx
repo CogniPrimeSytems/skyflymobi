@@ -53,6 +53,7 @@ const navLinks = [
     {
         label: 'Portals',
         sublinks: [
+             { href: '/portal', label: 'Login Portals' },
              { href: '/merchants', label: 'Merchants Portal' },
              { href: '/marketing', label: 'Marketing & Advertising' },
         ]
@@ -120,7 +121,7 @@ const UserProfile = () => {
     </DropdownMenu>
   ) : (
     <Button asChild size="sm">
-      <Link href="/login">Login</Link>
+      <Link href="/portal">Portals</Link>
     </Button>
   );
 };
