@@ -4,7 +4,7 @@
 import React, { useState, useMemo, useEffect, FormEvent, ChangeEvent } from 'react';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Activity, CreditCard, DollarSign, Users, PlusCircle, BarChart2, TrendingUp, TrendingDown, Minus, MoreVertical, CheckCircle, XCircle, AlertCircle, User, Edit, Star, Shield, BadgeCheck, Calendar, FileText, Eye, EyeOff, Send, Bot, MessageSquare, Upload, Newspaper, Globe, Trash2, View, Trophy, Flag, UserCheck, BarChart, HardHat, FilePieChart, Megaphone, CalendarDays, Ticket, UserPlus, FileUp } from 'lucide-react';
+import { Activity, CreditCard, DollarSign, Users, PlusCircle, BarChart2, TrendingUp, TrendingDown, Minus, MoreVertical, CheckCircle, XCircle, AlertCircle, User, Edit, Star, Shield, BadgeCheck, Calendar, FileText, Eye, EyeOff, Send, Bot, MessageSquare, Upload, Newspaper, Globe, Trash2, View, Trophy, Flag, UserCheck, BarChart, HardHat, FilePieChart, Megaphone, CalendarDays, Ticket, UserPlus, FileUp, Package, ShoppingCart, Percent, Truck } from 'lucide-react';
 import {
   Table,
   TableBody,
@@ -53,11 +53,12 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/hooks/use-auth';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { allTeams } from '@/lib/placeholder-data';
+import { allTeams, storeProducts } from '@/lib/placeholder-data';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 type Team = typeof allTeams[0];
+type Product = typeof storeProducts[0];
 
 const EFADashboard = () => {
     const [isRegistrationOpen, setRegistrationOpen] = useState(false);
@@ -638,7 +639,162 @@ const PLEWebAppDashboard = () => {
             </Tabs>
         </>
     )
-}
+};
+
+const MerchantDashboard = () => {
+    const merchantProducts = storeProducts.slice(0, 5); // Mock data for one merchant
+    const recentOrders = [
+        { id: 'ORD-001', date: '2024-08-15', customer: 'J. Doe', total: 799.99, status: 'Shipped' },
+        { id: 'ORD-002', date: '2024-08-14', customer: 'S. Smith', total: 249.99, status: 'Shipped' },
+        { id: 'ORD-003', date: '2024-08-12', customer: 'M. Johnson', total: 199.99, status: 'Delivered' },
+        { id: 'ORD-004', date: '2024-08-11', customer: 'A. Williams', total: 799.99, status: 'Delivered' },
+    ];
+
+    return (
+        <>
+            <div className="flex items-center justify-between space-y-2">
+              <h2 className="text-3xl font-bold tracking-tight flex items-center gap-2"><ShoppingCart className="h-8 w-8"/>Merchant Dashboard</h2>
+            </div>
+            <Tabs defaultValue="overview" className="space-y-4">
+                <TabsList>
+                    <TabsTrigger value="overview">Overview</TabsTrigger>
+                    <TabsTrigger value="products">Products</TabsTrigger>
+                    <TabsTrigger value="orders">Orders</TabsTrigger>
+                    <TabsTrigger value="analytics">Analytics</TabsTrigger>
+                </TabsList>
+                <TabsContent value="overview" className="space-y-4">
+                    <Card>
+                        <CardHeader>
+                            <CardTitle>Welcome, Mbabane Highlanders Store!</CardTitle>
+                            <CardDescription>Here's a summary of your store's performance.</CardDescription>
+                        </CardHeader>
+                         <CardContent className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+                             <Card>
+                                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                                    <CardTitle className="text-sm font-medium">Total Revenue</CardTitle>
+                                    <DollarSign className="h-4 w-4 text-muted-foreground"/>
+                                </CardHeader>
+                                <CardContent>
+                                    <div className="text-2xl font-bold">R 45,231.89</div>
+                                    <p className="text-xs text-muted-foreground">+20.1% from last month</p>
+                                </CardContent>
+                             </Card>
+                             <Card>
+                                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                                    <CardTitle className="text-sm font-medium">Orders</CardTitle>
+                                    <ShoppingCart className="h-4 w-4 text-muted-foreground"/>
+                                </CardHeader>
+                                <CardContent>
+                                    <div className="text-2xl font-bold">+132</div>
+                                    <p className="text-xs text-muted-foreground">+15% from last month</p>
+                                </CardContent>
+                             </Card>
+                              <Card>
+                                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                                    <CardTitle className="text-sm font-medium">Conversion Rate</CardTitle>
+                                    <Percent className="h-4 w-4 text-muted-foreground"/>
+                                </CardHeader>
+                                <CardContent>
+                                    <div className="text-2xl font-bold">2.3%</div>
+                                    <p className="text-xs text-muted-foreground">+0.5% from last month</p>
+                                </CardContent>
+                             </Card>
+                            <Card>
+                                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+                                    <CardTitle className="text-sm font-medium">Pending Shipments</CardTitle>
+                                    <Truck className="h-4 w-4 text-muted-foreground"/>
+                                </CardHeader>
+                                <CardContent>
+                                    <div className="text-2xl font-bold">5</div>
+                                    <p className="text-xs text-muted-foreground">To be shipped by tomorrow</p>
+                                </CardContent>
+                             </Card>
+                        </CardContent>
+                    </Card>
+                     <Card>
+                        <CardHeader><CardTitle>Recent Orders</CardTitle></CardHeader>
+                        <CardContent>
+                             <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead>Order ID</TableHead>
+                                        <TableHead>Customer</TableHead>
+                                        <TableHead>Total</TableHead>
+                                        <TableHead>Status</TableHead>
+                                        <TableHead className="text-right">Actions</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {recentOrders.map(order => (
+                                        <TableRow key={order.id}>
+                                            <TableCell className="font-medium">{order.id}</TableCell>
+                                            <TableCell>{order.customer}</TableCell>
+                                            <TableCell>R{order.total.toFixed(2)}</TableCell>
+                                            <TableCell><Badge>{order.status}</Badge></TableCell>
+                                            <TableCell className="text-right">
+                                                <Button variant="outline" size="sm">View</Button>
+                                            </TableCell>
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                        </CardContent>
+                    </Card>
+                </TabsContent>
+                <TabsContent value="products">
+                    <Card>
+                        <CardHeader>
+                            <CardTitle>Product Management</CardTitle>
+                            <CardDescription>Manage your product listings, inventory, and pricing.</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <div className="text-right mb-4">
+                                <Button><PlusCircle className="mr-2 h-4 w-4"/> Add Product</Button>
+                            </div>
+                            <Table>
+                                <TableHeader>
+                                    <TableRow>
+                                        <TableHead>Product Name</TableHead>
+                                        <TableHead>SKU</TableHead>
+                                        <TableHead>Price</TableHead>
+                                        <TableHead>Stock</TableHead>
+                                        <TableHead className="text-right">Actions</TableHead>
+                                    </TableRow>
+                                </TableHeader>
+                                <TableBody>
+                                    {merchantProducts.map(p => (
+                                        <TableRow key={p.id}>
+                                            <TableCell className="font-medium flex items-center gap-2">
+                                                <Image src={p.image} alt={p.name} width={40} height={40} className="rounded-md" />
+                                                {p.name}
+                                            </TableCell>
+                                            <TableCell>SKU-0{p.id}</TableCell>
+                                            <TableCell>R{p.price.toFixed(2)}</TableCell>
+                                            <TableCell>{Math.floor(Math.random() * 100) + 20}</TableCell>
+                                            <TableCell className="text-right">
+                                                 <DropdownMenu>
+                                                    <DropdownMenuTrigger asChild>
+                                                        <Button variant="ghost" className="h-8 w-8 p-0">
+                                                            <MoreVertical className="h-4 w-4" />
+                                                        </Button>
+                                                    </DropdownMenuTrigger>
+                                                    <DropdownMenuContent align="end">
+                                                        <DropdownMenuItem><Edit className="mr-2 h-4 w-4" />Edit</DropdownMenuItem>
+                                                        <DropdownMenuItem><Trash2 className="mr-2 h-4 w-4" />Delete</DropdownMenuItem>
+                                                    </DropdownMenuContent>
+                                                </DropdownMenu>
+                                            </TableCell>
+                                        </TableRow>
+                                    ))}
+                                </TableBody>
+                            </Table>
+                        </CardContent>
+                    </Card>
+                </TabsContent>
+            </Tabs>
+        </>
+    );
+};
 
 const UserDashboard = () => {
     const { user, updateUser } = useAuth();
@@ -869,6 +1025,8 @@ const DashboardContent = () => {
             return <PLEDashboard />;
         case 'ple-webapp':
             return <PLEWebAppDashboard />;
+        case 'merchant':
+            return <MerchantDashboard />;
         default:
             // A generic admin dashboard or a selection screen can be shown here
              return (
@@ -889,6 +1047,11 @@ const DashboardContent = () => {
                          <Link href="/dashboard?portal=ple-webapp">
                             <Card className="hover:bg-muted">
                                 <CardHeader><CardTitle>PLE Web App CMS</CardTitle></CardHeader>
+                            </Card>
+                        </Link>
+                        <Link href="/dashboard?portal=merchant">
+                            <Card className="hover:bg-muted">
+                                <CardHeader><CardTitle>Merchant Dashboard</CardTitle></CardHeader>
                             </Card>
                         </Link>
                     </div>
@@ -931,3 +1094,4 @@ export default function DashboardPage() {
 
 
     
+

@@ -27,7 +27,7 @@ const loginSchema = z.object({
 
 type LoginFormValues = z.infer<typeof loginSchema>;
 
-const PortalLoginForm = ({ title, description, portalType }: { title: string, description: string, portalType: 'efa' | 'ple' | 'ple-webapp' }) => {
+const PortalLoginForm = ({ title, description, portalType }: { title: string, description: string, portalType: 'efa' | 'ple' | 'ple-webapp' | 'merchant' }) => {
   const { signInWithEmail } = useAuth();
   const router = useRouter();
   const { toast } = useToast();
@@ -103,7 +103,7 @@ const PortalLoginForm = ({ title, description, portalType }: { title: string, de
               )}
             />
             <Button type="submit" className="w-full">
-              Login to {portalType.toUpperCase()}
+              Login to Portal
             </Button>
           </form>
         </Form>
@@ -126,8 +126,8 @@ export default function PortalPage() {
             </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full max-w-7xl">
-            <PortalLoginForm 
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 w-full max-w-screen-xl">
+             <PortalLoginForm 
                 title="EFA Portal"
                 description="Eswatini Football Authority administration."
                 portalType="efa"
@@ -138,12 +138,16 @@ export default function PortalPage() {
                 portalType="ple"
             />
              <PortalLoginForm 
-                title="PLE Web App"
-                description="Teams, fixtures, and results management."
+                title="PLE Web App CMS"
+                description="Content management for the PLE Web App."
                 portalType="ple-webapp"
+            />
+             <PortalLoginForm 
+                title="Merchant Portal"
+                description="Manage your e-commerce storefront."
+                portalType="merchant"
             />
         </div>
     </div>
   );
 }
-
