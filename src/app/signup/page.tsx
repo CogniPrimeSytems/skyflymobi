@@ -76,8 +76,8 @@ export default function SignupPage() {
       <div className="animated-border-card rounded-lg">
         <Card className="w-full max-w-sm mx-auto shadow-2xl bg-card/80 backdrop-blur-sm">
           <CardHeader className="text-center">
-             <Link href="/" className="inline-block mx-auto">
-              <Icons.logo className="h-24 w-24" />
+             <Link href="/" className="inline-block mx-auto mb-4">
+              <Icons.logo className="h-16 w-32" />
             </Link>
             <CardTitle className="text-2xl font-headline">Create an Account</CardTitle>
             <CardDescription>

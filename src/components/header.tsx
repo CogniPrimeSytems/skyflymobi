@@ -119,7 +119,7 @@ const UserProfile = () => {
       </DropdownMenuContent>
     </DropdownMenu>
   ) : (
-    <Button asChild variant="outline" size="sm">
+    <Button asChild size="sm">
       <Link href="/login">Login</Link>
     </Button>
   );
@@ -207,7 +207,7 @@ export function Header() {
                       <SheetTitle className="sr-only">Menu</SheetTitle>
                       <div className="flex items-center justify-between">
                         <Link href="/" onClick={() => setMobileMenuOpen(false)}>
-                          <Icons.logo width={32} height={32} />
+                          <Icons.logo width={96} height={36} />
                         </Link>
                         <Button variant="ghost" size="icon" onClick={() => setMobileMenuOpen(false)}>
                           <X className="h-6 w-6" />
@@ -269,7 +269,7 @@ export function Header() {
                 </Sheet>
             </div>
             <Link href="/" className="flex items-center gap-2 mr-6">
-              <Icons.logo width={48} height={48} />
+              <Icons.logo width={128} height={48} />
             </Link>
 
           <NavigationMenu className="hidden md:flex justify-center flex-1">

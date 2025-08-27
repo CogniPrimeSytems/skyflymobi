@@ -16,8 +16,7 @@ export function Footer() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
          <div className="flex flex-col items-center text-center mb-8">
             <Link href="/" className="flex flex-col items-center gap-2 mb-4">
-              <Icons.logo width={64} height={64} />
-              <span className="font-headline text-xl font-bold">Skyfly.mobi</span>
+              <Icons.logo width={128} height={48} />
             </Link>
           </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -53,7 +52,7 @@ export function Footer() {
             <p className="text-sm text-muted-foreground mb-2">Subscribe for the latest updates.</p>
             <form className="flex flex-col sm:flex-row gap-2">
               <Input type="email" placeholder="Your email" className="bg-background" />
-              <Button type="submit" variant="destructive">Subscribe</Button>
+              <Button type="submit">Subscribe</Button>
             </form>
           </div>
         </div>

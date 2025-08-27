@@ -58,10 +58,7 @@ export default function Home() {
           />
           <div className="relative z-10 text-center p-4">
              <div className="flex flex-col items-center justify-center mb-4">
-                <Icons.logo width={160} height={160} />
-                <h1 className="text-4xl md:text-6xl font-headline font-bold tracking-tight text-white mt-4">
-                  Skyfly.mobi
-                </h1>
+                <Icons.logo width={240} height={90} />
             </div>
             <p className="mt-4 text-lg md:text-xl max-w-3xl mx-auto text-white/80">
               Eswatini's Premium Super E-commerce Hub for Football Optimization, Digitization, and Monetization.
@@ -72,7 +69,7 @@ export default function Home() {
                         Access Portal <ArrowRight className="ml-2" />
                     </Link>
                 </Button>
-                <Button asChild size="lg" variant="outline">
+                <Button asChild size="lg" variant="outline" className="bg-transparent text-white border-white hover:bg-white hover:text-primary">
                     <Link href="/contact">
                         Learn More
                     </Link>
@@ -81,7 +78,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="py-12 md:py-24 bg-background">
+        <section className="py-12 md:py-24 bg-secondary/50">
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="text-center mb-16">
                     <h2 className="text-3xl md:text-4xl font-headline font-bold">The Future of Eswatini's Digital Economy</h2>
@@ -91,7 +88,7 @@ export default function Home() {
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                     {features.map(feature => (
-                        <Card key={feature.title} className="text-center shadow-lg hover:shadow-primary/20 transition-all duration-300">
+                        <Card key={feature.title} className="text-center shadow-lg hover:shadow-primary/20 transition-all duration-300 bg-card">
                             <CardHeader>
                                 <div className="mx-auto bg-primary/10 rounded-full p-4 w-fit mb-4">
                                     {feature.icon}
